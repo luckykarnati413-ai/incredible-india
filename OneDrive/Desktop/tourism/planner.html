@@ -1,0 +1,724 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Plan your perfect India trip — tell us your dates, group size, budget and we'll help you find 4-star hotels nearby with Google Maps.">
+  <title>Trip Planner — Incredible India</title>
+  <link rel="stylesheet" href="index.css">
+  <style>
+    /* ── PLANNER SPECIFIC ─── */
+    .planner-wrap {
+      min-height: 100vh;
+      padding: 120px 0 80px;
+      background: radial-gradient(ellipse at 60% 0%, rgba(245,166,35,0.06) 0%, transparent 60%),
+                  radial-gradient(ellipse at 20% 80%, rgba(0,201,177,0.04) 0%, transparent 50%);
+    }
+    .planner-card {
+      background: var(--clr-surface);
+      border: 1px solid var(--clr-border);
+      border-radius: var(--r-lg);
+      padding: var(--sp-xl);
+      max-width: 720px;
+      margin: 0 auto;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.4);
+    }
+    /* Step indicators */
+    .step-indicator {
+      display: flex; align-items: center; justify-content: center; gap: 0; margin-bottom: var(--sp-xl);
+      flex-wrap: nowrap; overflow: hidden;
+    }
+    .step-dot {
+      width: 32px; height: 32px; border-radius: 50%;
+      background: var(--clr-surface-2); border: 2px solid var(--clr-border);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 0.78rem; font-weight: 700; color: var(--clr-text-muted);
+      transition: all var(--t-med); flex-shrink: 0; z-index: 1;
+    }
+    .step-dot.active { background: var(--grad-gold); border-color: transparent; color: #0a0c12; }
+    .step-dot.done   { background: var(--clr-teal);  border-color: transparent; color: #0a0c12; }
+    .step-line { flex: 1; height: 2px; background: var(--clr-border); min-width: 20px; }
+    .step-line.done { background: var(--clr-teal); }
+
+    /* Form elements */
+    .planner-step { display: none; animation: fadeIn 0.4s ease; }
+    .planner-step.active { display: block; }
+    .step-title { font-family: var(--ff-heading); font-size: 1.6rem; color: var(--clr-white); margin-bottom: 6px; }
+    .step-subtitle { color: var(--clr-text-muted); font-size: 0.92rem; margin-bottom: var(--sp-xl); }
+    .form-group { margin-bottom: var(--sp-lg); }
+    .form-label {
+      display: block; font-size: 0.82rem; font-weight: 700; letter-spacing: 0.08em;
+      text-transform: uppercase; color: var(--clr-gold); margin-bottom: 0.5rem;
+    }
+    .form-input, .form-select {
+      width: 100%; padding: 0.85rem 1.1rem;
+      background: var(--clr-surface-2); border: 1px solid var(--clr-border);
+      border-radius: var(--r-sm); color: var(--clr-text);
+      font-family: var(--ff-body); font-size: 0.95rem; outline: none;
+      transition: border-color var(--t-fast), box-shadow var(--t-fast);
+      appearance: none; -webkit-appearance: none;
+    }
+    .form-input:focus, .form-select:focus {
+      border-color: rgba(245,166,35,0.5);
+      box-shadow: 0 0 0 3px rgba(245,166,35,0.08);
+    }
+    .form-select option { background: #181d2e; }
+    .form-input::placeholder { color: var(--clr-text-muted); }
+
+    /* Choice cards */
+    .choice-grid { display: grid; grid-template-columns: repeat(2,1fr); gap: var(--sp-sm); }
+    .choice-card {
+      padding: 1rem; border-radius: var(--r-md); background: var(--clr-surface-2);
+      border: 2px solid var(--clr-border); cursor: pointer;
+      transition: all var(--t-fast); text-align: center;
+    }
+    .choice-card:hover { border-color: rgba(245,166,35,0.4); background: rgba(245,166,35,0.04); }
+    .choice-card.selected { border-color: var(--clr-gold); background: rgba(245,166,35,0.08); }
+    .choice-card .choice-icon { font-size: 2rem; margin-bottom: 6px; }
+    .choice-card .choice-label { font-size: 0.88rem; font-weight: 600; color: var(--clr-text); }
+    .choice-card .choice-sub   { font-size: 0.75rem; color: var(--clr-text-muted); margin-top: 2px; }
+
+    /* Season cards: 4 columns */
+    .season-grid { display: grid; grid-template-columns: repeat(4,1fr); gap: var(--sp-sm); }
+
+    /* Number input */
+    .number-input { display: flex; align-items: center; gap: var(--sp-sm); }
+    .num-btn {
+      width: 42px; height: 42px; border-radius: 50%;
+      background: var(--clr-surface-2); border: 1px solid var(--clr-border);
+      color: var(--clr-white); font-size: 1.4rem; font-weight: 300;
+      display: flex; align-items: center; justify-content: center; cursor: pointer;
+      transition: all var(--t-fast);
+    }
+    .num-btn:hover { background: rgba(245,166,35,0.15); border-color: rgba(245,166,35,0.4); }
+    .num-display {
+      font-family: var(--ff-heading); font-size: 2rem; font-weight: 700;
+      color: var(--clr-white); min-width: 60px; text-align: center;
+    }
+
+    /* Budget slider */
+    .budget-slider-wrap { padding: var(--sp-md) 0; }
+    .budget-slider {
+      -webkit-appearance: none; width: 100%; height: 6px;
+      border-radius: 3px; outline: none;
+      background: linear-gradient(to right, var(--clr-gold) 0%, var(--clr-gold) 50%, var(--clr-surface-2) 50%);
+      cursor: pointer;
+    }
+    .budget-slider::-webkit-slider-thumb {
+      -webkit-appearance: none; width: 22px; height: 22px; border-radius: 50%;
+      background: var(--grad-gold); cursor: pointer;
+      box-shadow: 0 0 10px rgba(245,166,35,0.5);
+    }
+    .budget-label-row {
+      display: flex; justify-content: space-between;
+      font-size: 0.8rem; color: var(--clr-text-muted); margin-top: 8px;
+    }
+    .budget-display {
+      text-align: center; margin-top: var(--sp-md);
+      font-family: var(--ff-heading); font-size: 1.8rem;
+      background: var(--grad-gold); -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent; background-clip: text;
+    }
+
+    /* Nav buttons */
+    .step-nav { display: flex; justify-content: space-between; margin-top: var(--sp-xl); gap: var(--sp-sm); }
+    .step-nav .btn { flex: 1; justify-content: center; }
+
+    /* Hotel finder */
+    .hotel-finder { margin-top: var(--sp-lg); }
+    .maps-frame {
+      width: 100%; height: 420px; border-radius: var(--r-md);
+      border: 1px solid var(--clr-border); overflow: hidden;
+    }
+    .maps-frame iframe { width: 100%; height: 100%; border: none; }
+
+    /* Summary */
+    .summary-grid { display: grid; grid-template-columns: 1fr 1fr; gap: var(--sp-sm); }
+    .summary-item {
+      background: var(--clr-surface-2); border: 1px solid var(--clr-border);
+      border-radius: var(--r-sm); padding: var(--sp-md);
+    }
+    .summary-item .s-label { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--clr-gold); margin-bottom: 4px; }
+    .summary-item .s-value { font-size: 1rem; font-weight: 600; color: var(--clr-white); }
+
+    /* Progress bar */
+    .progress-bar {
+      height: 3px; background: var(--clr-border); border-radius: 3px; margin-bottom: var(--sp-xl); overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%; background: var(--grad-gold); border-radius: 3px;
+      transition: width var(--t-med);
+    }
+
+    @media (max-width: 600px) {
+      .planner-card { padding: var(--sp-lg); }
+      .choice-grid { grid-template-columns: 1fr 1fr; }
+      .season-grid { grid-template-columns: repeat(2,1fr); }
+      .summary-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <nav class="navbar" id="navbar">
+    <div class="container nav-inner">
+      <a href="index.html" class="nav-logo"><div class="logo-icon">🇮🇳</div><span>Incredible India</span></a>
+      <div class="hamburger" id="hamburger"><span></span><span></span><span></span></div>
+      <ul class="nav-links" id="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="destinations.html">Destinations</a></li>
+        <li><a href="culture.html">Culture</a></li>
+        <li><a href="logistics.html">Plan Your Trip</a></li>
+        <li><a href="itinerary.html">Itineraries</a></li>
+        <li><a href="mustdo.html">Must-Do</a></li>
+        <li><a href="flights.html">Flights</a></li>
+        <li><a href="booking.html">Book Now</a></li>
+        <li><a href="planner.html" class="nav-cta">Start Planning</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <div class="planner-wrap">
+    <div class="container">
+      <div class="text-center" style="margin-bottom: var(--sp-xl);">
+        <span class="label">🗺️ Your Personal Trip Planner</span>
+        <h1 class="display-2" style="color:var(--clr-white);margin:0.5rem 0 0.5rem;">Plan Your Perfect India Trip</h1>
+        <p class="text-muted">Answer 6 quick questions and we'll help you find the ideal plan and hotels.</p>
+      </div>
+
+      <div class="planner-card">
+        <!-- PROGRESS BAR -->
+        <div class="progress-bar"><div class="progress-fill" id="progress-fill" style="width:16.6%"></div></div>
+
+        <!-- STEP INDICATORS -->
+        <div class="step-indicator">
+          <div class="step-dot active" id="dot-1">1</div>
+          <div class="step-line" id="line-1"></div>
+          <div class="step-dot" id="dot-2">2</div>
+          <div class="step-line" id="line-2"></div>
+          <div class="step-dot" id="dot-3">3</div>
+          <div class="step-line" id="line-3"></div>
+          <div class="step-dot" id="dot-4">4</div>
+          <div class="step-line" id="line-4"></div>
+          <div class="step-dot" id="dot-5">5</div>
+          <div class="step-line" id="line-5"></div>
+          <div class="step-dot" id="dot-6">6</div>
+        </div>
+
+        <!-- STEP 1: Location -->
+        <div class="planner-step active" id="step-1">
+          <h2 class="step-title">📍 Where are you travelling from?</h2>
+          <p class="step-subtitle">Tell us your current city or country so we can suggest the best routes and flights.</p>
+          <div class="form-group">
+            <label class="form-label" for="from-location">Your Current Location / Country</label>
+            <input class="form-input" type="text" id="from-location" placeholder="e.g. London, UK · New York, USA · Dubai, UAE">
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="traveller-name">Your Name (Optional)</label>
+            <input class="form-input" type="text" id="traveller-name" placeholder="e.g. Priya, James...">
+          </div>
+          <div class="step-nav">
+            <button class="btn btn-primary" onclick="goStep(2)">Next — Where to? →</button>
+          </div>
+        </div>
+
+        <!-- STEP 2: Destination -->
+        <div class="planner-step" id="step-2">
+          <h2 class="step-title">🗺️ Where do you want to go?</h2>
+          <p class="step-subtitle">Choose one or more destinations in India you'd love to visit.</p>
+          <div class="form-group">
+            <label class="form-label" for="destination-select">Primary Destination</label>
+            <select class="form-select" id="destination-select">
+              <option value="">— Select a destination —</option>
+              <optgroup label="🇮🇳 India — Heritage &amp; History">
+                <option value="delhi">Delhi — Capital &amp; Mughal History</option>
+                <option value="agra">Agra — Taj Mahal &amp; Mughal Empire</option>
+                <option value="jaipur">Jaipur — Pink City &amp; Rajput Palaces</option>
+                <option value="varanasi">Varanasi — Sacred Ghats &amp; Ganges</option>
+                <option value="hampi">Hampi — Ancient Vijayanagara Ruins</option>
+                <option value="khajuraho">Khajuraho — UNESCO Temple Sculptures</option>
+                <option value="mysore">Mysore — Royal Palace &amp; Silk City</option>
+                <option value="jodhpur">Jodhpur — Blue City &amp; Mehrangarh Fort</option>
+                <option value="udaipur">Udaipur — City of Lakes &amp; Palaces</option>
+              </optgroup>
+              <optgroup label="🌴 India — Nature &amp; Adventure">
+                <option value="kerala">Kerala — Backwaters &amp; Tropical Nature</option>
+                <option value="goa">Goa — Beaches &amp; Portuguese Culture</option>
+                <option value="ladakh">Ladakh — Himalayas &amp; Buddhist Culture</option>
+                <option value="munnar">Munnar — Tea Gardens &amp; Hill Stations</option>
+                <option value="rishikesh">Rishikesh — Yoga, Adventure &amp; Ganges</option>
+                <option value="darjeeling">Darjeeling — Himalayan Toy Train &amp; Tea</option>
+                <option value="andaman">Andaman Islands — Crystal Waters &amp; Coral</option>
+                <option value="coorg">Coorg — Coffee Estates &amp; Forests</option>
+                <option value="spiti">Spiti Valley — Remote Himalayan Desert</option>
+              </optgroup>
+              <optgroup label="🏙️ India — Cities">
+                <option value="mumbai">Mumbai — Bollywood &amp; Coastal City Life</option>
+                <option value="bangalore">Bangalore — Tech Hub &amp; Garden City</option>
+                <option value="chennai">Chennai — South India Gateway &amp; Temples</option>
+                <option value="kolkata">Kolkata — Colonial Heritage &amp; Culture</option>
+                <option value="hyderabad">Hyderabad — Biryani City &amp; Golconda Fort</option>
+                <option value="pune">Pune — Hill Forts &amp; University City</option>
+                <option value="amritsar">Amritsar — Golden Temple &amp; Punjab</option>
+              </optgroup>
+              <optgroup label="🌏 Asia">
+                <option value="bangkok">Bangkok, Thailand — Temples &amp; Street Food</option>
+                <option value="bali">Bali, Indonesia — Jungle Temples &amp; Beaches</option>
+                <option value="tokyo">Tokyo, Japan — Anime, Shrines &amp; Ramen</option>
+                <option value="singapore">Singapore — Gardens by the Bay &amp; Marina</option>
+                <option value="dubai">Dubai, UAE — Desert Luxury &amp; Burj Khalifa</option>
+                <option value="nepal">Kathmandu, Nepal — Everest Gateway</option>
+                <option value="srilanka">Sri Lanka — Sigiriya Rock &amp; Tea Hills</option>
+                <option value="vietnam">Hanoi / Hoi An, Vietnam — Old Towns &amp; Street Life</option>
+                <option value="maldives">Maldives — Overwater Bungalows &amp; Reefs</option>
+              </optgroup>
+              <optgroup label="🌍 Europe">
+                <option value="paris">Paris, France — Eiffel Tower &amp; Cafés</option>
+                <option value="rome">Rome, Italy — Colosseum &amp; Vatican</option>
+                <option value="london">London, UK — Royalty &amp; Museums</option>
+                <option value="barcelona">Barcelona, Spain — Gaudí &amp; Beaches</option>
+                <option value="amsterdam">Amsterdam, Netherlands — Canals &amp; Art</option>
+                <option value="santorini">Santorini, Greece — Whitewashed Cliffs &amp; Sunset</option>
+              </optgroup>
+              <optgroup label="🌎 Americas &amp; Africa">
+                <option value="nyc">New York, USA — Times Square &amp; Central Park</option>
+                <option value="cancun">Cancun, Mexico — Maya Ruins &amp; Carribean</option>
+                <option value="rio">Rio de Janeiro, Brazil — Carnival &amp; Christ the Redeemer</option>
+                <option value="capetown">Cape Town, South Africa — Table Mountain &amp; Safari gateway</option>
+                <option value="masai">Masai Mara, Kenya — Big 5 Wildlife Safari</option>
+                <option value="peru">Machu Picchu, Peru — Lost Inca City</option>
+              </optgroup>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Trip Type</label>
+            <div class="choice-grid">
+              <div class="choice-card" data-group="triptype" data-value="leisure" onclick="selectChoice(this)">
+                <div class="choice-icon">🌴</div>
+                <div class="choice-label">Leisure &amp; Relaxation</div>
+                <div class="choice-sub">Sightseeing, beaches, slow travel</div>
+              </div>
+              <div class="choice-card" data-group="triptype" data-value="adventure" onclick="selectChoice(this)">
+                <div class="choice-icon">🏔️</div>
+                <div class="choice-label">Adventure &amp; Sports</div>
+                <div class="choice-sub">Trekking, rafting, camping</div>
+              </div>
+              <div class="choice-card" data-group="triptype" data-value="culture" onclick="selectChoice(this)">
+                <div class="choice-icon">🎨</div>
+                <div class="choice-label">Culture &amp; History</div>
+                <div class="choice-sub">Temples, forts, festivals</div>
+              </div>
+              <div class="choice-card" data-group="triptype" data-value="food" onclick="selectChoice(this)">
+                <div class="choice-icon">🍛</div>
+                <div class="choice-label">Food &amp; Culinary</div>
+                <div class="choice-sub">Street food, cooking classes</div>
+              </div>
+            </div>
+          </div>
+          <div class="step-nav">
+            <button class="btn btn-ghost" onclick="goStep(1)">← Back</button>
+            <button class="btn btn-primary" onclick="goStep(3)">Next — When? →</button>
+          </div>
+        </div>
+
+        <!-- STEP 3: Season / Month -->
+        <div class="planner-step" id="step-3">
+          <h2 class="step-title">📅 When are you planning to visit?</h2>
+          <p class="step-subtitle">Pick a month or season — we'll flag any festivals or weather considerations.</p>
+          <div class="form-group">
+            <label class="form-label">Season</label>
+            <div class="season-grid">
+              <div class="choice-card" data-group="season" data-value="winter" onclick="selectChoice(this)">
+                <div class="choice-icon">❄️</div>
+                <div class="choice-label">Winter</div>
+                <div class="choice-sub">Oct – Feb · Perfect weather</div>
+              </div>
+              <div class="choice-card" data-group="season" data-value="spring" onclick="selectChoice(this)">
+                <div class="choice-icon">🌸</div>
+                <div class="choice-label">Spring</div>
+                <div class="choice-sub">Mar – Apr · Holi Festival</div>
+              </div>
+              <div class="choice-card" data-group="season" data-value="summer" onclick="selectChoice(this)">
+                <div class="choice-icon">☀️</div>
+                <div class="choice-label">Summer</div>
+                <div class="choice-sub">May – Jun · Hills &amp; North</div>
+              </div>
+              <div class="choice-card" data-group="season" data-value="monsoon" onclick="selectChoice(this)">
+                <div class="choice-icon">🌧️</div>
+                <div class="choice-label">Monsoon</div>
+                <div class="choice-sub">Jul – Sep · Lush &amp; Cheap</div>
+              </div>
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="month-select">Specific Month (Optional)</label>
+            <select class="form-select" id="month-select">
+              <option value="">— Select month —</option>
+              <option value="jan">January</option><option value="feb">February</option>
+              <option value="mar">March — 🎨 Holi</option><option value="apr">April</option>
+              <option value="may">May</option><option value="jun">June</option>
+              <option value="jul">July</option><option value="aug">August — 🇮🇳 Independence Day</option>
+              <option value="sep">September</option>
+              <option value="oct">October — 💃 Navratri / Dussehra</option>
+              <option value="nov">November — 🪔 Diwali</option>
+              <option value="dec">December</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="duration-select">Trip Duration</label>
+            <select class="form-select" id="duration-select">
+              <option value="5">5 Days</option>
+              <option value="7" selected>7 Days</option>
+              <option value="10">10 Days</option>
+              <option value="14">14 Days</option>
+              <option value="21">3 Weeks</option>
+              <option value="30">1 Month</option>
+            </select>
+          </div>
+          <div class="step-nav">
+            <button class="btn btn-ghost" onclick="goStep(2)">← Back</button>
+            <button class="btn btn-primary" onclick="goStep(4)">Next — Who's coming? →</button>
+          </div>
+        </div>
+
+        <!-- STEP 4: Group -->
+        <div class="planner-step" id="step-4">
+          <h2 class="step-title">👥 Who's joining you?</h2>
+          <p class="step-subtitle">We'll tailor recommendations for your travel group.</p>
+          <div class="form-group">
+            <label class="form-label">Group Type</label>
+            <div class="choice-grid">
+              <div class="choice-card" data-group="grouptype" data-value="solo" onclick="selectChoice(this)">
+                <div class="choice-icon">🧳</div>
+                <div class="choice-label">Solo Traveller</div>
+                <div class="choice-sub">Just me, independent</div>
+              </div>
+              <div class="choice-card" data-group="grouptype" data-value="couple" onclick="selectChoice(this)">
+                <div class="choice-icon">❤️</div>
+                <div class="choice-label">Couple</div>
+                <div class="choice-sub">Romantic &amp; shared experiences</div>
+              </div>
+              <div class="choice-card" data-group="grouptype" data-value="family" onclick="selectChoice(this)">
+                <div class="choice-icon">👨‍👩‍👧</div>
+                <div class="choice-label">Family</div>
+                <div class="choice-sub">With kids or extended family</div>
+              </div>
+              <div class="choice-card" data-group="grouptype" data-value="friends" onclick="selectChoice(this)">
+                <div class="choice-icon">🎉</div>
+                <div class="choice-label">Friends Group</div>
+                <div class="choice-sub">Group trip, social &amp; fun</div>
+              </div>
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Number of Travellers</label>
+            <div class="number-input">
+              <button class="num-btn" onclick="adjustNum(-1)">−</button>
+              <div class="num-display" id="num-travellers">2</div>
+              <button class="num-btn" onclick="adjustNum(1)">+</button>
+              <span class="text-muted" style="font-size:0.85rem;margin-left:0.5rem;">people total</span>
+            </div>
+          </div>
+          <div class="step-nav">
+            <button class="btn btn-ghost" onclick="goStep(3)">← Back</button>
+            <button class="btn btn-primary" onclick="goStep(5)">Next — Budget? →</button>
+          </div>
+        </div>
+
+        <!-- STEP 5: Budget -->
+        <div class="planner-step" id="step-5">
+          <h2 class="step-title">💰 What's your daily budget?</h2>
+          <p class="step-subtitle">Per person, per day. This helps us recommend the right hotels and experiences.</p>
+          <div class="form-group">
+            <label class="form-label">Daily Budget (Per Person)</label>
+            <div class="budget-slider-wrap">
+              <input type="range" class="budget-slider" id="budget-slider" min="0" max="100" value="40" oninput="updateBudget(this.value)">
+              <div class="budget-label-row">
+                <span>🎒 Budget<br>₹1,500/day</span>
+                <span>🧳 Mid-Range<br>₹5,000/day</span>
+                <span>💎 Luxury<br>₹20,000+/day</span>
+              </div>
+              <div class="budget-display" id="budget-display">₹3,500 / day per person</div>
+            </div>
+          </div>
+          <div class="form-group" style="margin-top: var(--sp-lg);">
+            <label class="form-label">Total Estimated Trip Budget</label>
+            <div class="glass-card" style="padding: var(--sp-md); display: flex; justify-content: space-between; align-items: center;">
+              <span class="text-muted" style="font-size:0.88rem;" id="budget-calc-label">7 days × 2 people × ₹3,500</span>
+              <span id="total-budget" style="font-size:1.3rem;font-weight:700;font-family:var(--ff-heading);color:var(--clr-gold);">₹49,000</span>
+            </div>
+          </div>
+          <div class="step-nav">
+            <button class="btn btn-ghost" onclick="goStep(4)">← Back</button>
+            <button class="btn btn-primary" onclick="goStep(6)">Next — Hotels? →</button>
+          </div>
+        </div>
+
+        <!-- STEP 6: Hotel Pre-booking -->
+        <div class="planner-step" id="step-6">
+          <h2 class="step-title">🏨 Have you pre-booked hotels?</h2>
+          <p class="step-subtitle">If you haven't booked yet, we can show you top-rated 4-star hotels near your destination on Google Maps.</p>
+          <div class="form-group">
+            <div class="choice-grid">
+              <div class="choice-card" data-group="hotelbook" data-value="yes" onclick="selectChoice(this); showHotelSection('yes')">
+                <div class="choice-icon">✅</div>
+                <div class="choice-label">Yes, Already Booked</div>
+                <div class="choice-sub">Great! Skip to your summary</div>
+              </div>
+              <div class="choice-card" data-group="hotelbook" data-value="no" onclick="selectChoice(this); showHotelSection('no')">
+                <div class="choice-icon">🔍</div>
+                <div class="choice-label">No, Help Me Find Hotels</div>
+                <div class="choice-sub">Show me 4-star options nearby</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Hotel finder (shown when No is selected) -->
+          <div class="hotel-finder" id="hotel-finder" style="display:none;">
+            <div class="divider"></div>
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom: var(--sp-md);">
+              <div>
+                <h4 style="color:var(--clr-white);">🏨 4-Star Hotels Near <span id="hotel-dest-name">Your Destination</span></h4>
+                <p class="text-muted" style="font-size:0.82rem;">Filtered to 4-star rated hotels only. Click a pin to view details.</p>
+              </div>
+              <a id="open-maps-link" href="#" target="_blank" class="btn btn-ghost" style="padding:0.5rem 1rem;font-size:0.82rem;">Open in Google Maps ↗</a>
+            </div>
+            <div class="maps-frame">
+              <iframe id="hotel-map" src="" title="4-star hotels near destination" allowfullscreen loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+            </div>
+            <p class="text-muted" style="font-size:0.78rem;margin-top:0.75rem;">📌 We recommend booking via the hotel's own website or Booking.com for the best rates. Look for hotels rated 4-stars with 500+ reviews.</p>
+          </div>
+
+          <div class="step-nav" style="margin-top: var(--sp-lg);">
+            <button class="btn btn-ghost" onclick="goStep(5)">← Back</button>
+            <button class="btn btn-primary" onclick="showSummary()">🎉 See My Trip Summary →</button>
+          </div>
+        </div>
+
+        <!-- SUMMARY -->
+        <div class="planner-step" id="step-summary">
+          <div style="text-align:center; margin-bottom: var(--sp-lg);">
+            <div style="font-size:3rem;">🎉</div>
+            <h2 class="step-title" style="margin-top:0.5rem;">Your Trip Plan is Ready!</h2>
+            <p class="step-subtitle" id="summary-greeting">Here's a summary of your India adventure.</p>
+          </div>
+          <div class="summary-grid" id="summary-grid"></div>
+          <div class="divider" style="margin: var(--sp-lg) 0;"></div>
+          <div class="glass-card" style="padding: var(--sp-md); margin-bottom: var(--sp-md);">
+            <p style="font-size:0.88rem; color: var(--clr-text-muted);" id="season-advice"></p>
+          </div>
+          <div style="display:flex; gap: var(--sp-md); flex-wrap:wrap; justify-content:center;">
+            <a href="flights.html" class="btn btn-primary">✈️ Search Flights</a>
+            <a href="itinerary.html" class="btn btn-ghost">📅 View Itineraries</a>
+            <a href="destinations.html" class="btn btn-ghost">🗺️ Explore Destinations</a>
+          </div>
+          <div class="text-center" style="margin-top: var(--sp-lg);">
+            <button class="btn btn-ghost" style="font-size:0.82rem;" onclick="window.location.reload()">Start Over →</button>
+          </div>
+        </div>
+
+      </div><!-- /.planner-card -->
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+  <script>
+    let currentStep = 1;
+    const totalSteps = 6;
+    let numTravellers = 2;
+    let budgetPerDay = 3500;
+
+    const destinationMapQueries = {
+      delhi:     { name: 'Delhi', query: '4+star+hotels+near+Connaught+Place+New+Delhi+India' },
+      agra:      { name: 'Agra (Taj Mahal)', query: '4+star+hotels+near+Taj+Mahal+Agra+India' },
+      jaipur:    { name: 'Jaipur', query: '4+star+hotels+near+Amber+Fort+Jaipur+Rajasthan+India' },
+      kerala:    { name: 'Kerala (Alleppey)', query: '4+star+hotels+near+Alleppey+Kerala+India' },
+      goa:       { name: 'Goa', query: '4+star+hotels+near+Calangute+Beach+Goa+India' },
+      varanasi:  { name: 'Varanasi', query: '4+star+hotels+near+Ghats+Varanasi+India' },
+      ladakh:    { name: 'Leh, Ladakh', query: '4+star+hotels+near+Leh+Ladakh+India' },
+      mumbai:    { name: 'Mumbai', query: '4+star+hotels+near+Marine+Drive+Mumbai+India' },
+      hampi:     { name: 'Hampi', query: '4+star+hotels+near+Hampi+Karnataka+India' },
+      munnar:    { name: 'Munnar', query: '4+star+hotels+near+Munnar+Kerala+India' },
+      rishikesh: { name: 'Rishikesh', query: '4+star+hotels+near+Rishikesh+Uttarakhand+India' },
+      khajuraho: { name: 'Khajuraho', query: '4+star+hotels+near+Khajuraho+Madhya+Pradesh+India' },
+      mysore:    { name: 'Mysore', query: '4+star+hotels+near+Mysore+palace+Karnataka+India' },
+      jodhpur:   { name: 'Jodhpur', query: '4+star+hotels+near+Mehrangarh+Fort+Jodhpur+India' },
+      udaipur:   { name: 'Udaipur', query: '4+star+hotels+near+Lake+Pichola+Udaipur+India' },
+      darjeeling:{ name: 'Darjeeling', query: '4+star+hotels+near+Darjeeling+West+Bengal+India' },
+      andaman:   { name: 'Andaman Islands', query: '4+star+hotels+near+Port+Blair+Andaman+India' },
+      coorg:     { name: 'Coorg', query: '4+star+hotels+near+Coorg+Karnataka+India' },
+      spiti:     { name: 'Spiti Valley', query: '4+star+hotels+near+Kaza+Spiti+Valley+India' },
+      bangalore: { name: 'Bangalore', query: '4+star+hotels+near+MG+Road+Bangalore+India' },
+      chennai:   { name: 'Chennai', query: '4+star+hotels+near+Marina+Beach+Chennai+India' },
+      kolkata:   { name: 'Kolkata', query: '4+star+hotels+near+Park+Street+Kolkata+India' },
+      hyderabad: { name: 'Hyderabad', query: '4+star+hotels+near+Charminar+Hyderabad+India' },
+      pune:      { name: 'Pune', query: '4+star+hotels+near+Pune+Maharashtra+India' },
+      amritsar:  { name: 'Amritsar', query: '4+star+hotels+near+Golden+Temple+Amritsar+India' },
+      bangkok:   { name: 'Bangkok, Thailand', query: '4+star+hotels+near+Khao+San+Road+Bangkok+Thailand' },
+      bali:      { name: 'Bali, Indonesia', query: '4+star+hotels+near+Ubud+Bali+Indonesia' },
+      tokyo:     { name: 'Tokyo, Japan', query: '4+star+hotels+near+Shinjuku+Tokyo+Japan' },
+      singapore: { name: 'Singapore', query: '4+star+hotels+near+Marina+Bay+Sands+Singapore' },
+      dubai:     { name: 'Dubai, UAE', query: '4+star+hotels+near+Burj+Khalifa+Dubai+UAE' },
+      nepal:     { name: 'Kathmandu, Nepal', query: '4+star+hotels+near+Thamel+Kathmandu+Nepal' },
+      srilanka:  { name: 'Sri Lanka', query: '4+star+hotels+near+Colombo+Sri+Lanka' },
+      vietnam:   { name: 'Hoi An, Vietnam', query: '4+star+hotels+near+Hoi+An+ancient+town+Vietnam' },
+      maldives:  { name: 'Maldives', query: '4+star+resort+near+Male+Maldives' },
+      paris:     { name: 'Paris, France', query: '4+star+hotels+near+Eiffel+Tower+Paris+France' },
+      rome:      { name: 'Rome, Italy', query: '4+star+hotels+near+Colosseum+Rome+Italy' },
+      london:    { name: 'London, UK', query: '4+star+hotels+near+Big+Ben+London+UK' },
+      barcelona: { name: 'Barcelona, Spain', query: '4+star+hotels+near+Sagrada+Familia+Barcelona+Spain' },
+      amsterdam: { name: 'Amsterdam', query: '4+star+hotels+near+Rijksmuseum+Amsterdam+Netherlands' },
+      santorini: { name: 'Santorini, Greece', query: '4+star+hotels+near+Oia+Santorini+Greece' },
+      nyc:       { name: 'New York, USA', query: '4+star+hotels+near+Times+Square+New+York+USA' },
+      cancun:    { name: 'Cancun, Mexico', query: '4+star+hotels+near+Cancun+Hotel+Zone+Mexico' },
+      rio:       { name: 'Rio de Janeiro', query: '4+star+hotels+near+Copacabana+Beach+Rio+de+Janeiro+Brazil' },
+      capetown:  { name: 'Cape Town', query: '4+star+hotels+near+Table+Mountain+Cape+Town+South+Africa' },
+      masai:     { name: 'Masai Mara, Kenya', query: '4+star+safari+lodges+near+Masai+Mara+Kenya' },
+      peru:      { name: 'Machu Picchu, Peru', query: '4+star+hotels+near+Machu+Picchu+Peru' },
+    };
+
+    const seasonAdvice = {
+      winter:  '❄️ <strong>October–February is India\'s best travel season</strong> — cool, clear skies and comfortable temperatures across most regions. Perfect for the Golden Triangle, Rajasthan, and Goa. Book accommodation 2–3 months ahead during this peak period.',
+      spring:  '🌸 <strong>March–April brings Holi</strong> — one of India\'s most unforgettable festivals. North India is warming up but still pleasant. South India and Kerala are excellent. Avoid the Thar Desert in Rajasthan as early heat builds.',
+      summer:  '☀️ <strong>May–June is hot on the plains</strong> (40°C+) but <strong>ideal for hill stations</strong> like Manali, Shimla, Munnar, and Ladakh (which opens from June). Monsoon arrives in Kerala from June 1st — lush but humid.',
+      monsoon: '🌧️ <strong>July–September is monsoon season</strong> — India is at its most spectacularly green and lush. Prices drop significantly. Kerala backwaters are gorgeous. Avoid Rajasthan (flooding risk) and Ladakh (blocked passes). A hidden gem season for budget travellers.',
+    };
+
+    function goStep(n) {
+      document.getElementById(`step-${currentStep}`)?.classList.remove('active');
+      if (n <= totalSteps) {
+        document.getElementById(`step-${n}`)?.classList.add('active');
+        // Update dots
+        for (let i = 1; i <= totalSteps; i++) {
+          const dot = document.getElementById(`dot-${i}`);
+          dot.classList.remove('active','done');
+          if (i < n) dot.classList.add('done');
+          if (i === n) dot.classList.add('active');
+        }
+        for (let i = 1; i < totalSteps; i++) {
+          document.getElementById(`line-${i}`)?.classList.toggle('done', i < n);
+        }
+        document.getElementById('progress-fill').style.width = `${(n / totalSteps) * 100}%`;
+      }
+      currentStep = n;
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function selectChoice(el) {
+      const group = el.dataset.group;
+      document.querySelectorAll(`.choice-card[data-group="${group}"]`).forEach(c => c.classList.remove('selected'));
+      el.classList.add('selected');
+      // Auto-set traveller count for solo / couple
+      if (group === 'grouptype') {
+        if (el.dataset.value === 'solo')   { numTravellers = 1; document.getElementById('num-travellers').textContent = 1; recalcTotal(); }
+        if (el.dataset.value === 'couple') { numTravellers = 2; document.getElementById('num-travellers').textContent = 2; recalcTotal(); }
+        if (el.dataset.value === 'family' && numTravellers < 3) { numTravellers = 3; document.getElementById('num-travellers').textContent = 3; recalcTotal(); }
+      }
+    }
+
+    function adjustNum(delta) {
+      numTravellers = Math.max(1, Math.min(20, numTravellers + delta));
+      document.getElementById('num-travellers').textContent = numTravellers;
+      recalcTotal();
+    }
+
+    function updateBudget(v) {
+      // Map slider 0–100 to budget range ₹1,000–₹25,000 (exponential)
+      const minB = 1000, maxB = 25000;
+      budgetPerDay = Math.round(minB * Math.pow(maxB / minB, v / 100));
+      document.getElementById('budget-display').textContent = `₹${budgetPerDay.toLocaleString('en-IN')} / day per person`;
+      // Update slider gradient
+      const slider = document.getElementById('budget-slider');
+      slider.style.background = `linear-gradient(to right, var(--clr-gold) 0%, var(--clr-gold) ${v}%, var(--clr-surface-2) ${v}%)`;
+      recalcTotal();
+    }
+
+    function recalcTotal() {
+      const duration = parseInt(document.getElementById('duration-select')?.value || 7);
+      const total = numTravellers * budgetPerDay * duration;
+      document.getElementById('total-budget').textContent = `₹${total.toLocaleString('en-IN')}`;
+      document.getElementById('budget-calc-label').textContent = `${duration} days × ${numTravellers} people × ₹${budgetPerDay.toLocaleString('en-IN')}`;
+    }
+
+    function showHotelSection(choice) {
+      const finder = document.getElementById('hotel-finder');
+      if (choice === 'no') {
+        finder.style.display = 'block';
+        const destVal = document.getElementById('destination-select')?.value || 'delhi';
+        const info = destinationMapQueries[destVal] || destinationMapQueries.delhi;
+        document.getElementById('hotel-dest-name').textContent = info.name;
+        const mapUrl = `https://maps.google.com/maps?q=${info.query}&output=embed&t=m&z=14`;
+        document.getElementById('hotel-map').src = mapUrl;
+        document.getElementById('open-maps-link').href = `https://www.google.com/maps/search/${info.query}`;
+        finder.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      } else {
+        finder.style.display = 'none';
+      }
+    }
+
+    function bookHotelNow() {
+      const destVal = document.getElementById('destination-select')?.value || 'delhi';
+      const info = destinationMapQueries[destVal] || destinationMapQueries.delhi;
+      const duration = parseInt(document.getElementById('duration-select')?.value || 7);
+      const nightlyRate = Math.round(budgetPerDay * 1.2); // approx hotel rate from budget
+      const totalHotelCost = nightlyRate * duration;
+      const params = new URLSearchParams({
+        type:   'hotel',
+        dest:   info.name,
+        hotel:  'Top-Rated 4-Star Hotel · ' + info.name,
+        nights: duration,
+        pax:    numTravellers,
+        price:  totalHotelCost,
+        date:   new Date().toDateString(),
+      });
+      window.location.href = 'booking.html?' + params.toString();
+    }
+
+    function showSummary() {
+      // gather values
+      const from    = document.getElementById('from-location').value || 'Not specified';
+      const name    = document.getElementById('traveller-name').value;
+      const destEl  = document.getElementById('destination-select');
+      const dest    = destEl.options[destEl.selectedIndex]?.text || 'India';
+      const triptype= document.querySelector('.choice-card[data-group="triptype"].selected')?.dataset.value || 'leisure';
+      const seasonEl= document.querySelector('.choice-card[data-group="season"].selected')?.dataset.value || 'winter';
+      const monthEl = document.getElementById('month-select');
+      const month   = monthEl.options[monthEl.selectedIndex]?.text || 'Any time';
+      const duration= document.getElementById('duration-select').value || 7;
+      const grouptype= document.querySelector('.choice-card[data-group="grouptype"].selected')?.dataset.value || 'couple';
+      const total   = numTravellers * budgetPerDay * parseInt(duration);
+      const hotelBooked = document.querySelector('.choice-card[data-group="hotelbook"].selected')?.dataset.value === 'yes';
+
+      // switch to summary
+      document.getElementById(`step-${currentStep}`)?.classList.remove('active');
+      document.getElementById('step-summary').classList.add('active');
+      document.getElementById('progress-fill').style.width = '100%';
+      for (let i = 1; i <= totalSteps; i++) {
+        const dot = document.getElementById(`dot-${i}`);
+        dot.classList.remove('active'); dot.classList.add('done');
+      }
+      for (let i = 1; i < totalSteps; i++) document.getElementById(`line-${i}`)?.classList.add('done');
+
+      if (name) document.getElementById('summary-greeting').textContent = `Here's your India adventure summary, ${name}!`;
+
+      const groupLabels = { solo:'Solo Traveller', couple:'Couple', family:'Family', friends:'Friends Group' };
+      const tripLabels  = { leisure:'Leisure & Relaxation', adventure:'Adventure & Sports', culture:'Culture & History', food:'Food & Culinary' };
+      const seasonLabels= { winter:'Winter (Oct–Feb)', spring:'Spring (Mar–Apr)', summer:'Summer (May–Jun)', monsoon:'Monsoon (Jul–Sep)' };
+
+      document.getElementById('summary-grid').innerHTML = `
+        <div class="summary-item"><div class="s-label">Travelling From</div><div class="s-value">📍 ${from}</div></div>
+        <div class="summary-item"><div class="s-label">Destination</div><div class="s-value">🗺️ ${dest}</div></div>
+        <div class="summary-item"><div class="s-label">Trip Type</div><div class="s-value">${tripLabels[triptype] || triptype}</div></div>
+        <div class="summary-item"><div class="s-label">When</div><div class="s-value">📅 ${month} · ${seasonLabels[seasonEl]||'Any season'}</div></div>
+        <div class="summary-item"><div class="s-label">Duration</div><div class="s-value">⏱ ${duration} Days</div></div>
+        <div class="summary-item"><div class="s-label">Group</div><div class="s-value">👥 ${groupLabels[grouptype]||grouptype} · ${numTravellers} people</div></div>
+        <div class="summary-item"><div class="s-label">Daily Budget / Person</div><div class="s-value">💰 ₹${budgetPerDay.toLocaleString('en-IN')}</div></div>
+        <div class="summary-item"><div class="s-label">Total Estimated Cost</div><div class="s-value" style="color:var(--clr-gold);">₹${total.toLocaleString('en-IN')}</div></div>
+        <div class="summary-item" style="grid-column:1/-1"><div class="s-label">Hotels</div><div class="s-value">${hotelBooked ? '✅ Pre-booked' : '🔍 Not yet booked — check logistics for booking tips'}</div></div>
+      `;
+
+      document.getElementById('season-advice').innerHTML = seasonAdvice[seasonEl] || seasonAdvice.winter;
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+  </script>
+</body>
+</html>

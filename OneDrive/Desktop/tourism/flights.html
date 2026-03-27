@@ -1,0 +1,741 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Search and compare flights to India and worldwide destinations. Find the best available flights from your city to your dream destination.">
+  <title>Flight Search — Incredible India</title>
+  <link rel="stylesheet" href="index.css">
+  <style>
+    .flights-wrap {
+      min-height: 100vh;
+      padding: 120px 0 80px;
+      background:
+        radial-gradient(ellipse at 70% 0%, rgba(0,201,177,0.07) 0%, transparent 55%),
+        radial-gradient(ellipse at 20% 80%, rgba(245,166,35,0.05) 0%, transparent 50%);
+    }
+    .search-card {
+      background: var(--clr-surface);
+      border: 1px solid var(--clr-border);
+      border-radius: var(--r-lg);
+      padding: var(--sp-xl);
+      max-width: 900px;
+      margin: 0 auto;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.4);
+    }
+    .trip-type-row {
+      display: flex; gap: var(--sp-md); flex-wrap: wrap; margin-bottom: var(--sp-lg);
+    }
+    .trip-type-btn {
+      padding: 0.45rem 1.2rem;
+      border-radius: var(--r-xl);
+      font-size: 0.85rem; font-weight: 600;
+      color: var(--clr-text-muted);
+      background: var(--clr-surface-2);
+      border: 1px solid var(--clr-border);
+      cursor: pointer;
+      transition: all var(--t-fast);
+    }
+    .trip-type-btn.active {
+      background: var(--grad-gold); color: #0a0c12; border-color: transparent;
+    }
+    .flight-form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: var(--sp-md);
+      margin-bottom: var(--sp-md);
+    }
+    .flight-form-bottom {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr auto;
+      gap: var(--sp-md);
+      align-items: end;
+      margin-bottom: var(--sp-lg);
+    }
+    .form-group { margin-bottom: 0; }
+    .form-label {
+      display: block; font-size: 0.78rem; font-weight: 700; letter-spacing: 0.08em;
+      text-transform: uppercase; color: var(--clr-gold); margin-bottom: 0.4rem;
+    }
+    .form-input, .form-select {
+      width: 100%; padding: 0.85rem 1.1rem;
+      background: var(--clr-surface-2); border: 1px solid var(--clr-border);
+      border-radius: var(--r-sm); color: var(--clr-text);
+      font-family: var(--ff-body); font-size: 0.95rem; outline: none;
+      transition: border-color var(--t-fast), box-shadow var(--t-fast);
+    }
+    .form-input:focus, .form-select:focus {
+      border-color: rgba(0,201,177,0.5);
+      box-shadow: 0 0 0 3px rgba(0,201,177,0.08);
+    }
+    .form-select option { background: #181d2e; }
+    .form-input::placeholder { color: var(--clr-text-muted); }
+    .swap-btn {
+      position: absolute; top: 50%; left: 50%;
+      transform: translate(-50%, -50%) rotate(90deg);
+      width: 36px; height: 36px; border-radius: 50%;
+      background: var(--clr-surface);
+      border: 2px solid var(--clr-border);
+      display: flex; align-items: center; justify-content: center;
+      cursor: pointer; font-size: 1rem;
+      transition: all var(--t-fast); z-index:2;
+    }
+    .swap-btn:hover { border-color: var(--clr-teal); background: rgba(0,201,177,0.1); }
+    .route-wrap { position: relative; display: flex; align-items: center; gap: var(--sp-md); }
+    .route-wrap .form-group { flex: 1; }
+
+    /* Results */
+    .results-section { max-width: 900px; margin: var(--sp-xl) auto 0; }
+    .result-header {
+      display: flex; justify-content: space-between; align-items: center;
+      margin-bottom: var(--sp-lg); flex-wrap: wrap; gap: var(--sp-sm);
+    }
+    .sort-bar { display: flex; gap: var(--sp-sm); flex-wrap: wrap; }
+    .sort-btn {
+      padding: 0.3rem 0.9rem;
+      border-radius: var(--r-xl);
+      font-size: 0.78rem; font-weight: 600;
+      color: var(--clr-text-muted);
+      background: var(--clr-surface);
+      border: 1px solid var(--clr-border);
+      cursor: pointer;
+      transition: all var(--t-fast);
+    }
+    .sort-btn.active { background: rgba(0,201,177,0.12); color: var(--clr-teal); border-color: rgba(0,201,177,0.3); }
+
+    .flight-card {
+      background: var(--clr-surface);
+      border: 1px solid var(--clr-border);
+      border-radius: var(--r-md);
+      padding: var(--sp-md) var(--sp-lg);
+      margin-bottom: var(--sp-sm);
+      display: grid;
+      grid-template-columns: 60px 1fr auto auto;
+      gap: var(--sp-md);
+      align-items: center;
+      cursor: pointer;
+      transition: all var(--t-med);
+      position: relative;
+      overflow: hidden;
+    }
+    .flight-card::before {
+      content: '';
+      position: absolute; left: 0; top: 0; bottom: 0;
+      width: 3px; background: var(--clr-border);
+      transition: background var(--t-fast);
+    }
+    .flight-card:hover { border-color: rgba(0,201,177,0.3); transform: translateY(-2px); box-shadow: 0 8px 30px rgba(0,0,0,0.3); }
+    .flight-card:hover::before { background: var(--clr-teal); }
+    .flight-card.best-value { border-color: rgba(245,166,35,0.2); }
+    .flight-card.best-value::before { background: var(--clr-gold); }
+
+    .airline-logo {
+      width: 52px; height: 52px; border-radius: var(--r-sm);
+      background: var(--clr-surface-2);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.5rem;
+      border: 1px solid var(--clr-border);
+    }
+    .flight-route {
+      display: flex; align-items: center; gap: var(--sp-md);
+    }
+    .airport-time {
+      text-align: center;
+    }
+    .airport-time .time {
+      font-family: var(--ff-heading); font-size: 1.3rem; font-weight: 700; color: var(--clr-white);
+    }
+    .airport-time .code {
+      font-size: 0.78rem; font-weight: 700; color: var(--clr-text-muted); letter-spacing: 0.1em; margin-top: 2px;
+    }
+    .route-line {
+      flex: 1; display: flex; flex-direction: column; align-items: center; gap: 4px;
+    }
+    .route-line .duration { font-size: 0.78rem; color: var(--clr-text-muted); font-weight: 600; }
+    .route-line .line {
+      width: 100%; height: 1px; background: var(--clr-border);
+      position: relative;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .route-line .line::before { content: '✈'; font-size: 0.85rem; color: var(--clr-teal); background: var(--clr-surface); padding: 0 4px; }
+    .route-line .stops { font-size: 0.72rem; color: var(--clr-text-muted); margin-top: 2px; }
+    .route-line .stops.direct { color: var(--clr-teal); font-weight: 600; }
+
+    .flight-meta { display: flex; flex-direction: column; gap: 4px; min-width: 120px; }
+    .meta-airline { font-size: 0.82rem; font-weight: 600; color: var(--clr-text); }
+    .meta-class { font-size: 0.72rem; color: var(--clr-text-muted); }
+    .meta-badge { display: flex; gap: 4px; flex-wrap: wrap; margin-top: 4px; }
+
+    .flight-price { text-align: right; }
+    .price-main {
+      font-family: var(--ff-heading); font-size: 1.5rem; font-weight: 700;
+      color: var(--clr-gold);
+    }
+    .price-per { font-size: 0.72rem; color: var(--clr-text-muted); margin-bottom: 6px; }
+    .book-btn {
+      display: inline-flex; align-items: center; gap: 4px;
+      padding: 0.45rem 1rem;
+      background: var(--grad-gold);
+      color: #0a0c12; border-radius: var(--r-xl);
+      font-size: 0.78rem; font-weight: 700;
+      transition: all var(--t-fast);
+      white-space: nowrap;
+    }
+    .book-btn:hover { transform: translateY(-1px); box-shadow: 0 4px 15px rgba(245,166,35,0.4); }
+
+    .badge-sm {
+      font-size: 0.65rem; font-weight: 700; padding: 0.15rem 0.5rem;
+      border-radius: var(--r-xl); letter-spacing: 0.05em;
+    }
+    .badge-best { background: rgba(245,166,35,0.15); color: var(--clr-gold); border: 1px solid rgba(245,166,35,0.3); }
+    .badge-fast { background: rgba(0,201,177,0.12); color: var(--clr-teal); border: 1px solid rgba(0,201,177,0.25); }
+    .badge-cheap { background: rgba(124,92,191,0.12); color: var(--clr-purple); border: 1px solid rgba(124,92,191,0.25); }
+
+    /* Empty / loading states */
+    .empty-state { text-align: center; padding: var(--sp-2xl) 0; display: none; }
+    .loading-bar {
+      height: 3px; background: linear-gradient(90deg, var(--clr-teal), var(--clr-gold), var(--clr-teal));
+      background-size: 200% 100%;
+      animation: loading 1.4s ease infinite;
+      border-radius: 3px; margin-bottom: var(--sp-lg); display: none;
+    }
+    @keyframes loading { 0%{background-position:200% 0} 100%{background-position:-200% 0} }
+
+    /* Filters sidebar (collapsible) */
+    .filters-row {
+      display: flex; gap: var(--sp-sm); flex-wrap: wrap;
+      margin-bottom: var(--sp-lg);
+    }
+    .filter-chip {
+      padding: 0.3rem 0.85rem;
+      border-radius: var(--r-xl);
+      font-size: 0.78rem; font-weight: 600;
+      color: var(--clr-text-muted);
+      background: var(--clr-surface);
+      border: 1px solid var(--clr-border);
+      cursor: pointer;
+      transition: all var(--t-fast);
+    }
+    .filter-chip.active { background: rgba(245,166,35,0.1); color: var(--clr-gold); border-color: rgba(245,166,35,0.3); }
+    .filter-chip:hover { border-color: rgba(255,255,255,0.25); color: var(--clr-text); }
+
+    .partner-note {
+      background: var(--clr-surface);
+      border: 1px solid var(--clr-border);
+      border-radius: var(--r-md);
+      padding: var(--sp-md);
+      font-size: 0.82rem;
+      color: var(--clr-text-muted);
+      margin-top: var(--sp-lg);
+      display: flex; gap: var(--sp-sm); align-items: flex-start;
+    }
+
+    @media (max-width: 768px) {
+      .flight-form-grid { grid-template-columns: 1fr; }
+      .flight-form-bottom { grid-template-columns: 1fr 1fr; }
+      .flight-card { grid-template-columns: 48px 1fr; grid-template-rows: auto auto; }
+      .flight-price { grid-column: 2; }
+      .flight-meta { display: none; }
+      .route-line { min-width: 80px; }
+    }
+    @media (max-width: 480px) {
+      .flight-form-bottom { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <nav class="navbar" id="navbar">
+    <div class="container nav-inner">
+      <a href="index.html" class="nav-logo"><div class="logo-icon">🇮🇳</div><span>Incredible India</span></a>
+      <div class="hamburger" id="hamburger"><span></span><span></span><span></span></div>
+      <ul class="nav-links" id="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="destinations.html">Destinations</a></li>
+        <li><a href="culture.html">Culture</a></li>
+        <li><a href="logistics.html">Plan Your Trip</a></li>
+        <li><a href="itinerary.html">Itineraries</a></li>
+        <li><a href="planner.html" class="nav-cta">Start Planning</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <div class="flights-wrap">
+    <div class="container">
+      <div class="text-center" style="margin-bottom:var(--sp-xl);">
+        <span class="label">✈️ Flight Search</span>
+        <h1 class="display-2" style="color:var(--clr-white);margin:0.5rem 0 0.5rem;">Find Your Flight</h1>
+        <p class="text-muted">Search available flights from your city to your dream destination.</p>
+      </div>
+
+      <div class="search-card">
+        <!-- Trip type selector -->
+        <div class="trip-type-row">
+          <button class="trip-type-btn active" onclick="setTripType('roundtrip',this)">↔ Round Trip</button>
+          <button class="trip-type-btn" onclick="setTripType('oneway',this)">→ One Way</button>
+          <button class="trip-type-btn" onclick="setTripType('multi',this)">✦ Multi-City</button>
+        </div>
+
+        <!-- Route inputs -->
+        <div class="route-wrap" style="margin-bottom:var(--sp-md);">
+          <div class="form-group" style="flex:1;">
+            <label class="form-label" for="from-city">From</label>
+            <input class="form-input" type="text" id="from-city" placeholder="City or Airport (e.g. Delhi · DEL)" list="city-list">
+          </div>
+          <button class="swap-btn" onclick="swapCities()" title="Swap cities" style="position:relative;transform:none;flex-shrink:0;top:auto;left:auto;margin-top:1.4rem;">⇄</button>
+          <div class="form-group" style="flex:1;">
+            <label class="form-label" for="to-city">To</label>
+            <input class="form-input" type="text" id="to-city" placeholder="City or Airport (e.g. Goa · GOI)" list="city-list">
+          </div>
+        </div>
+
+        <!-- Dates + Passengers -->
+        <div class="flight-form-bottom">
+          <div class="form-group">
+            <label class="form-label" for="depart-date">Departure</label>
+            <input class="form-input" type="date" id="depart-date">
+          </div>
+          <div class="form-group" id="return-wrap">
+            <label class="form-label" for="return-date">Return</label>
+            <input class="form-input" type="date" id="return-date">
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="passengers">Passengers</label>
+            <select class="form-select" id="passengers">
+              <option value="1">1 Passenger</option>
+              <option value="2">2 Passengers</option>
+              <option value="3">3 Passengers</option>
+              <option value="4">4 Passengers</option>
+              <option value="5">5 Passengers</option>
+              <option value="6">6+ Passengers</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="cabin-class">Class</label>
+            <select class="form-select" id="cabin-class">
+              <option value="economy">Economy</option>
+              <option value="premium">Premium Economy</option>
+              <option value="business">Business</option>
+              <option value="first">First Class</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Search Button -->
+        <div style="text-align:center;">
+          <button class="btn btn-primary" style="min-width:260px;font-size:1.05rem;padding:1rem 2.5rem;" onclick="searchFlights()">🔍 Search Flights</button>
+        </div>
+      </div>
+
+      <!-- Loading bar -->
+      <div id="loading-bar" class="loading-bar" style="max-width:900px;margin:var(--sp-md) auto 0;"></div>
+
+      <!-- Results Section -->
+      <div class="results-section" id="results-section" style="display:none;">
+        <div class="result-header">
+          <div>
+            <h2 id="results-title" style="color:var(--clr-white);font-size:1.3rem;font-family:var(--ff-heading);"></h2>
+            <p class="text-muted" style="font-size:0.82rem;" id="results-sub"></p>
+          </div>
+          <div class="sort-bar">
+            <button class="sort-btn active" onclick="sortFlights('best',this)">⭐ Best</button>
+            <button class="sort-btn" onclick="sortFlights('cheap',this)">💰 Cheapest</button>
+            <button class="sort-btn" onclick="sortFlights('fast',this)">⚡ Fastest</button>
+          </div>
+        </div>
+
+        <!-- Quick Filters -->
+        <div class="filters-row">
+          <span style="font-size:0.78rem;color:var(--clr-text-muted);align-self:center;">Filter:</span>
+          <button class="filter-chip active" onclick="toggleFilter('all',this)">All Airlines</button>
+          <button class="filter-chip" onclick="toggleFilter('direct',this)">Direct Only</button>
+          <button class="filter-chip" onclick="toggleFilter('morning',this)">🌅 Morning Dep.</button>
+          <button class="filter-chip" onclick="toggleFilter('evening',this)">🌆 Evening Dep.</button>
+          <button class="filter-chip" onclick="toggleFilter('under5k',this)">Under ₹5,000</button>
+        </div>
+
+        <div id="flight-list"></div>
+
+        <div class="partner-note">
+          <span style="font-size:1.2rem;flex-shrink:0;">ℹ️</span>
+          <span>Prices are indicative estimates based on average fares for the route. Final prices include taxes and fees. Click "Book Now" to be taken to the airline's booking portal where you can see live availability and complete your booking securely.</span>
+        </div>
+      </div>
+
+      <!-- Tips below -->
+      <div style="max-width:900px;margin:var(--sp-2xl) auto 0;">
+        <div class="section-divider"></div>
+        <h2 class="section-title">✈️ How to Find the Best Flight to India</h2>
+        <p class="section-subtitle">Insider tips for finding cheaper fares and smoother journeys.</p>
+        <div class="grid-3">
+          <div class="glass-card" style="padding:var(--sp-lg);">
+            <div style="font-size:2rem;margin-bottom:var(--sp-sm);">📅</div>
+            <h4 style="color:var(--clr-white);margin-bottom:6px;">Book Early</h4>
+            <p style="font-size:0.85rem;color:var(--clr-text-muted);">Fares to India are typically 30–40% cheaper when booked 6–8 weeks ahead vs. last minute. Peak season (Nov–Feb) sells out fast — book by October.</p>
+          </div>
+          <div class="glass-card" style="padding:var(--sp-lg);">
+            <div style="font-size:2rem;margin-bottom:var(--sp-sm);">📊</div>
+            <h4 style="color:var(--clr-white);margin-bottom:6px;">Mid-Week Flights</h4>
+            <p style="font-size:0.85rem;color:var(--clr-text-muted);">Tuesday, Wednesday, and Saturday departures are consistently cheaper than Friday or Sunday. Flexible travellers save ₹3,000–₹8,000 per ticket.</p>
+          </div>
+          <div class="glass-card" style="padding:var(--sp-lg);">
+            <div style="font-size:2rem;margin-bottom:var(--sp-sm);">🛩️</div>
+            <h4 style="color:var(--clr-white);margin-bottom:6px;">Hub Airports</h4>
+            <p style="font-size:0.85rem;color:var(--clr-text-muted);">Fly into Delhi (DEL) or Mumbai (BOM) — the most competitive hubs. Domestic connections within India via IndiGo, Vistara, or Air India are very affordable.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <datalist id="city-list">
+    <option value="Delhi (DEL)"><option value="Mumbai (BOM)"><option value="Bangalore (BLR)">
+    <option value="Chennai (MAA)"><option value="Goa (GOI)"><option value="Kolkata (CCU)">
+    <option value="Hyderabad (HYD)"><option value="Jaipur (JAI)"><option value="Kochi (COK)">
+    <option value="Varanasi (VNS)"><option value="Amritsar (ATQ)"><option value="Leh (IXL)">
+    <option value="London (LHR)"><option value="London Gatwick (LGW)">
+    <option value="New York JFK (JFK)"><option value="New York Newark (EWR)">
+    <option value="Dubai (DXB)"><option value="Singapore (SIN)"><option value="Bangkok (BKK)">
+    <option value="Tokyo (NRT)"><option value="Paris (CDG)"><option value="Frankfurt (FRA)">
+    <option value="Amsterdam (AMS)"><option value="Toronto (YYZ)"><option value="Sydney (SYD)">
+    <option value="Kuala Lumpur (KUL)"><option value="Hong Kong (HKG)"><option value="Seoul (ICN)">
+    <option value="Doha (DOH)"><option value="Abu Dhabi (AUH)"><option value="Rome (FCO)">
+  </datalist>
+
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="index.html" class="nav-logo" style="margin-bottom:1rem;display:inline-flex;"><div class="logo-icon">🇮🇳</div><span>Incredible India</span></a>
+          <p>A welcoming guide for first-time visitors to India. Discover the country's wonders, plan your journey, and travel with confidence.</p>
+        </div>
+        <div class="footer-col"><h4>Destinations</h4>
+          <a href="destinations.html">All Destinations</a>
+          <a href="destination-detail.html?id=tajmahal">Taj Mahal</a>
+          <a href="destination-detail.html?id=kerala">Kerala</a>
+          <a href="destination-detail.html?id=goa">Goa</a>
+        </div>
+        <div class="footer-col"><h4>Plan Your Trip</h4>
+          <a href="planner.html">Trip Planner</a>
+          <a href="flights.html">Search Flights</a>
+          <a href="logistics.html">Getting There</a>
+          <a href="itinerary.html">Itineraries</a>
+        </div>
+        <div class="footer-col"><h4>Learn</h4>
+          <a href="culture.html">Culture & Customs</a>
+          <a href="culture.html">Safety Tips</a>
+          <a href="logistics.html">Visa & Entry</a>
+          <a href="logistics.html">Budget Guide</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 Incredible India Guide.</span>
+        <div class="footer-socials">
+          <a href="#" class="footer-social-link">📸</a><a href="#" class="footer-social-link">👥</a>
+          <a href="#" class="footer-social-link">▶️</a><a href="#" class="footer-social-link">🐦</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+  <script>
+  // ── FLIGHT DATA ENGINE ────────────────────────────────────────────────────
+  // Simulated flight database: representative routes with realistic fares
+  const AIRLINE_DB = {
+    'AI': { name: 'Air India', emoji: '🇮🇳', color: '#e31837' },
+    '6E': { name: 'IndiGo', emoji: '🟦', color: '#141566' },
+    'SG': { name: 'SpiceJet', emoji: '🌶️', color: '#cf3118' },
+    'UK': { name: 'Vistara (Air India)', emoji: '💜', color: '#62136f' },
+    'EK': { name: 'Emirates', emoji: '🇦🇪', color: '#d71a21' },
+    'QR': { name: 'Qatar Airways', emoji: '🇶🇦', color: '#5c0d2e' },
+    'EY': { name: 'Etihad Airways', emoji: '⚪', color: '#b08a5e' },
+    'SQ': { name: 'Singapore Airlines', emoji: '🦁', color: '#f6a81c' },
+    'BA': { name: 'British Airways', emoji: '🇬🇧', color: '#2e5f9f' },
+    'LH': { name: 'Lufthansa', emoji: '🐦', color: '#05164d' },
+    'TG': { name: 'Thai Airways', emoji: '🇹🇭', color: '#5d0b86' },
+    'MH': { name: 'Malaysia Airlines', emoji: '🇲🇾', color: '#d22630' },
+    'KL': { name: 'KLM', emoji: '🔵', color: '#00a1e4' },
+  };
+
+  const ROUTE_DB = [
+    // Delhi ↔ Goa
+    { route:['DEL','GOI','GB'], codes:['AI','6E','SG'], durations:[2,2,2.5], prices:[3800,3200,2900], stops:['Direct','Direct','1 stop'] },
+    // Mumbai ↔ Delhi
+    { route:['BOM','DEL','IN'], codes:['AI','6E','UK'], durations:[2,2,2], prices:[4100,3500,6200], stops:['Direct','Direct','Direct'] },
+    // London ↔ Delhi
+    { route:['LHR','DEL','EU'], codes:['AI','BA','EK'], durations:[8.5,8.5,9], prices:[38000,51000,44000], stops:['Direct','Direct','1 stop·Dubai'] },
+    // New York ↔ Delhi
+    { route:['JFK','DEL','US'], codes:['AI','EK','QR'], durations:[16,14.5,15.5], prices:[72000,65000,58000], stops:['1 stop','1 stop·Dubai','1 stop·Doha'] },
+    // Dubai ↔ Mumbai
+    { route:['DXB','BOM','ME'], codes:['EK','AI','EY'], durations:[3,3.5,3], prices:[12000,14500,13000], stops:['Direct','Direct','Direct'] },
+    // Singapore ↔ Chennai
+    { route:['SIN','MAA','AS'], codes:['SQ','AI','6E'], durations:[4,4.5,4.5], prices:[18000,16500,15800], stops:['Direct','Direct','Direct'] },
+    // Bangkok ↔ Kolkata
+    { route:['BKK','CCU','AS'], codes:['TG','AI','MH'], durations:[2.5,3,3.5], prices:[9500,11000,10200], stops:['Direct','Direct','1 stop·KL'] },
+    // Frankfurt ↔ Delhi
+    { route:['FRA','DEL','EU'], codes:['LH','EK','AI'], durations:[7.5,9,8], prices:[42000,39000,45000], stops:['Direct','1 stop·Dubai','Direct'] },
+    // London ↔ Goa
+    { route:['LHR','GOI','EU'], codes:['BA','EK','QR'], durations:[10,11,11.5], prices:[48000,43000,46000], stops:['1 stop·Delhi','1 stop·Dubai','1 stop·Doha'] },
+    // Amsterdam ↔ Delhi
+    { route:['AMS','DEL','EU'], codes:['KL','EK','AI'], durations:[8.5,10,9], prices:[36000,38000,47000], stops:['Direct','1 stop·Dubai','Direct'] },
+    // Delhi ↔ Varanasi
+    { route:['DEL','VNS','IN'], codes:['AI','6E','SG'], durations:[1.5,1.5,1.5], prices:[4200,3800,3300], stops:['Direct','Direct','Direct'] },
+    // Mumbai ↔ Goa
+    { route:['BOM','GOI','IN'], codes:['6E','SG','UK'], durations:[1.25,1.25,1.25], prices:[2800,2500,4100], stops:['Direct','Direct','Direct'] },
+    // Delhi ↔ Leh
+    { route:['DEL','IXL','IN'], codes:['AI','6E','UK'], durations:[1.5,1.5,1.5], prices:[7200,6800,9500], stops:['Direct','Direct','Direct'] },
+    // Doha ↔ Mumbai
+    { route:['DOH','BOM','ME'], codes:['QR','AI','EK'], durations:[3,3.5,4], prices:[11000,13500,14000], stops:['Direct','Direct','1 stop·Dubai'] },
+    // Toronto ↔ Delhi
+    { route:['YYZ','DEL','NA'], codes:['AI','EK','QR'], durations:[14,16,16], prices:[82000,75000,68000], stops:['1 stop','2 stops·Dubai','1 stop·Doha'] },
+    // Sydney ↔ Delhi
+    { route:['SYD','DEL','AU'], codes:['AI','SQ','QR'], durations:[14,13.5,14.5], prices:[85000,78000,72000], stops:['1 stop','1 stop·SIN','1 stop·Doha'] },
+  ];
+
+  let currentFlights = [];
+  let activeFilter = 'all';
+  let tripType = 'roundtrip';
+
+  function setTripType(type, btn) {
+    tripType = type;
+    document.querySelectorAll('.trip-type-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    document.getElementById('return-wrap').style.display = type === 'oneway' ? 'none' : '';
+  }
+
+  function swapCities() {
+    const f = document.getElementById('from-city');
+    const t = document.getElementById('to-city');
+    [f.value, t.value] = [t.value, f.value];
+  }
+
+  function searchFlights() {
+    const from = document.getElementById('from-city').value.trim();
+    const to   = document.getElementById('to-city').value.trim();
+    const pax  = parseInt(document.getElementById('passengers').value) || 1;
+    const cls  = document.getElementById('cabin-class').value;
+
+    if (!from || !to) {
+      highlightEmpty(); return;
+    }
+
+    // Show loading
+    const lb = document.getElementById('loading-bar');
+    lb.style.display = 'block';
+    document.getElementById('results-section').style.display = 'none';
+
+    setTimeout(() => {
+      lb.style.display = 'none';
+      generateFlights(from, to, pax, cls);
+    }, 1200);
+  }
+
+  function highlightEmpty() {
+    ['from-city','to-city'].forEach(id => {
+      const el = document.getElementById(id);
+      if (!el.value.trim()) {
+        el.style.borderColor = 'rgba(255,107,53,0.7)';
+        el.style.boxShadow = '0 0 0 3px rgba(255,107,53,0.12)';
+        setTimeout(() => { el.style.borderColor = ''; el.style.boxShadow = ''; }, 2000);
+      }
+    });
+  }
+
+  function generateFlights(from, to, pax, cls) {
+    // Extract IATA if present (e.g. "Delhi (DEL)" → "DEL")
+    const fromCode = (from.match(/\((\w+)\)/) || [])[1] || from.toUpperCase().slice(0,3);
+    const toCode   = (to.match(/\((\w+)\)/) || [])[1] || to.toUpperCase().slice(0,3);
+
+    // Find matching route or generate realistic fake ones based on input
+    let matchedRoute = ROUTE_DB.find(r =>
+      (r.route[0] === fromCode && r.route[1] === toCode) ||
+      (r.route[1] === fromCode && r.route[0] === toCode)
+    );
+
+    // Class multipliers
+    const classMultiplier = { economy:1, premium:1.6, business:2.8, first:4.5 }[cls] || 1;
+    const isReversed = matchedRoute && matchedRoute.route[1] === fromCode;
+
+    let flights = [];
+    if (matchedRoute) {
+      matchedRoute.codes.forEach((code, i) => {
+        const airline = AIRLINE_DB[code];
+        const basePrice = matchedRoute.prices[i];
+        const depHours = [6, 9, 14, 17, 21, 23][i % 6];
+        const dep = `${String(depHours).padStart(2,'0')}:${['00','30','15','45'][i%4]}`;
+        const dur = matchedRoute.durations[i];
+        const arrH = (depHours + Math.floor(dur)) % 24;
+        const arrM = Math.round((dur % 1) * 60);
+        const arr = `${String(arrH).padStart(2,'0')}:${String(arrM).padStart(2,'0')}`;
+        const price = Math.round(basePrice * classMultiplier * pax * (0.9 + Math.random()*0.2));
+        flights.push({
+          code, airline: airline.name, logo: airline.emoji,
+          from: isReversed ? matchedRoute.route[1] : matchedRoute.route[0],
+          to: isReversed ? matchedRoute.route[0] : matchedRoute.route[1],
+          dep, arr,
+          duration: `${Math.floor(dur)}h ${arrM > 0 ? arrM+'m' : '00m'}`,
+          stops: matchedRoute.stops[i],
+          price, pricePerPerson: Math.round(basePrice * classMultiplier * (0.9+Math.random()*0.2)),
+          isDirect: matchedRoute.stops[i] === 'Direct',
+          depHour: depHours, isLong: dur > 6,
+          tag: i === 0 ? 'best' : i === 1 ? 'fast' : 'cheap',
+        });
+      });
+    } else {
+      // Generate plausible flights for unknown routes
+      const airlines = [['AI','Air India','🇮🇳'], ['EK','Emirates','🇦🇪'], ['QR','Qatar Airways','🇶🇦'], ['6E','IndiGo','🟦']];
+      airlines.forEach(([code, name, logo], i) => {
+        const isInternational = fromCode.length === 3 && toCode.length === 3;
+        const basePrice = isInternational ? 35000 + i*8000 : 4000 + i*1500;
+        const dur = isInternational ? 8 + i*0.5 : 2 + i*0.5;
+        const depHours = [8, 11, 18, 22][i];
+        const dep = `${String(depHours).padStart(2,'0')}:00`;
+        const arrH = (depHours + Math.floor(dur)) % 24;
+        const arr = `${String(arrH).padStart(2,'0')}:${i%2===0?'00':'30'}`;
+        const price = Math.round(basePrice * classMultiplier * pax * (0.9+Math.random()*0.2));
+        flights.push({
+          code, airline: name, logo,
+          from: fromCode, to: toCode,
+          dep, arr,
+          duration: `${Math.floor(dur)}h 00m`,
+          stops: i === 0 ? 'Direct' : '1 stop',
+          price, pricePerPerson: Math.round(basePrice * classMultiplier * (0.9+Math.random()*0.2)),
+          isDirect: i === 0,
+          depHour: depHours, isLong: dur > 6,
+          tag: ['best','fast','cheap',''][i],
+        });
+      });
+    }
+
+    currentFlights = flights;
+    renderFlights(flights, from, to, pax, cls);
+  }
+
+  function renderFlights(flights, from, to, pax, cls) {
+    const filtered = applyFilter(flights);
+    const title = `${flights.length} flights found · ${from} → ${to}`;
+    document.getElementById('results-title').textContent = title;
+    document.getElementById('results-sub').textContent =
+      `${pax} passenger${pax>1?'s':''} · ${cls.charAt(0).toUpperCase()+cls.slice(1)} · ${new Date(document.getElementById('depart-date').value || Date.now()).toDateString()}`;
+
+    const list = document.getElementById('flight-list');
+    list.innerHTML = filtered.map((f, i) => `
+      <div class="flight-card ${f.tag === 'best' ? 'best-value' : ''} fade-up" style="transition-delay:${i*0.07}s">
+        <div class="airline-logo">${f.logo}</div>
+        <div class="flight-route">
+          <div class="airport-time">
+            <div class="time">${f.dep}</div>
+            <div class="code">${f.from}</div>
+          </div>
+          <div class="route-line">
+            <div class="duration">${f.duration}</div>
+            <div class="line"></div>
+            <div class="stops ${f.isDirect ? 'direct' : ''}">${f.stops}</div>
+          </div>
+          <div class="airport-time">
+            <div class="time">${f.arr}</div>
+            <div class="code">${f.to}</div>
+          </div>
+        </div>
+        <div class="flight-meta">
+          <div class="meta-airline">${f.airline}</div>
+          <div class="meta-class">${document.getElementById('cabin-class').options[document.getElementById('cabin-class').selectedIndex].text}</div>
+          <div class="meta-badge">
+            ${f.tag === 'best' ? '<span class="badge-sm badge-best">⭐ Best Value</span>' : ''}
+            ${f.tag === 'fast' ? '<span class="badge-sm badge-fast">⚡ Fastest</span>' : ''}
+            ${f.tag === 'cheap' ? '<span class="badge-sm badge-cheap">💰 Cheapest</span>' : ''}
+            ${f.isDirect ? '<span class="badge-sm badge-fast">✓ Direct</span>' : ''}
+          </div>
+        </div>
+        <div class="flight-price">
+          <div class="price-per">per person</div>
+          <div class="price-main">₹${f.pricePerPerson.toLocaleString('en-IN')}</div>
+          <div style="font-size:0.72rem;color:var(--clr-text-muted);margin-bottom:6px;">Total: ₹${f.price.toLocaleString('en-IN')}</div>
+          <a href="#" class="book-btn" onclick="bookFlight('${f.code}','${f.from}','${f.to}',event)">Book Now →</a>
+        </div>
+      </div>`).join('');
+
+    document.getElementById('results-section').style.display = 'block';
+    // Trigger fade animations
+    setTimeout(() => {
+      document.querySelectorAll('.flight-card.fade-up').forEach(el => el.classList.add('visible'));
+    }, 100);
+  }
+
+  function applyFilter(flights) {
+    return flights.filter(f => {
+      if (activeFilter === 'direct') return f.isDirect;
+      if (activeFilter === 'morning') return f.depHour >= 5 && f.depHour < 12;
+      if (activeFilter === 'evening') return f.depHour >= 16 && f.depHour < 22;
+      if (activeFilter === 'under5k') return f.pricePerPerson < 5000;
+      return true;
+    });
+  }
+
+  function toggleFilter(filter, btn) {
+    activeFilter = filter;
+    document.querySelectorAll('.filter-chip').forEach(c => c.classList.remove('active'));
+    btn.classList.add('active');
+    renderFlights(currentFlights,
+      document.getElementById('from-city').value,
+      document.getElementById('to-city').value,
+      parseInt(document.getElementById('passengers').value)||1,
+      document.getElementById('cabin-class').value);
+  }
+
+  function sortFlights(type, btn) {
+    document.querySelectorAll('.sort-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    const sorted = [...currentFlights];
+    if (type === 'cheap') sorted.sort((a,b) => a.pricePerPerson - b.pricePerPerson);
+    if (type === 'fast')  sorted.sort((a,b) => parseFloat(a.duration) - parseFloat(b.duration));
+    if (type === 'best')  sorted.sort((a,b) => (a.tag==='best'?-1:b.tag==='best'?1:0));
+    currentFlights = sorted;
+    renderFlights(sorted,
+      document.getElementById('from-city').value,
+      document.getElementById('to-city').value,
+      parseInt(document.getElementById('passengers').value)||1,
+      document.getElementById('cabin-class').value);
+  }
+
+  function bookFlight(code, from, to, e) {
+    e.preventDefault();
+    // Find the flight data for this card
+    const flight = currentFlights.find(f => f.code === code && f.from === from && f.to === to);
+    const pax = parseInt(document.getElementById('passengers').value) || 1;
+    const cls = document.getElementById('cabin-class').value;
+    const cls_label = document.getElementById('cabin-class').options[document.getElementById('cabin-class').selectedIndex]?.text || 'Economy';
+    const depDate = document.getElementById('depart-date').value || new Date().toISOString().split('T')[0];
+
+    if (!flight) return;
+
+    const params = new URLSearchParams({
+      type:    'flight',
+      from:    document.getElementById('from-city').value || from,
+      to:      document.getElementById('to-city').value || to,
+      airline: flight.airline,
+      logo:    flight.logo,
+      price:   flight.price,
+      pax:     pax,
+      class:   cls_label,
+      date:    new Date(depDate).toDateString(),
+      dur:     flight.duration,
+      stops:   flight.stops,
+    });
+    window.location.href = 'booking.html?' + params.toString();
+  }
+
+
+  // Set default dates
+  const today = new Date();
+  document.getElementById('depart-date').value = today.toISOString().split('T')[0];
+  const ret = new Date(today); ret.setDate(ret.getDate() + 7);
+  document.getElementById('return-date').value = ret.toISOString().split('T')[0];
+
+  // Allow Enter key to search
+  document.querySelectorAll('.form-input').forEach(inp => {
+    inp.addEventListener('keydown', e => { if (e.key === 'Enter') searchFlights(); });
+  });
+  </script>
+</body>
+</html>

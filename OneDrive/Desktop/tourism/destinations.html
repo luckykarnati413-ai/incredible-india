@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Discover India's must-visit destinations — Taj Mahal, Kerala, Rajasthan, Goa, Varanasi, Ladakh and more. Search by keyword or category.">
+  <title>Destinations — Incredible India</title>
+  <link rel="stylesheet" href="index.css">
+</head>
+<body>
+  <nav class="navbar" id="navbar">
+    <div class="container nav-inner">
+      <a href="index.html" class="nav-logo"><div class="logo-icon">🇮🇳</div><span>Incredible India</span></a>
+      <div class="hamburger" id="hamburger"><span></span><span></span><span></span></div>
+      <ul class="nav-links" id="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="destinations.html">Destinations</a></li>
+        <li><a href="culture.html">Culture</a></li>
+        <li><a href="logistics.html">Plan Your Trip</a></li>
+        <li><a href="itinerary.html">Itineraries</a></li>
+        <li><a href="mustdo.html">Must-Do</a></li>
+        <li><a href="flights.html">Flights</a></li>
+        <li><a href="booking.html">Book Now</a></li>
+        <li><a href="planner.html" class="nav-cta">Start Planning</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <div class="page-hero">
+    <div class="container">
+      <span class="label">🗺️ Destination Discovery</span>
+      <h1 class="display-2" style="color:var(--clr-white);margin:.5rem 0;">Explore India's Wonders</h1>
+      <p>Nine must-visit destinations. Search by keyword — try "nature", "spiritual", "adventure", "beach", or "hidden gem".</p>
+    </div>
+  </div>
+
+  <section style="padding: var(--sp-xl) 0 0;">
+    <div class="container">
+      <div class="search-bar">
+        <span class="search-icon">🔍</span>
+        <input type="text" id="dest-search" placeholder="Search — try: nature, mountain, beach, spiritual, history, food, hidden..." aria-label="Search destinations">
+      </div>
+      <div class="filter-pills">
+        <button class="filter-pill active" data-filter="all">All</button>
+        <button class="filter-pill" data-filter="heritage">🏛 Heritage</button>
+        <button class="filter-pill" data-filter="nature">🌿 Nature</button>
+        <button class="filter-pill" data-filter="beach">🏖 Beach</button>
+        <button class="filter-pill" data-filter="spiritual">🙏 Spiritual</button>
+        <button class="filter-pill" data-filter="adventure">🧗 Adventure</button>
+        <button class="filter-pill" data-filter="hidden">💎 Hidden Gems</button>
+      </div>
+    </div>
+  </section>
+
+  <section style="padding-top: var(--sp-md);">
+    <div class="container">
+      <div class="grid-3" id="destinations-grid">
+
+        <a href="destination-detail.html?id=tajmahal" class="dest-card" data-category="heritage" data-keywords="taj mahal agra heritage monument love architecture marble mughal history romantic iconic india wonder couples families white dome" style="height:400px; text-decoration:none;">
+          <img src="images/dest_tajmahal.png" alt="Taj Mahal, Agra">
+          <div class="dest-card-overlay">
+            <span class="dest-card-tag">UNESCO Heritage</span>
+            <h3>Taj Mahal</h3>
+            <p>Agra, Uttar Pradesh — The world's most perfect building, built by Emperor Shah Jahan as an eternal monument to love. Visit at sunrise for golden light and empty paths.</p>
+            <div class="dest-card-meta"><span>⏱ 3–4 hrs</span><span>💰 ₹1,100</span><span>❤️ Couples</span></div>
+          </div>
+        </a>
+
+        <a href="destination-detail.html?id=kerala" class="dest-card" data-category="nature" data-keywords="kerala backwaters nature houseboat tropical green water canal scenic peaceful lake river lagoon coconut serene relaxing nature beauty tranquil" style="height:400px; text-decoration:none;">
+          <img src="images/dest_kerala.png" alt="Kerala Backwaters">
+          <div class="dest-card-overlay">
+            <span class="dest-card-tag">Nature</span>
+            <h3>Kerala Backwaters</h3>
+            <p>Alleppey, Kerala — A 900km network of serene waterways. Cruise on a traditional houseboat through emerald canals, coconut groves, and peaceful village life.</p>
+            <div class="dest-card-meta"><span>⏱ 1–2 days</span><span>💰 ₹5,000+</span><span>🧘 All types</span></div>
+          </div>
+        </a>
+
+        <a href="destination-detail.html?id=amberfort" class="dest-card" data-category="heritage" data-keywords="amber fort jaipur rajasthan heritage palace history rajput mughal royal india pink city fort architecture mirror" style="height:400px; text-decoration:none;">
+          <img src="images/dest_rajasthan.png" alt="Amber Fort, Jaipur">
+          <div class="dest-card-overlay">
+            <span class="dest-card-tag">Royal Heritage</span>
+            <h3>Amber Fort</h3>
+            <p>Jaipur, Rajasthan — A 16th-century hilltop fortress with ornate mirrored halls, sweeping views, and Rajput grandeur. Book the evening Sound & Light show.</p>
+            <div class="dest-card-meta"><span>⏱ Half day</span><span>💰 ₹500</span><span>👨‍👩‍👧 Families</span></div>
+          </div>
+        </a>
+
+        <a href="destination-detail.html?id=goa" class="dest-card" data-category="beach" data-keywords="goa beach coast ocean sea portuguese tropical relaxing party nightlife seafood warm sand swimming surf groups friends" style="height:400px; text-decoration:none;">
+          <img src="images/dest_goa.png" alt="Goa Beach">
+          <div class="dest-card-overlay">
+            <span class="dest-card-tag">Beach Paradise</span>
+            <h3>Goa Beaches</h3>
+            <p>Panjim, Goa — White sand, warm tropical sea, and a laid-back Indo-Portuguese character. 40+ distinct beaches from party hubs to secluded coves.</p>
+            <div class="dest-card-meta"><span>⏱ 3–7 days</span><span>💰 Budget-friendly</span><span>🎉 All types</span></div>
+          </div>
+        </a>
+
+        <a href="destination-detail.html?id=varanasi" class="dest-card" data-category="spiritual" data-keywords="varanasi spiritual ghats ganges sacred temple holy religion ceremony fire lamp prayer ritual boat sunrise ancient oldest civilization" style="height:400px; text-decoration:none;">
+          <div style="width:100%;height:100%;background:linear-gradient(135deg,#2d1a00,#5c3100,#a05c00);display:flex;align-items:center;justify-content:center;font-size:5rem;">🪔</div>
+          <div class="dest-card-overlay">
+            <span class="dest-card-tag">Spiritual</span>
+            <h3>Varanasi Ghats</h3>
+            <p>Varanasi, UP — One of the world's oldest cities. Witness the nightly Ganga Aarti — a flame-lit ceremony on the sacred Ganges that takes your breath away.</p>
+            <div class="dest-card-meta"><span>⏱ 1–2 days</span><span>💰 Free entry</span><span>🙏 Culture lovers</span></div>
+          </div>
+        </a>
+
+        <a href="destination-detail.html?id=ladakh" class="dest-card" data-category="adventure" data-keywords="ladakh himalaya mountain trekking adventure buddhist high altitude lake snow pass road trip motorcycle camping outdoor extreme" style="height:400px; text-decoration:none;">
+          <div style="width:100%;height:100%;background:linear-gradient(135deg,#0a2a4a,#1a4a7a,#2a6aaa);display:flex;align-items:center;justify-content:center;font-size:5rem;">🏔️</div>
+          <div class="dest-card-overlay">
+            <span class="dest-card-tag">Adventure</span>
+            <h3>Ladakh, Himalaya</h3>
+            <p>Leh, Ladakh — Turquoise lakes, Buddhist monasteries, and passes higher than the Alps. Pangong Lake is one of Earth's most spectacular landscapes.</p>
+            <div class="dest-card-meta"><span>⏱ 5–7 days</span><span>💰 ₹8,000+</span><span>🧗 Adventurers</span></div>
+          </div>
+        </a>
+
+        <a href="destination-detail.html?id=hampi" class="dest-card" data-category="hidden" data-keywords="hampi ruins ancient history hidden gem UNESCO vijayanagara empire boulders rocks stones temple stone carving photography offbeat quiet" style="height:400px; text-decoration:none;">
+          <div style="width:100%;height:100%;background:linear-gradient(135deg,#3d1a00,#6b3200,#8b4a00);display:flex;align-items:center;justify-content:center;font-size:5rem;">🪨</div>
+          <div class="dest-card-overlay">
+            <span class="dest-card-badge">💎 Hidden Gem</span>
+            <h3>Hampi</h3>
+            <p>Karnataka — A UNESCO-listed surreal landscape of 500-year-old Vijayanagara Empire ruins among giant boulders. Virtually unknown outside India. Pure magic for history and photography lovers.</p>
+            <div class="dest-card-meta"><span>⏱ 2–3 days</span><span>💰 Very budget</span><span>🏛 History buffs</span></div>
+          </div>
+        </a>
+
+        <a href="destination-detail.html?id=kutch" class="dest-card" data-category="hidden" data-keywords="rann kutch salt desert white flat moonscape unique festival gujarat rare wildlife photography landscape otherworldly" style="height:400px; text-decoration:none;">
+          <div style="width:100%;height:100%;background:linear-gradient(135deg,#1a1a2e,#16213e,#0f3460);display:flex;align-items:center;justify-content:center;font-size:5rem;">🌕</div>
+          <div class="dest-card-overlay">
+            <span class="dest-card-badge">💎 Hidden Gem</span>
+            <h3>Rann of Kutch</h3>
+            <p>Gujarat — India's great white salt desert becomes a surreal moonscape at the Rann Utsav festival. Full moon over the flat white horizon is unforgettable.</p>
+            <div class="dest-card-meta"><span>⏱ 2 days</span><span>💰 ₹3,000+</span><span>🌙 Unique seekers</span></div>
+          </div>
+        </a>
+
+        <a href="destination-detail.html?id=meghalaya" class="dest-card" data-category="hidden" data-keywords="meghalaya living root bridge nature trekking northeast jungle waterfall cave river green lush tribe tribal unique offbeat adventure hidden" style="height:400px; text-decoration:none;">
+          <div style="width:100%;height:100%;background:linear-gradient(135deg,#0a3d0a,#0d5c0d,#0a8f0a);display:flex;align-items:center;justify-content:center;font-size:5rem;">🌉</div>
+          <div class="dest-card-overlay">
+            <span class="dest-card-badge">💎 Hidden Gem</span>
+            <h3>Living Root Bridges, Meghalaya</h3>
+            <p>Northeast India — The Khasi tribe have grown living rubber tree roots into natural bridges over 500 years. Trek through India's wettest jungle to discover them.</p>
+            <div class="dest-card-meta"><span>⏱ 3–4 days</span><span>💰 ₹2,000+</span><span>🌿 Trekkers</span></div>
+          </div>
+        </a>
+
+      </div>
+
+      <div id="no-results" class="hidden" style="text-align:center;padding:var(--sp-xl) 0;">
+        <div style="font-size:3rem;margin-bottom:1rem;">🔍</div>
+        <h3 style="color:var(--clr-white);margin-bottom:.5rem;">No destinations found</h3>
+        <p class="text-muted">Try keywords like "nature", "mountain", "beach", "spiritual", "ancient", or "hidden"</p>
+        <button class="btn btn-ghost" style="margin-top:1rem;" onclick="clearSearch()">Clear Search →</button>
+      </div>
+
+      <div class="text-center mt-lg fade-up">
+        <p class="text-muted" style="margin-bottom:var(--sp-md);">📌 <strong>Click any destination card</strong> for detailed travel information, insider tips, and local guides.</p>
+        <a href="planner.html" class="btn btn-primary">🗓️ Start Planning Your Trip →</a>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="index.html" class="nav-logo" style="margin-bottom:1rem;display:inline-flex;"><div class="logo-icon">🇮🇳</div><span>Incredible India</span></a>
+          <p>A welcoming guide for first-time visitors to India. Discover wonders, plan confidently.</p>
+          <form class="newsletter-form" style="margin-top:1.2rem;">
+            <input type="email" placeholder="Your email address" aria-label="Newsletter">
+            <button type="submit">Subscribe</button>
+          </form>
+        </div>
+        <div class="footer-col"><h4>Destinations</h4>
+          <a href="destination-detail.html?id=tajmahal">Taj Mahal</a>
+          <a href="destination-detail.html?id=kerala">Kerala Backwaters</a>
+          <a href="destination-detail.html?id=amberfort">Amber Fort</a>
+          <a href="destination-detail.html?id=goa">Goa</a>
+        </div>
+        <div class="footer-col"><h4>Hidden Gems</h4>
+          <a href="destination-detail.html?id=hampi">Hampi</a>
+          <a href="destination-detail.html?id=kutch">Rann of Kutch</a>
+          <a href="destination-detail.html?id=meghalaya">Meghalaya</a>
+          <a href="destination-detail.html?id=varanasi">Varanasi</a>
+        </div>
+        <div class="footer-col"><h4>Explore</h4>
+          <a href="culture.html">Culture & Food</a>
+          <a href="logistics.html">Getting There</a>
+          <a href="itinerary.html">Itineraries</a>
+          <a href="planner.html">Trip Planner</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 Incredible India Guide.</span>
+        <div class="footer-socials">
+          <a href="#" class="footer-social-link">📸</a><a href="#" class="footer-social-link">👥</a>
+          <a href="#" class="footer-social-link">▶️</a><a href="#" class="footer-social-link">🐦</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+  <script>
+  // ── KEYWORD EXPANSION MAP ──────────────────────────────────
+  const KEYWORD_MAP = {
+    'nature':     ['nature','kerala','backwaters','green','tropical','lake','river','lagoon','scenic','forest','jungle','waterfall','wildlife','lush','canyon','hills','mountain','tree','coconut'],
+    'beach':      ['beach','goa','coast','ocean','sea','sand','waves','tropical','swimming','surf','coast'],
+    'mountain':   ['mountain','himalaya','ladakh','trek','hill','altitude','snow','pass','height','peak'],
+    'adventure':  ['adventure','ladakh','trek','trekking','rafting','camping','mountain','high altitude','outdoor','extreme','motorcycle'],
+    'spiritual':  ['spiritual','varanasi','temple','holy','sacred','religion','ceremony','prayer','ganges','festival','meditation','pilgrimage'],
+    'heritage':   ['heritage','taj mahal','amber fort','history','historical','ancient','monument','mughal','rajput','palace','fort','ruins','architecture','stone'],
+    'hidden':     ['hidden','hampi','kutch','meghalaya','offbeat','unique','quiet','unexplored','gem','unusual'],
+    'history':    ['heritage','history','ancient','ruins','mughal','taj','fort','palace','temple','empire','historic'],
+    'food':       ['goa','kerala','varanasi','cuisine','restaurant','eat','food','market'],
+    'culture':    ['taj mahal','varanasi','amber','heritage','spiritual','cultural','tradition','festival'],
+    'trekking':   ['ladakh','meghalaya','trek','trekking','mountain','adventure','himalaya','forest','jungle'],
+    'romantic':   ['taj mahal','goa','kerala','couples','love','sunset','scenic'],
+    'family':     ['taj mahal','amber fort','goa','kerala','families','kids','child'],
+    'photography':['taj mahal','hampi','kutch','ladakh','meghalaya','scenic','landscape','ruins'],
+    'desert':     ['kutch','rann','salt','white','flat','dry','arid'],
+    'water':      ['kerala','goa','backwaters','beach','lake','river','ocean','sea','lagoon'],
+    'ancient':    ['hampi','varanasi','heritage','ruins','history','empire','ancient','old','civilization'],
+    'unique':     ['hampi','kutch','meghalaya','hidden','offbeat','unusual','rare'],
+    'snow':       ['ladakh','himalaya','mountain','high altitude','pass','cold'],
+    'peaceful':   ['kerala','backwaters','serene','tranquil','quiet','houseboat'],
+    'wildlife':   ['ladakh','meghalaya','kutch','wildlife','birds','flamingo','animals'],
+    'green':      ['kerala','meghalaya','nature','jungle','forest','tropical','lush'],
+    'sunset':     ['goa','ladakh','varanasi','rajasthan','amber','scenic'],
+  };
+
+  const searchInput = document.getElementById('dest-search');
+  const filterPills = document.querySelectorAll('.filter-pill');
+  const destCards   = document.querySelectorAll('.dest-card[data-category]');
+  const noResults   = document.getElementById('no-results');
+  let activeFilter = 'all', searchQuery = '';
+
+  function expandQuery(q) {
+    const tokens = q.toLowerCase().split(/\s+/).filter(Boolean);
+    const expanded = new Set(tokens);
+    tokens.forEach(t => {
+      Object.keys(KEYWORD_MAP).forEach(key => {
+        if (key.includes(t) || t.includes(key)) {
+          KEYWORD_MAP[key].forEach(kw => expanded.add(kw));
+        }
+      });
+    });
+    return Array.from(expanded);
+  }
+
+  function filterCards() {
+    const terms = searchQuery ? expandQuery(searchQuery) : [];
+    let visible = 0;
+    destCards.forEach(card => {
+      const cat  = card.dataset.category || '';
+      const kwds = (card.dataset.keywords || '').toLowerCase();
+      const title= (card.querySelector('h3')?.textContent || '').toLowerCase();
+      const desc = (card.querySelector('p')?.textContent  || '').toLowerCase();
+      const blob = kwds + ' ' + title + ' ' + desc;
+
+      const matchFilter = activeFilter === 'all' || cat === activeFilter;
+      const matchSearch = !terms.length || terms.some(t => blob.includes(t));
+      const show = matchFilter && matchSearch;
+      card.classList.toggle('hidden', !show);
+      if (show) visible++;
+    });
+    noResults.classList.toggle('hidden', visible > 0);
+  }
+
+  filterPills.forEach(pill => {
+    pill.addEventListener('click', () => {
+      filterPills.forEach(p => p.classList.remove('active'));
+      pill.classList.add('active');
+      activeFilter = pill.dataset.filter || 'all';
+      filterCards();
+    });
+  });
+
+  searchInput.addEventListener('input', () => {
+    searchQuery = searchInput.value.trim();
+    filterCards();
+  });
+
+  function clearSearch() {
+    searchInput.value = ''; searchQuery = '';
+    filterPills.forEach(p => p.classList.remove('active'));
+    filterPills[0]?.classList.add('active');
+    activeFilter = 'all'; filterCards();
+  }
+  </script>
+</body>
+</html>

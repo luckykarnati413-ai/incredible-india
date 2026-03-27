@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Discover Incredible India — your ultimate travel guide to one of the world's most vibrant and diverse destinations. Explore temples, beaches, mountains, and culture.">
+  <title>Incredible India — Your Ultimate Travel Guide</title>
+  <link rel="stylesheet" href="index.css">
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav class="navbar" id="navbar">
+    <div class="container nav-inner">
+      <a href="index.html" class="nav-logo">
+        <div class="logo-icon">🇮🇳</div>
+        <span>Incredible India</span>
+      </a>
+      <div class="hamburger" id="hamburger" aria-label="Toggle navigation">
+        <span></span><span></span><span></span>
+      </div>
+      <ul class="nav-links" id="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="destinations.html">Destinations</a></li>
+        <li><a href="culture.html">Culture</a></li>
+        <li><a href="logistics.html">Plan Your Trip</a></li>
+        <li><a href="itinerary.html">Itineraries</a></li>
+        <li><a href="mustdo.html">Must-Do</a></li>
+        <li><a href="flights.html">Flights</a></li>
+        <li><a href="booking.html">Book Now</a></li>
+        <li><a href="planner.html" class="nav-cta">Start Planning</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <!-- HERO -->
+  <section class="hero" id="home">
+    <div class="hero-bg" id="hero-carousel">
+      <!-- Slide 1: Taj Mahal -->
+      <div class="hero-slide active">
+        <img src="images/hero.png" alt="Taj Mahal at sunrise, India" loading="eager">
+        <div class="container hero-content">
+          <span class="label">✦ Welcome to Incredible India</span>
+          <h1 class="display-1">Where Every Journey<br><em>Becomes a Story</em></h1>
+          <p>From the snow-capped Himalayas to the tropical coastlines of Goa — India is a land of infinite colour, flavour, and wonder.</p>
+          <div class="hero-cta">
+            <a href="destinations.html" class="btn btn-primary">🗺️ Explore Destinations</a>
+            <a href="itinerary.html"    class="btn btn-ghost">📅 View Itineraries →</a>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Slide 2: Himalayas -->
+      <div class="hero-slide">
+        <img src="images/hero_himalayas.png" alt="Snowy peaks and Pangong Lake in the Himalayas" loading="lazy">
+        <div class="container hero-content">
+          <span class="label">✦ Northern Frontiers</span>
+          <h1 class="display-1">Touch the Sky in<br><em>The Himalayas</em></h1>
+          <p>Journey to the roof of the world. Experience the serene beauty of Pangong Lake and the thrilling mountain passes of Ladakh.</p>
+          <div class="hero-cta">
+            <a href="destination-detail.html?id=ladakh" class="btn btn-primary">🏔️ Discover Ladakh</a>
+            <a href="mustdo.html" class="btn btn-ghost">⭐ View Must-Do →</a>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Slide 3: Kerala -->
+      <div class="hero-slide">
+        <img src="images/hero_kerala.png" alt="Tranquil houseboat in Kerala backwaters" loading="lazy">
+        <div class="container hero-content">
+          <span class="label">✦ God's Own Country</span>
+          <h1 class="display-1">Sail the Emerald<br><em>Backwaters</em></h1>
+          <p>Drift through tranquil palm-fringed canals on a traditional wooden houseboat. Discover the lush, laid-back paradise of Kerala.</p>
+          <div class="hero-cta">
+            <a href="destination-detail.html?id=kerala" class="btn btn-primary">🌿 Explore Kerala</a>
+            <a href="planner.html" class="btn btn-ghost">✈️ Plan This Trip →</a>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Slide 4: Desert -->
+      <div class="hero-slide">
+        <img src="images/hero_desert.png" alt="Camel caravan in Thar Desert at sunset" loading="lazy">
+        <div class="container hero-content">
+          <span class="label">✦ Royal Rajasthan</span>
+          <h1 class="display-1">Golden Sands &<br><em>Vibrant Culture</em></h1>
+          <p>Step into India's royal past — majestic forts, vibrant bazaars, and painted palaces of the Maharajahs against the shifting dunes.</p>
+          <div class="hero-cta">
+            <a href="destinations.html" class="btn btn-primary">🏰 Royal Heritage</a>
+            <a href="culture.html" class="btn btn-ghost">🎨 Discover Culture →</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Carousel Controls -->
+      <button class="carousel-control prev" aria-label="Previous Slide">❮</button>
+      <button class="carousel-control next" aria-label="Next Slide">❯</button>
+    </div>
+    <div class="hero-scroll">
+      <div class="scroll-line"></div>
+      <span>Scroll</span>
+    </div>
+  </section>
+
+  <!-- STATS -->
+  <section style="padding: var(--sp-xl) 0; background: var(--clr-surface); border-bottom: 1px solid var(--clr-border);">
+    <div class="container">
+      <div class="grid-4 stagger-children">
+        <div class="stat-card reveal">
+          <div class="stat-num" data-count="28" data-suffix="+">28+</div>
+          <div class="stat-label">UNESCO World Heritage Sites</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-num" data-count="1600" data-suffix="+">1600+</div>
+          <div class="stat-label">Languages &amp; Dialects</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-num" data-count="7500" data-suffix="km">7500km</div>
+          <div class="stat-label">Of Stunning Coastline</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-num" data-count="5000" data-suffix="+">5000+</div>
+          <div class="stat-label">Years of Civilisation</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FEATURED DESTINATIONS -->
+  <section id="featured">
+    <div class="container">
+      <div class="section-divider"></div>
+      <h2 class="section-title reveal">Featured Destinations</h2>
+      <p class="section-subtitle reveal">Four unmissable experiences, chosen for first-time visitors to India.</p>
+      <div class="grid-2 stagger-children">
+        <a href="destinations.html" class="dest-card reveal" data-category="heritage">
+          <img src="images/dest_tajmahal.png" alt="Taj Mahal, Agra">
+          <div class="dest-card-overlay">
+            <span class="dest-card-tag">UNESCO Heritage</span>
+            <h3>Taj Mahal, Agra</h3>
+            <p>The world's greatest monument to love — a marble marvel that must be seen at sunrise.</p>
+            <div class="dest-card-meta">
+              <span>⏱ 3–4 hrs</span>
+              <span>🏛 Heritage</span>
+              <span>❤️ Couples &amp; Families</span>
+            </div>
+          </div>
+        </a>
+        <a href="destinations.html" class="dest-card" data-category="nature">
+          <img src="images/dest_kerala.png" alt="Kerala Backwaters">
+          <div class="dest-card-overlay">
+            <span class="dest-card-tag">Nature Escape</span>
+            <h3>Kerala Backwaters</h3>
+            <p>Drift through emerald waterways on a traditional houseboat. India's most serene experience.</p>
+            <div class="dest-card-meta">
+              <span>⏱ 1–2 days</span>
+              <span>🌿 Nature</span>
+              <span>🧘 All Travellers</span>
+            </div>
+          </div>
+        </a>
+        <a href="destinations.html" class="dest-card" data-category="heritage">
+          <img src="images/dest_rajasthan.png" alt="Amber Fort, Rajasthan">
+          <div class="dest-card-overlay">
+            <span class="dest-card-tag">Royal History</span>
+            <h3>Amber Fort, Rajasthan</h3>
+            <p>Step into India's royal past — majestic forts, vibrant bazaars, and painted palaces of the Maharajahs.</p>
+            <div class="dest-card-meta">
+              <span>⏱ Half day</span>
+              <span>🏰 Heritage</span>
+              <span>👨‍👩‍👧 Families</span>
+            </div>
+          </div>
+        </a>
+        <a href="destinations.html" class="dest-card" data-category="beach">
+          <img src="images/dest_goa.png" alt="Goa Beach">
+          <div class="dest-card-overlay">
+            <span class="dest-card-tag">Beach Paradise</span>
+            <h3>Goa Beaches</h3>
+            <p>White sand, warm seas and a laid-back Indo-Portuguese character unlike anywhere else in India.</p>
+            <div class="dest-card-meta">
+              <span>⏱ 2–5 days</span>
+              <span>🏖 Beach</span>
+              <span>🎉 Solo &amp; Groups</span>
+            </div>
+          </div>
+        </a>
+      </div>
+      <div class="text-center mt-lg reveal">
+        <a href="destinations.html" class="btn btn-ghost">View All Destinations →</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- WHY VISIT -->
+  <section style="background: var(--clr-surface); border-top: 1px solid var(--clr-border); border-bottom: 1px solid var(--clr-border);">
+    <div class="container">
+      <div class="section-divider"></div>
+      <h2 class="section-title reveal">Why Visit India?</h2>
+      <p class="section-subtitle reveal">Three compelling reasons to make India your next adventure.</p>
+      <div class="why-grid stagger-children">
+        <div class="why-card">
+          <div class="why-icon">🕌</div>
+          <h3>Ancient History &amp; Architecture</h3>
+          <p>From Mughal marvels to Dravidian temples and Buddhist monasteries, every stone in India tells a story thousands of years old. You'll love this if you enjoy history, photography, and architecture.</p>
+          <div class="mt-md"><a href="destinations.html" class="badge badge-gold">Explore Heritage Sites →</a></div>
+        </div>
+        <div class="why-card">
+          <div class="why-icon">🍛</div>
+          <h3>An Explosion of Flavours</h3>
+          <p>Indian cuisine is among the world's most diverse — from Punjabi curries to Chettinad spices, Goan seafood to Rajasthani sweets. Every meal is a discovery. You'll love this if you enjoy food tourism.</p>
+          <div class="mt-md"><a href="culture.html" class="badge badge-saffron">Discover the Food Guide →</a></div>
+        </div>
+        <div class="why-card">
+          <div class="why-icon">🎭</div>
+          <h3>Festivals &amp; Living Culture</h3>
+          <p>India celebrates over 50 major festivals a year — Holi's colours, Diwali's lights, Navratri's dance. There's always a celebration happening somewhere. You'll love this if you enjoy cultural immersion.</p>
+          <div class="mt-md"><a href="culture.html" class="badge badge-teal">See Festival Calendar →</a></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- QUICK NAVIGATION -->
+  <section>
+    <div class="container">
+      <div class="section-divider"></div>
+      <h2 class="section-title reveal">Plan Your Perfect Trip</h2>
+      <p class="section-subtitle reveal">Use our guides to prepare every aspect of your Indian adventure.</p>
+      <div class="quick-nav-grid stagger-children">
+        <a href="destinations.html" class="quick-nav-tile">
+          <div class="tile-icon">🗺️</div>
+          <h3>Discover Places</h3>
+          <p>Browse 10+ attractions with insider tips and filters.</p>
+          <div class="tile-arrow">Explore <span>→</span></div>
+        </a>
+        <a href="culture.html" class="quick-nav-tile">
+          <div class="tile-icon">🎨</div>
+          <h3>Culture &amp; Food</h3>
+          <p>Customs, festivals, and must-try dishes for first-timers.</p>
+          <div class="tile-arrow">Learn More <span>→</span></div>
+        </a>
+        <a href="logistics.html" class="quick-nav-tile">
+          <div class="tile-icon">✈️</div>
+          <h3>Travel Logistics</h3>
+          <p>Flights, trains, budgets, safety tips — all in one place.</p>
+          <div class="tile-arrow">Get Ready <span>→</span></div>
+        </a>
+        <a href="itinerary.html" class="quick-nav-tile">
+          <div class="tile-icon">📅</div>
+          <h3>Itinerary Builder</h3>
+          <p>Day-by-day plans for 5 and 7-day trips.</p>
+          <div class="tile-arrow">See Plans <span>→</span></div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="index.html" class="nav-logo" style="margin-bottom: 1rem; display: inline-flex;">
+            <div class="logo-icon">🇮🇳</div>
+            <span>Incredible India</span>
+          </a>
+          <p>A welcoming guide for first-time visitors to India. Discover the country's wonders, plan your journey, and travel with confidence.</p>
+          <form class="newsletter-form" style="margin-top: 1.2rem;">
+            <input type="email" placeholder="Your email address" aria-label="Subscribe to newsletter">
+            <button type="submit">Subscribe</button>
+          </form>
+        </div>
+        <div class="footer-col">
+          <h4>Explore</h4>
+          <a href="destinations.html">Destinations</a>
+          <a href="culture.html">Culture &amp; Food</a>
+          <a href="logistics.html">Getting There</a>
+          <a href="itinerary.html">Itineraries</a>
+        </div>
+        <div class="footer-col">
+          <h4>Destinations</h4>
+          <a href="destinations.html">Taj Mahal</a>
+          <a href="destinations.html">Kerala</a>
+          <a href="destinations.html">Rajasthan</a>
+          <a href="destinations.html">Goa</a>
+        </div>
+        <div class="footer-col">
+          <h4>Travel Info</h4>
+          <a href="logistics.html">Visa &amp; Entry</a>
+          <a href="logistics.html">Budget Guide</a>
+          <a href="logistics.html">Safety Tips</a>
+          <a href="logistics.html">Health &amp; Vaccinations</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 Incredible India Guide. Crafted for curious travellers worldwide.</span>
+        <div class="footer-socials">
+          <a href="#" class="footer-social-link" aria-label="Instagram">📸</a>
+          <a href="#" class="footer-social-link" aria-label="Facebook">👥</a>
+          <a href="#" class="footer-social-link" aria-label="YouTube">▶️</a>
+          <a href="#" class="footer-social-link" aria-label="Twitter/X">🐦</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js?v=3"></script>
+</body>
+</html>

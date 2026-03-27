@@ -1,0 +1,549 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="50 things you must do before leaving India — from tasting street food to witnessing the Ganges aarti. Your ultimate India bucket list.">
+  <title>Must-Do Before You Leave — Incredible India</title>
+  <link rel="stylesheet" href="index.css">
+  <style>
+    /* ── HERO SPLIT ─────────────────────────────────── */
+    .hero-split {
+      min-height: 100vh;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      padding-top: 70px;
+    }
+    .hero-left {
+      display: flex; flex-direction: column; justify-content: center;
+      padding: var(--sp-2xl) var(--sp-xl) var(--sp-2xl) calc(var(--sp-2xl) * 1.5);
+      background: radial-gradient(ellipse at 0% 50%, rgba(245,166,35,0.06) 0%, transparent 65%);
+      position: relative; z-index: 1;
+    }
+    .hero-eyebrow {
+      display: inline-flex; align-items: center; gap: 8px;
+      font-size: 0.72rem; font-weight: 700; letter-spacing: 0.14em;
+      text-transform: uppercase; color: var(--clr-gold);
+      border: 1px solid rgba(245,166,35,0.3); border-radius: var(--r-xl);
+      padding: 0.4rem 1rem; margin-bottom: var(--sp-lg); width: fit-content;
+    }
+    .hero-h1 {
+      font-family: var(--ff-heading); font-size: clamp(2.4rem, 5vw, 4rem);
+      line-height: 1.08; font-weight: 800; color: var(--clr-white);
+      margin: 0 0 var(--sp-lg);
+    }
+    .hero-h1 em { font-style: italic; color: var(--clr-gold); }
+    .hero-desc {
+      font-size: 1.05rem; color: var(--clr-text-muted); line-height: 1.7;
+      max-width: 440px; margin-bottom: var(--sp-xl);
+    }
+    .hero-ctas { display: flex; gap: var(--sp-md); flex-wrap: wrap; margin-bottom: var(--sp-xl); }
+    .hero-stats { display: flex; gap: var(--sp-xl); }
+    .stat-item .stat-num {
+      font-family: var(--ff-heading); font-size: 2rem; font-weight: 700;
+      background: var(--grad-gold); -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent; background-clip: text;
+    }
+    .stat-item .stat-label { font-size: 0.75rem; color: var(--clr-text-muted); margin-top: 2px; }
+
+    /* ── PHOTO GRID (right side) ──────────────────── */
+    .hero-right {
+      position: relative; overflow: hidden;
+    }
+    .photo-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      grid-template-rows: 1fr 1fr;
+      height: 100%; gap: 3px;
+    }
+    .pg-item {
+      position: relative; overflow: hidden; cursor: pointer;
+    }
+    .pg-item img {
+      width: 100%; height: 100%; object-fit: cover;
+      transition: transform 0.6s ease;
+      filter: brightness(0.85);
+    }
+    .pg-item:hover img { transform: scale(1.07); filter: brightness(1); }
+    .pg-item.big { grid-column: span 2; }
+    .pg-overlay {
+      position: absolute; bottom: 0; left: 0; right: 0;
+      padding: 0.75rem 1rem;
+      background: linear-gradient(transparent, rgba(0,0,0,0.75));
+      display: flex; align-items: flex-end; justify-content: space-between;
+      opacity: 0; transition: opacity var(--t-med);
+    }
+    .pg-item:hover .pg-overlay { opacity: 1; }
+    .pg-dest { font-size: 0.78rem; font-weight: 700; color: var(--clr-white); }
+    .pg-tag {
+      font-size: 0.65rem; font-weight: 700; padding: 0.2rem 0.55rem;
+      border-radius: var(--r-xl); background: rgba(245,166,35,0.8); color: #0a0c12;
+    }
+
+    /* ── FILTER BAR ───────────────────────────────── */
+    .filter-section { padding: var(--sp-xl) 0 var(--sp-lg); background: var(--clr-surface); border-top: 1px solid var(--clr-border); border-bottom: 1px solid var(--clr-border); position: sticky; top: 68px; z-index: 50; }
+    .filter-inner { display: flex; align-items: center; gap: var(--sp-md); flex-wrap: wrap; }
+    .filter-label { font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--clr-text-muted); white-space: nowrap; }
+    .cat-pill {
+      padding: 0.45rem 1.1rem; border-radius: var(--r-xl);
+      font-size: 0.82rem; font-weight: 600; cursor: pointer;
+      background: var(--clr-surface-2); border: 1px solid var(--clr-border);
+      color: var(--clr-text-muted); transition: all var(--t-fast);
+      white-space: nowrap;
+    }
+    .cat-pill:hover { border-color: rgba(255,255,255,0.2); color: var(--clr-white); }
+    .cat-pill.active { background: rgba(245,166,35,0.12); border-color: rgba(245,166,35,0.4); color: var(--clr-gold); }
+    .search-mini { margin-left: auto; }
+    .search-mini input {
+      padding: 0.45rem 1rem; border-radius: var(--r-xl);
+      background: var(--clr-surface-2); border: 1px solid var(--clr-border);
+      color: var(--clr-text); font-size: 0.82rem; outline: none; width: 180px;
+      transition: border-color var(--t-fast);
+    }
+    .search-mini input:focus { border-color: rgba(245,166,35,0.4); }
+
+    /* ── EXPERIENCE CARDS ─────────────────────────── */
+    .mustdo-section { padding: var(--sp-2xl) 0; }
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: var(--sp-lg);
+    }
+    .exp-card {
+      background: var(--clr-surface);
+      border: 1px solid var(--clr-border);
+      border-radius: var(--r-lg);
+      overflow: hidden;
+      cursor: pointer;
+      transition: all var(--t-med);
+      position: relative;
+    }
+    .exp-card:hover { transform: translateY(-6px); box-shadow: 0 20px 50px rgba(0,0,0,0.4); border-color: rgba(245,166,35,0.2); }
+    .exp-thumb {
+      height: 200px; overflow: hidden; position: relative;
+    }
+    .exp-thumb img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s ease; }
+    .exp-card:hover .exp-thumb img { transform: scale(1.08); }
+    .exp-thumb-placeholder {
+      height: 200px; display: flex; align-items: center; justify-content: center;
+      font-size: 4rem;
+      background: var(--clr-surface-2);
+    }
+    .exp-rank {
+      position: absolute; top: 12px; left: 12px;
+      width: 34px; height: 34px; border-radius: 50%;
+      background: rgba(10,12,18,0.85); border: 2px solid var(--clr-gold);
+      display: flex; align-items: center; justify-content: center;
+      font-family: var(--ff-heading); font-size: 0.85rem; font-weight: 700; color: var(--clr-gold);
+    }
+    .exp-cat-badge {
+      position: absolute; top: 12px; right: 12px;
+      font-size: 0.65rem; font-weight: 700; padding: 0.25rem 0.65rem;
+      border-radius: var(--r-xl); letter-spacing: 0.06em;
+    }
+    .exp-body { padding: var(--sp-md) var(--sp-lg) var(--sp-lg); }
+    .exp-dest { font-size: 0.7rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; color: var(--clr-teal); margin-bottom: 6px; }
+    .exp-title { font-family: var(--ff-heading); font-size: 1.1rem; color: var(--clr-white); margin-bottom: 8px; line-height: 1.25; }
+    .exp-desc { font-size: 0.85rem; color: var(--clr-text-muted); line-height: 1.6; margin-bottom: var(--sp-md); }
+    .exp-meta { display: flex; gap: var(--sp-sm); flex-wrap: wrap; }
+    .exp-meta-item {
+      display: flex; align-items: center; gap: 4px;
+      font-size: 0.72rem; color: var(--clr-text-muted);
+      background: var(--clr-surface-2); padding: 0.3rem 0.7rem;
+      border-radius: var(--r-xl); border: 1px solid var(--clr-border);
+    }
+    .check-btn {
+      position: absolute; bottom: var(--sp-md); right: var(--sp-lg);
+      width: 32px; height: 32px; border-radius: 50%;
+      background: var(--clr-surface-2); border: 2px solid var(--clr-border);
+      display: flex; align-items: center; justify-content: center;
+      cursor: pointer; font-size: 0.9rem; transition: all var(--t-fast);
+    }
+    .check-btn:hover { border-color: var(--clr-teal); }
+    .check-btn.done { background: rgba(0,201,177,0.15); border-color: var(--clr-teal); }
+
+    /* ── CHECKLIST PANEL ──────────────────────────── */
+    .checklist-section {
+      background: var(--clr-surface);
+      border-top: 1px solid var(--clr-border);
+      padding: var(--sp-2xl) 0;
+    }
+    .checklist-progress {
+      background: var(--clr-surface-2);
+      border: 1px solid var(--clr-border);
+      border-radius: var(--r-lg);
+      padding: var(--sp-lg);
+      margin-bottom: var(--sp-xl);
+      display: flex; align-items: center; gap: var(--sp-xl);
+    }
+    .prog-circle {
+      width: 90px; height: 90px; border-radius: 50%;
+      background: conic-gradient(var(--clr-teal) 0deg, var(--clr-border) 0deg);
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0; position: relative;
+      transition: background var(--t-med);
+    }
+    .prog-circle::before {
+      content: ''; position: absolute; inset: 8px; border-radius: 50%;
+      background: var(--clr-surface-2);
+    }
+    .prog-num {
+      position: relative; z-index: 1; font-family: var(--ff-heading);
+      font-size: 1.2rem; font-weight: 700; color: var(--clr-teal);
+    }
+    .prog-text h3 { font-family: var(--ff-heading); color: var(--clr-white); margin-bottom: 4px; }
+    .prog-text p { font-size: 0.85rem; color: var(--clr-text-muted); }
+    .prog-bar { flex: 1; height: 6px; background: var(--clr-border); border-radius: 6px; overflow: hidden; }
+    .prog-fill { height: 100%; background: var(--grad-gold); border-radius: 6px; transition: width var(--t-med); }
+
+    /* ── CTA BOTTOM ──────────────────────────────── */
+    .cta-section {
+      padding: var(--sp-2xl) 0;
+      background: radial-gradient(ellipse at 50% 0%, rgba(245,166,35,0.08) 0%, transparent 60%);
+      text-align: center;
+    }
+
+    @media(max-width:900px) {
+      .hero-split { grid-template-columns: 1fr; min-height: auto; }
+      .hero-left { padding: calc(var(--sp-2xl) + 70px) var(--sp-lg) var(--sp-xl); }
+      .hero-right { height: 340px; }
+      .photo-grid { grid-template-rows: 1fr 1fr 1fr; }
+      .pg-item.big { grid-column: auto; }
+      .checklist-progress { flex-direction: column; text-align: center; }
+    }
+    @media(max-width:600px) {
+      .hero-stats { gap: var(--sp-lg); }
+      .cards-grid { grid-template-columns: 1fr; }
+    }
+    .hidden { display: none !important; }
+  </style>
+</head>
+<body>
+  <nav class="navbar" id="navbar">
+    <div class="container nav-inner">
+      <a href="index.html" class="nav-logo"><div class="logo-icon">🇮🇳</div><span>Incredible India</span></a>
+      <div class="hamburger" id="hamburger"><span></span><span></span><span></span></div>
+      <ul class="nav-links" id="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="destinations.html">Destinations</a></li>
+        <li><a href="culture.html">Culture</a></li>
+        <li><a href="mustdo.html" class="active">Must-Do</a></li>
+        <li><a href="flights.html">Flights</a></li>
+        <li><a href="booking.html">Book Now</a></li>
+        <li><a href="planner.html" class="nav-cta">Start Planning</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- ══ HERO SPLIT ═══════════════════════════════════════════════════ -->
+  <section class="hero-split">
+    <!--- LEFT: Text -->
+    <div class="hero-left">
+      <div class="hero-eyebrow">✦ India Bucket List</div>
+      <h1 class="hero-h1">50 Things You <em>Must Do</em><br>Before Leaving India</h1>
+      <p class="hero-desc">From watching the sun rise over the Taj Mahal to riding a camel into the Thar Desert at sunset — these are the experiences that will stay with you forever. Don't leave without ticking them off.</p>
+      <div class="hero-ctas">
+        <a href="#experiences" class="btn btn-primary">🗺️ Explore the List</a>
+        <a href="#checklist" class="btn btn-ghost">☑️ Open My Checklist</a>
+      </div>
+      <div class="hero-stats">
+        <div class="stat-item"><div class="stat-num">50</div><div class="stat-label">Must-Do Experiences</div></div>
+        <div class="stat-item"><div class="stat-num">15</div><div class="stat-label">Destinations Covered</div></div>
+        <div class="stat-item"><div class="stat-num">6</div><div class="stat-label">Categories</div></div>
+      </div>
+    </div>
+    <!-- RIGHT: Photo Grid -->
+    <div class="hero-right">
+      <div class="photo-grid">
+        <div class="pg-item big" onclick="location.href='destination-detail.html?id=tajmahal'">
+          <img src="mustdo_hero_grid.png" alt="India experiences mosaic" style="height:100%;object-position:top;">
+          <div class="pg-overlay"><span class="pg-dest">📸 50 Experiences</span><span class="pg-tag">Bucket List</span></div>
+        </div>
+        <div class="pg-item" onclick="location.href='destination-detail.html?id=kerala'">
+          <img src="mustdo_adventure.png" alt="Adventure experiences" style="object-position:center;">
+          <div class="pg-overlay"><span class="pg-dest">⛰️ Adventure</span><span class="pg-tag">Must-Do</span></div>
+        </div>
+        <div class="pg-item" onclick="location.href='destination-detail.html?id=rajasthan'">
+          <img src="mustdo_hero_grid.png" alt="Culture" style="object-position:bottom;">
+          <div class="pg-overlay"><span class="pg-dest">🎭 Culture</span><span class="pg-tag">Must-Do</span></div>
+        </div>
+        <div class="pg-item" onclick="location.href='destination-detail.html?id=goa'">
+          <img src="mustdo_adventure.png" alt="Nature" style="object-position:bottom;">
+          <div class="pg-overlay"><span class="pg-dest">🌿 Nature</span><span class="pg-tag">Must-Do</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ FILTER BAR ════════════════════════════════════════════════════ -->
+  <section class="filter-section">
+    <div class="container">
+      <div class="filter-inner">
+        <span class="filter-label">Filter:</span>
+        <button class="cat-pill active" data-cat="all" onclick="filterCards('all',this)">🌟 All (50)</button>
+        <button class="cat-pill" data-cat="food" onclick="filterCards('food',this)">🍛 Food &amp; Drink</button>
+        <button class="cat-pill" data-cat="culture" onclick="filterCards('culture',this)">🎭 Culture &amp; Temples</button>
+        <button class="cat-pill" data-cat="nature" onclick="filterCards('nature',this)">🌿 Nature &amp; Wildlife</button>
+        <button class="cat-pill" data-cat="adventure" onclick="filterCards('adventure',this)">⛰️ Adventure</button>
+        <button class="cat-pill" data-cat="shopping" onclick="filterCards('shopping',this)">🛍️ Shopping</button>
+        <button class="cat-pill" data-cat="spiritual" onclick="filterCards('spiritual',this)">🪔 Spiritual</button>
+        <div class="search-mini"><input type="text" id="exp-search" placeholder="🔍 Search experiences..." oninput="searchExperiences(this.value)"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ EXPERIENCES GRID ═══════════════════════════════════════════ -->
+  <section class="mustdo-section" id="experiences">
+    <div class="container">
+      <div class="cards-grid" id="cards-grid"></div>
+      <div id="no-results" class="text-center" style="display:none;padding:var(--sp-2xl) 0;">
+        <div style="font-size:3rem;margin-bottom:var(--sp-md);">🔍</div>
+        <h3 style="color:var(--clr-white);">No experiences found</h3>
+        <p class="text-muted">Try a different keyword or category.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ CHECKLIST PANEL ════════════════════════════════════════════ -->
+  <section class="checklist-section" id="checklist">
+    <div class="container">
+      <h2 class="section-title">☑️ Your Personal Checklist</h2>
+      <p class="section-subtitle">Tick off experiences as you complete them — your progress saves automatically.</p>
+      <div class="checklist-progress">
+        <div class="prog-circle" id="prog-circle"><div class="prog-num" id="prog-num">0%</div></div>
+        <div class="prog-text">
+          <h3 id="prog-title">Start Your Journey</h3>
+          <p id="prog-subtitle">Tick experiences above as you complete them — track your India bucket list progress here.</p>
+          <div class="prog-bar" style="margin-top:var(--sp-sm);"><div class="prog-fill" id="prog-fill" style="width:0%"></div></div>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:var(--sp-sm);flex-shrink:0;">
+          <button class="btn btn-ghost" onclick="resetChecklist()" style="font-size:0.82rem;">🔄 Reset All</button>
+          <button class="btn btn-primary" onclick="window.print()" style="font-size:0.82rem;">🖨️ Print List</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ BOTTOM CTA ════════════════════════════════════════════════ -->
+  <section class="cta-section">
+    <div class="container">
+      <span class="label">✦ Ready to Begin?</span>
+      <h2 class="section-title" style="margin-top:var(--sp-sm);">Start Planning Your Bucket List Trip</h2>
+      <p class="section-subtitle">Tell us your destination, budget, and travel style — we'll build the perfect itinerary.</p>
+      <div style="display:flex;gap:var(--sp-md);justify-content:center;flex-wrap:wrap;margin-top:var(--sp-xl);">
+        <a href="planner.html" class="btn btn-primary" style="font-size:1rem;padding:1rem 2rem;">🗓️ Plan My Trip →</a>
+        <a href="flights.html" class="btn btn-ghost" style="font-size:1rem;padding:1rem 2rem;">✈️ Search Flights</a>
+        <a href="itinerary.html" class="btn btn-ghost" style="font-size:1rem;padding:1rem 2rem;">📋 View Itineraries</a>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="index.html" class="nav-logo" style="margin-bottom:1rem;display:inline-flex;"><div class="logo-icon">🇮🇳</div><span>Incredible India</span></a>
+          <p>Your complete guide to experiencing India for the first time. From bucket lists to bookings — we've got you covered.</p>
+        </div>
+        <div class="footer-col"><h4>Explore</h4>
+          <a href="destinations.html">All Destinations</a>
+          <a href="mustdo.html">Must-Do List</a>
+          <a href="culture.html">Culture Guide</a>
+          <a href="itinerary.html">Itineraries</a>
+        </div>
+        <div class="footer-col"><h4>Book</h4>
+          <a href="flights.html">Search Flights</a>
+          <a href="booking.html">Book Now</a>
+          <a href="planner.html">Trip Planner</a>
+          <a href="logistics.html">Visa &amp; Entry</a>
+        </div>
+        <div class="footer-col"><h4>Learn</h4>
+          <a href="culture.html">Safety Tips</a>
+          <a href="logistics.html">Budget Guide</a>
+          <a href="culture.html">Customs &amp; Food</a>
+          <a href="mustdo.html">Bucket List</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 Incredible India Guide.</span>
+        <div class="footer-socials">
+          <a href="#" class="footer-social-link">📸</a><a href="#" class="footer-social-link">👥</a>
+          <a href="#" class="footer-social-link">▶️</a><a href="#" class="footer-social-link">🐦</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+  <script>
+  const EXPERIENCES = [
+    // ── SPIRITUAL ──────────────────────────────────────────────────────
+    { id:1,  title:'Watch Ganga Aarti at Varanasi',      cat:'spiritual', dest:'Varanasi',   icon:'🪔', time:'Oct–Mar', duration:'2 hrs',  diff:'Easy',   desc:'Witness thousands of oil lamps float down the sacred Ganges as priests perform the hypnotic fire ceremony at Dashashwamedh Ghat at sunset. One of the most powerful spiritual spectacles on Earth.' },
+    { id:2,  title:'Visit the Golden Temple, Amritsar',   cat:'spiritual', dest:'Amritsar',   icon:'🌟', time:'Year-round', duration:'Half day', diff:'Easy', desc:'The holiest shrine of Sikhism, gleaming with 750kg of real gold, surrounded by the sacred Amrit Sarovar lake. The free langar (community meal) feeds 100,000 people daily.' },
+    { id:3,  title:'Sunrise meditation in Rishikesh',     cat:'spiritual', dest:'Rishikesh',  icon:'🧘', time:'Oct–Apr', duration:'2 hrs',  diff:'Easy',   desc:'Join a yoga class on the banks of the Ganges as the Himalayas turn golden. Rishikesh is the worlds yoga capital for good reason.' },
+    { id:4,  title:'Explore Hampis temple ruins at dawn',cat:'spiritual', dest:'Hampi',      icon:'🏛️', time:'Nov–Feb', duration:'Full day',diff:'Moderate',desc:'Cycle among the boulder-strewn ruins of the Vijayanagara Empire as the first light hits the ancient stone temples. A UNESCO World Heritage Site that feels like another world.' },
+    { id:5,  title:'Take a puja-boat ride at Pushkar',    cat:'spiritual', dest:'Pushkar',    icon:'🌸', time:'Oct–Mar', duration:'1 hr',   diff:'Easy',   desc:'Float on the sacred Pushkar Lake surrounded by 52 ghats and 400 temples, participating in a simple prayer ceremony that locals have performed for centuries.' },
+
+    // ── FOOD ───────────────────────────────────────────────────────────
+    { id:6,  title:'Eat street chaat in Old Delhi',       cat:'food', dest:'Delhi',       icon:'🥘', time:'Year-round', duration:'2 hrs',  diff:'Easy',   desc:'Gali Paranthe Wali, Karim\'s kebabs, and Chandni Chowk\'s jalebi — Old Delhi is one of the greatest food streets in the world. Start with pani puri and end with rabri.' },
+    { id:7,  title:'Try a traditional Kerala sadya',      cat:'food', dest:'Kerala',      icon:'🍌', time:'Year-round', duration:'1 hr',   diff:'Easy',   desc:'A feast of 28 dishes served on a banana leaf — from avial and sambar to payasam dessert. Eaten with your right hand. The ultimate expression of Kerala hospitality.' },
+    { id:8,  title:'Drink chai at a roadside dhaba',      cat:'food', dest:'Nationwide',  icon:'☕', time:'Year-round', duration:'30 min', diff:'Easy',   desc:'A 5-rupee glass of masala chai from a clay kulhad at a dusty roadside stall. This is the real India. No experience is more quintessentially Indian.' },
+    { id:9,  title:'Taste Hyderabadi biryani in Hyderabad', cat:'food', dest:'Hyderabad', icon:'🍚', time:'Year-round', duration:'1 hr',   diff:'Easy',   desc:'The original dum biryani — slow-cooked in a sealed pot with saffron, rose water, and whole spices. Paradise Biryani and Bawarchi are the legendary spots.' },
+    { id:10, title:'Have a fish curry lunch in Goa',      cat:'food', dest:'Goa',         icon:'🐟', time:'Oct–Mar', duration:'1 hr',   diff:'Easy',   desc:'Fresh kingfish in Goan red curry, eaten in a tin-roofed shack on the beach. With Sol Kadi drink and fried rechad fish — this is Goa at its purest.' },
+    { id:11, title:'Eat momo from a Tibetan stall in Ladakh', cat:'food', dest:'Ladakh',  icon:'🥟', time:'Jun–Sep', duration:'30 min', diff:'Easy',   desc:'Hand-folded dumplings stuffed with yak cheese or vegetable, steamed and served with fiery chutney. Warming and perfect at altitude.' },
+    { id:12, title:'Try filter coffee in a Chennai udupi', cat:'food', dest:'Chennai',    icon:'☕', time:'Year-round', duration:'30 min', diff:'Easy',   desc:'Frothy, strong South Indian filter coffee served in a steel tumbler poured dramatically from a height. Accompanied by crispy medu vada — a non-negotiable breakfast.' },
+
+    // ── CULTURE ────────────────────────────────────────────────────────
+    { id:13, title:'See the Taj Mahal at sunrise',        cat:'culture', dest:'Agra',      icon:'🕌', time:'Oct–Mar', duration:'3 hrs',  diff:'Easy',   desc:'The worlds most iconic monument is best seen in the first 30 minutes of light, when the white marble blushs pink. Arrive before the gates open to beat the crowds.' },
+    { id:14, title:'Watch a Kathakali dance performance', cat:'culture', dest:'Kerala',    icon:'💃', time:'Oct–Mar', duration:'2 hrs',  diff:'Easy',   desc:'Elaborate face paint, ornate costumes, and precise hand gestures tell stories from Hindu epics. Fort Kochi has nightly performances tailored for first-timers.' },
+    { id:15, title:'Wander the Pink City bazaars in Jaipur', cat:'culture', dest:'Jaipur', icon:'🏰', time:'Oct–Mar', duration:'Half day', diff:'Easy',  desc:'Johari Bazaar for gems, Bapu Bazaar for block-print fabrics, Tripolia Bazaar for bangles. Get lost in the lanes of the walled Pink City for an afternoon.' },
+    { id:16, title:'Stay in a heritage haveli in Rajasthan', cat:'culture', dest:'Rajasthan', icon:'🏯', time:'Oct–Mar', duration:'1 night', diff:'Easy',desc:'Spend a night in a centuries-old merchant mansion converted into a boutique hotel. Frescoed walls, carved lattice windows, and candlelit courtyards will transport you completely.' },
+    { id:17, title:'Attend a classical Carnatic recital', cat:'culture', dest:'Chennai',   icon:'🎶', time:'Dec–Jan', duration:'2 hrs',  diff:'Easy',   desc:'The December Season (Margazhi) is the worlds largest classical music festival. Over 2,000 concerts in 50+ venues. Even without background knowledge, the experience is mesmerizing.' },
+    { id:18, title:'See Holi in Mathura / Vrindavan',     cat:'culture', dest:'Mathura',   icon:'🎨', time:'Mar',    duration:'Full day', diff:'Moderate', desc:'The birthplace of Lord Krishna celebrates Holi for over a week. The Lathmar Holi (women beat men with sticks) at Barsana is the most extraordinary — book accommodation a year ahead.' },
+    { id:19, title:'Watch the Mysore Dasara procession',  cat:'culture', dest:'Mysore',    icon:'🐘', time:'Oct',    duration:'Full day', diff:'Easy',   desc:'Indias grandest royal procession features 100 decorated elephants, torchbearers, and the golden howdah carrying the deity. The palace illumination at night is breathtaking.' },
+
+    // ── NATURE & WILDLIFE ──────────────────────────────────────────────
+    { id:20, title:'Spot a tiger in Ranthambore or Bandhavgarh', cat:'nature', dest:'Rajasthan/MP', icon:'🐯', time:'Mar–Jun', duration:'Full day', diff:'Easy', desc:'India has 75% of the worlds wild tigers. A morning jeep safari in the golden hour light, when tigers come to drink, is the most thrilling wildlife experience you can have.' },
+    { id:21, title:'Houseboat cruise through Kerala backwaters', cat:'nature', dest:'Kerala', icon:'🚤', time:'Oct–Feb', duration:'Overnight', diff:'Easy', desc:'Drift through palm-lined lagoons on a converted rice barge, watching village life unfold on the banks — women washing clothes, children waving, fishermen casting nets.' },
+    { id:22, title:'Trek to Triund above Mcleod Ganj',    cat:'nature', dest:'Dharamsala', icon:'🏔️', time:'Apr–Jun, Sep–Nov', duration:'Full day', diff:'Moderate', desc:'A rewarding 9km hike through oak forest to a meadow at 2,850m with a wall-to-wall view of the Dhauladhar range. Camp overnight for the stars.' },
+    { id:23, title:'Sunrise from Tiger Hill, Darjeeling', cat:'nature', dest:'Darjeeling', icon:'🌄', time:'Oct–Apr', duration:'Half day', diff:'Easy',  desc:'Wake at 3:30am, wrap in a blanket, and watch the first rays of sun illuminate the snowy peak of Kangchenjunga, the worlds third highest mountain.' },
+    { id:24, title:'Snorkel at Havelock Island, Andaman', cat:'nature', dest:'Andaman',   icon:'🤿', time:'Nov–Apr', duration:'Half day', diff:'Easy',  desc:'Radhanagar Beach repeatedly ranks among Asias best. The aquamarine water is warm and clear — sea turtles, parrotfish, and staghorn coral are common 1m below the surface.' },
+    { id:25, title:'Spot flamingos at Thol Lake, Gujarat', cat:'nature', dest:'Gujarat',   icon:'🦩', time:'Nov–Feb', duration:'Half day', diff:'Easy',  desc:'Thousands of greater flamingos turn the lake pink at dusk. Also home to painted storks, purple herons, and bar-headed geese on their Himalayan migration route.' },
+    { id:26, title:'Walk through a tea plantation in Munnar', cat:'nature', dest:'Munnar', icon:'🍵', time:'Sep–Mar', duration:'Half day', diff:'Easy',  desc:'Rolling hills carpeted with manicured tea bushes glowing emerald in the mist. Visit the KDHP museum and then trek through the estate with a local guide.' },
+
+    // ── ADVENTURE ─────────────────────────────────────────────────────
+    { id:27, title:'White-water raft the Ganges in Rishikesh', cat:'adventure', dest:'Rishikesh', icon:'🛶', time:'Sep–Jun', duration:'Half day', diff:'Moderate', desc:'Grade 3-4 rapids with names like "The Wall" and "Rolling Thunder" on a 16km stretch of the holy Ganges. No experience needed — guides handle everything.' },
+    { id:28, title:'Ride a Royal Enfield on the Manali–Leh Highway', cat:'adventure', dest:'Ladakh', icon:'🏍️', time:'Jun–Sep', duration:'5–7 days', diff:'Challenging', desc:'The highest motorable road in the world. Cross five mountain passes above 5,000m, camp under stars at Pangong Lake, and arrive in Leh feeling like you\'ve conquered the world.' },
+    { id:29, title:'Paraglide over Bir Billing',            cat:'adventure', dest:'Himachal', icon:'🪂', time:'Mar–Jun, Sep–Nov', duration:'1–2 hrs', diff:'Easy', desc:'Bir Billing is the paragliding capital of Asia. Tandem flights launch from 2,400m and soar above pine forests, Tibetan monasteries, and snowcapped peaks before landing in the valley.' },
+    { id:30, title:'Surf at Varkala Beach, Kerala',         cat:'adventure', dest:'Kerala',   icon:'🏄', time:'Nov–Mar', duration:'Half day', diff:'Moderate', desc:'Consistent waves, a dramatic cliff setting, and hippy cafes — Varkala offers surfing lessons year-round. The black sand beach at Odayam is a quieter alternative.' },
+    { id:31, title:'Dune safari in the Thar Desert',        cat:'adventure', dest:'Jaisalmer', icon:'🐪', time:'Oct–Mar', duration:'Overnight', diff:'Easy', desc:'Mount a camel and ride into the Sam sand dunes as the sun sets in amber, then sleep in a tent under a galaxy of stars. Woken by folk musicians and chai.' },
+    { id:32, title:'Bungee jump at Jumpin Heights, Rishikesh', cat:'adventure', dest:'Rishikesh', icon:'🤸', time:'Sep–Jun', duration:'2 hrs', diff:'Moderate', desc:'India\'s highest bungee at 83m — a repurposed cantilever platform over the Ganges. Also offers giant swing and flying fox at the same location.' },
+
+    // ── SHOPPING ──────────────────────────────────────────────────────
+    { id:33, title:'Buy a handwoven pashmina in Kashmir',   cat:'shopping', dest:'Kashmir',  icon:'🧣', time:'Apr–Oct', duration:'Half day', diff:'Easy', desc:'Authentic Kashmiri pashmina from the underbelly of Changthangi goats. Visit Craft Development Institute workshops to see the weaving process and buy direct.' },
+    { id:34, title:'Shop block-print fabric in Jaipur',     cat:'shopping', dest:'Jaipur',   icon:'🧵', time:'Oct–Mar', duration:'Half day', diff:'Easy', desc:'Anokhi and Bagru Village are the go-tos for hand-stamped vegetable-dye prints on cotton and silk. A block-print kurta is the perfect India souvenir.' },
+    { id:35, title:'Pick up bronzeware in Thanjavur',        cat:'shopping', dest:'Tamil Nadu', icon:'🥁', time:'Year-round', duration:'Half day', diff:'Easy', desc:'The Chola bronzes of Thanjavur are recognized UNESCO intangible heritage. Visit Poompuhar showroom for authenticated pieces — a dancing Nataraja makes a timeless keepsake.' },
+    { id:36, title:'Browse antiques at Chor Bazaar, Mumbai',cat:'shopping', dest:'Mumbai',    icon:'🏺', time:'Year-round', duration:'Half day', diff:'Easy', desc:'Thieves Market — a labyrinth of 500+ shops selling colonial furniture, Bollywood movie posters, vintage cameras, and old locks. Bargaining is expected and half the fun.' },
+    { id:37, title:'Buy spices at Mattancherry, Kochi',     cat:'shopping', dest:'Kochi',     icon:'🌶️', time:'Year-round', duration:'1 hr',   diff:'Easy', desc:'Colonial-era Dutch warehouses still sell cardamom, pepper, and cinnamon by the kilo. The scent alone is worth the visit. Buy vacuum-packed to bring home.' },
+
+    // ── MORE CULTURE ───────────────────────────────────────────────────
+    { id:38, title:'Watch cricket at a local ground',       cat:'culture', dest:'Nationwide', icon:'🏏', time:'Oct–Mar', duration:'Half day', diff:'Easy',  desc:'Find a local T20 match in any city. The atmosphere — vendors selling cutting chai, kids playing in the outfield, passionate commentary — is an authentic slice of Indian life.' },
+    { id:39, title:'See a Bollywood film in a cinema hall', cat:'culture', dest:'Mumbai/Delhi', icon:'🎬', time:'Year-round', duration:'3 hrs', diff:'Easy', desc:'The full experience: 3-hour drama with interval, samosa ads, standing for the national anthem, and an audience that cheers, sings, and reacts audibly to every scene.' },
+    { id:40, title:'Visit a rural weekly market (haat)',    cat:'culture', dest:'Rural India', icon:'🧺', time:'Year-round', duration:'2 hrs',  diff:'Easy', desc:'Once a week, villages throughout India transform into open-air markets where artisans, farmers, and traders gather. Far from tourist circuits, deeply authentic.' },
+    { id:41, title:'Take a cooking class in Kerala or Rajasthan', cat:'culture', dest:'Kerala/Rajasthan', icon:'👨‍🍳', time:'Year-round', duration:'3 hrs', diff:'Easy', desc:'Learn to temper mustard seeds, grind fresh spices, and make dal baati churma or fish molee from scratch. The recipe cards you take home are the best souvenir possible.' },
+    { id:42, title:'Attend a local wedding (if invited!)',  cat:'culture', dest:'Nationwide', icon:'💍', time:'Nov–Feb', duration:'Full day', diff:'Easy', desc:'If a local invites you to a wedding — say yes. Indian weddings are multi-day, multi-ceremony affairs. You will be fed endlessly, dressed up, photographed by everyone.' },
+
+    // ── MORE NATURE ────────────────────────────────────────────────────
+    { id:43, title:'See the Great Rann of Kutch at full moon', cat:'nature', dest:'Gujarat', icon:'🌕', time:'Nov–Feb', duration:'Overnight', diff:'Easy', desc:'The worlds largest salt desert turns into a mirror during full moon, reflecting the stars so perfectly that the horizon disappears. Attend the Rann Utsav festival for best experience.' },
+    { id:44, title:'Trek through Spiti Valley',              cat:'nature', dest:'Spiti',      icon:'🏔️', time:'Jun–Sep', duration:'5+ days', diff:'Challenging', desc:'A moonscape high-altitude desert at 4,270m with ancient Buddhist monasteries perched on crumbling cliffs. One of Indias most remote and extraordinary landscapes.' },
+    { id:45, title:'Watch elephant bathing at Periyar',      cat:'nature', dest:'Kerala',     icon:'🐘', time:'Oct–Apr', duration:'Half day', diff:'Easy', desc:'At Periyar Wildlife Sanctuary, elephants come to bathe in the river at dawn. Bamboo rafting on the lake also offers elephant, bison, and leopard sightings.' },
+
+    // ── MORE ADVENTURE ─────────────────────────────────────────────────
+    { id:46, title:'Scuba dive at Grande Island, Goa',       cat:'adventure', dest:'Goa',     icon:'🤿', time:'Oct–Apr', duration:'Half day', diff:'Easy', desc:'The waters off Goa have excellent visibility in winter, with nudibranchs, moray eels, and huge shoals of barracuda. PADI courses available for complete beginners.' },
+    { id:47, title:'Zip-line over Jodhpur\'s Blue City',     cat:'adventure', dest:'Jodhpur', icon:'🪃', time:'Year-round', duration:'2 hrs',  diff:'Easy', desc:'Flying Fox operates six zip-lines over the Blue City with Mehrangarh Fort as the backdrop. The views at 300m per second are genuinely jaw-dropping.' },
+    { id:48, title:'Trek to Valley of Flowers, Uttarakhand', cat:'adventure', dest:'Uttarakhand', icon:'🌺', time:'Jul–Sep', duration:'3 days', diff:'Moderate', desc:'A UNESCO site where alpine meadows transform into carpets of 500+ wildflower species including Brahma Kamal, Himalayan blue poppy, and marsh marigold in July.' },
+
+    // ── MORE SPIRITUAL ──────────────────────────────────────────────────
+    { id:49, title:'Attend Kumbh Mela (if timing aligns)',   cat:'spiritual', dest:'Prayagraj', icon:'🌊', time:'Every 4 yrs', duration:'1–3 days', diff:'Moderate', desc:'The world\'s largest human gathering — up to 100 million pilgrims. Witnessing the Shahi Snan (royal bathing) procession of naked Naga sadhus is an unforgettable lifetime experience.' },
+    { id:50, title:'Spend a night in a cave ashram in Rishikesh', cat:'spiritual', dest:'Rishikesh', icon:'🕉️', time:'Sep–Jun', duration:'Overnight', diff:'Moderate', desc:'Vashistha Guha and Neelkanth Mahadev offer simple accommodation in natural caves where sadhus have meditated for centuries. Total silence, total darkness, total stillness.' },
+  ];
+
+  const CAT_COLORS = {
+    food:      { bg:'rgba(245,166,35,0.12)', color:'var(--clr-gold)', border:'rgba(245,166,35,0.3)' },
+    culture:   { bg:'rgba(124,92,191,0.12)', color:'var(--clr-purple)', border:'rgba(124,92,191,0.3)' },
+    nature:    { bg:'rgba(0,201,177,0.12)',  color:'var(--clr-teal)',  border:'rgba(0,201,177,0.3)' },
+    adventure: { bg:'rgba(255,107,53,0.12)', color:'#ff6b35', border:'rgba(255,107,53,0.3)' },
+    shopping:  { bg:'rgba(255,182,193,0.12)',color:'#ffb6c1', border:'rgba(255,182,193,0.3)' },
+    spiritual: { bg:'rgba(255,223,0,0.10)',  color:'#ffd700', border:'rgba(255,223,0,0.3)' },
+  };
+
+  let checked = new Set(JSON.parse(localStorage.getItem('mustdo-checked') || '[]'));
+  let activeFilter = 'all';
+
+  function renderCards(data) {
+    const grid = document.getElementById('cards-grid');
+    const noRes = document.getElementById('no-results');
+    if (!data.length) { grid.innerHTML = ''; noRes.style.display = 'block'; return; }
+    noRes.style.display = 'none';
+    const c = CAT_COLORS;
+    grid.innerHTML = data.map(e => {
+      const col = c[e.cat] || c.food;
+      const isDone = checked.has(e.id);
+      return `
+      <div class="exp-card" data-cat="${e.cat}" data-id="${e.id}">
+        <div class="exp-thumb-placeholder" style="background:${col.bg};">${e.icon}</div>
+        <div class="exp-rank">${e.id}</div>
+        <div class="exp-cat-badge" style="background:${col.bg};color:${col.color};border:1px solid ${col.border};">${e.cat.toUpperCase()}</div>
+        <div class="exp-body">
+          <div class="exp-dest">📍 ${e.dest}</div>
+          <div class="exp-title">${e.title}</div>
+          <div class="exp-desc">${e.desc}</div>
+          <div class="exp-meta">
+            <div class="exp-meta-item">🗓️ ${e.time}</div>
+            <div class="exp-meta-item">⏱️ ${e.duration}</div>
+            <div class="exp-meta-item">🎯 ${e.diff}</div>
+          </div>
+        </div>
+        <div class="check-btn ${isDone?'done':''}" id="chk-${e.id}" title="Mark as done" onclick="toggleCheck(${e.id},this)">
+          ${isDone?'✅':'○'}
+        </div>
+      </div>`;
+    }).join('');
+  }
+
+  function filterCards(cat, btn) {
+    activeFilter = cat;
+    document.querySelectorAll('.cat-pill').forEach(p => p.classList.remove('active'));
+    btn.classList.add('active');
+    const q = document.getElementById('exp-search').value.toLowerCase();
+    applyFilters(cat, q);
+  }
+
+  function searchExperiences(q) {
+    applyFilters(activeFilter, q.toLowerCase());
+  }
+
+  function applyFilters(cat, q) {
+    let data = EXPERIENCES;
+    if (cat !== 'all') data = data.filter(e => e.cat === cat);
+    if (q) data = data.filter(e => e.title.toLowerCase().includes(q) || e.dest.toLowerCase().includes(q) || e.desc.toLowerCase().includes(q));
+    renderCards(data);
+  }
+
+  function toggleCheck(id, btn) {
+    if (checked.has(id)) { checked.delete(id); btn.textContent = '○'; btn.classList.remove('done'); }
+    else { checked.add(id); btn.textContent = '✅'; btn.classList.add('done'); }
+    localStorage.setItem('mustdo-checked', JSON.stringify([...checked]));
+    updateProgress();
+  }
+
+  function updateProgress() {
+    const pct = Math.round((checked.size / EXPERIENCES.length) * 100);
+    document.getElementById('prog-num').textContent = pct + '%';
+    document.getElementById('prog-fill').style.width = pct + '%';
+    const deg = Math.round(pct * 3.6);
+    document.getElementById('prog-circle').style.background =
+      `conic-gradient(var(--clr-teal) ${deg}deg, var(--clr-border) ${deg}deg)`;
+    document.getElementById('prog-title').textContent =
+      pct === 0 ? 'Start Your Journey' :
+      pct < 25  ? 'Great start! Keep going!' :
+      pct < 50  ? 'You\'re warming up! Halfway there.' :
+      pct < 75  ? 'More than halfway! You\'re an India explorer.' :
+      pct < 100 ? 'Almost there! Just a few left.' :
+                  '🎉 India Bucket List Complete! You\'re a legend.';
+    document.getElementById('prog-subtitle').textContent =
+      `${checked.size} of ${EXPERIENCES.length} experiences completed`;
+  }
+
+  function resetChecklist() {
+    if (!confirm('Reset all checked items?')) return;
+    checked.clear(); localStorage.removeItem('mustdo-checked');
+    renderCards(EXPERIENCES); updateProgress();
+  }
+
+  // Init
+  renderCards(EXPERIENCES);
+  updateProgress();
+  </script>
+</body>
+</html>

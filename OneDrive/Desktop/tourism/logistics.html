@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="India travel logistics — flights, trains, local transport, visa requirements, safety tips, and three-level budget planner for every traveller.">
+  <title>Plan Your Trip — Incredible India</title>
+  <link rel="stylesheet" href="index.css">
+</head>
+<body>
+  <nav class="navbar" id="navbar">
+    <div class="container nav-inner">
+      <a href="index.html" class="nav-logo"><div class="logo-icon">🇮🇳</div><span>Incredible India</span></a>
+      <div class="hamburger" id="hamburger"><span></span><span></span><span></span></div>
+      <ul class="nav-links" id="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="destinations.html">Destinations</a></li>
+        <li><a href="culture.html">Culture</a></li>
+        <li><a href="logistics.html">Plan Your Trip</a></li>
+        <li><a href="itinerary.html">Itineraries</a></li>
+        <li><a href="mustdo.html">Must-Do</a></li>
+        <li><a href="flights.html">Flights</a></li>
+        <li><a href="booking.html">Book Now</a></li>
+        <li><a href="planner.html" class="nav-cta">Start Planning</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <div class="page-hero">
+    <div class="container">
+      <span class="label">✈️ Travel Logistics</span>
+      <h1 class="display-2" style="color:var(--clr-white);margin:0.5rem 0;">Plan Your Trip to India</h1>
+      <p>Getting here, getting around, staying safe, and budgeting — all in one place.</p>
+    </div>
+  </div>
+
+  <section style="background:var(--clr-surface);border-top:1px solid var(--clr-border);border-bottom:1px solid var(--clr-border);">
+    <div class="container">
+      <div class="section-divider"></div>
+      <h2 class="section-title">Daily Budget Planner</h2>
+      <p class="section-subtitle">Get a realistic cost idea first — then scroll down to book transport and check visa requirements.</p>
+      <div class="budget-toggle">
+        <button class="budget-btn active" data-level="budget">🎒 Backpacker</button>
+        <button class="budget-btn" data-level="mid">🧳 Mid-Range</button>
+        <button class="budget-btn" data-level="luxury">💎 Comfortable</button>
+      </div>
+      <div style="max-width:700px;margin:0 auto;">
+
+        <div class="budget-panel" id="budget-budget">
+          <div class="glass-card" style="padding:var(--sp-lg);margin-bottom:var(--sp-md);">
+            <h3 style="color:var(--clr-gold);margin-bottom:var(--sp-md);">🎒 Budget Backpacker — ₹1,500–₹2,500/day (~$18–$30)</h3>
+            <table class="budget-table">
+              <thead><tr><th>Category</th><th>What You Get</th><th>Daily Cost</th></tr></thead>
+              <tbody>
+                <tr><td>🛏 Accommodation</td><td>Hostel dorm or basic guesthouse</td><td>₹400–₹700</td></tr>
+                <tr><td>🍛 Food</td><td>Street food, dhabas, local restaurants</td><td>₹250–₹400</td></tr>
+                <tr><td>🚌 Transport</td><td>Local buses, autos, sleeper trains</td><td>₹300–₹500</td></tr>
+                <tr><td>🎫 Entry Fees</td><td>1–2 sites/day</td><td>₹150–₹350</td></tr>
+                <tr class="total-row"><td colspan="2"><strong>Daily Total</strong></td><td><strong>₹1,100–₹1,950</strong></td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="grid-3">
+            <div class="why-card"><p class="label">Tip 1</p><p style="font-size:0.85rem;margin-top:8px;">Book IRCTC sleeper berths weeks ahead for the cheapest fares.</p></div>
+            <div class="why-card"><p class="label">Tip 2</p><p style="font-size:0.85rem;margin-top:8px;">Eat at thali restaurants — unlimited refills for ₹80–₹150.</p></div>
+            <div class="why-card"><p class="label">Tip 3</p><p style="font-size:0.85rem;margin-top:8px;">Delhi Metro tourist cards give unlimited travel for ₹200/day.</p></div>
+          </div>
+        </div>
+
+        <div class="budget-panel" id="budget-mid">
+          <div class="glass-card" style="padding:var(--sp-lg);margin-bottom:var(--sp-md);">
+            <h3 style="color:var(--clr-gold);margin-bottom:var(--sp-md);">🧳 Mid-Range — ₹4,000–₹7,000/day (~$48–$84)</h3>
+            <table class="budget-table">
+              <thead><tr><th>Category</th><th>What You Get</th><th>Daily Cost</th></tr></thead>
+              <tbody>
+                <tr><td>🛏 Accommodation</td><td>3-star hotel, private room</td><td>₹1,500–₹2,500</td></tr>
+                <tr><td>🍽️ Food</td><td>Mid-range restaurants</td><td>₹600–₹1,200</td></tr>
+                <tr><td>🚕 Transport</td><td>Uber/Ola, 3AC trains</td><td>₹800–₹1,500</td></tr>
+                <tr><td>🎫 Experiences</td><td>2–3 sites/day + guided tour</td><td>₹400–₹800</td></tr>
+                <tr class="total-row"><td colspan="2"><strong>Daily Total</strong></td><td><strong>₹3,300–₹6,000</strong></td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="grid-3">
+            <div class="why-card"><p class="label">Tip 1</p><p style="font-size:0.85rem;margin-top:8px;">Use Ola Outstation for day trips — fixed price, no disputes.</p></div>
+            <div class="why-card"><p class="label">Tip 2</p><p style="font-size:0.85rem;margin-top:8px;">Book hotels with free breakfast — covers 30% of food costs.</p></div>
+            <div class="why-card"><p class="label">Tip 3</p><p style="font-size:0.85rem;margin-top:8px;">IndiGo domestic flights are cheap if booked 2–3 weeks ahead.</p></div>
+          </div>
+        </div>
+
+        <div class="budget-panel" id="budget-luxury">
+          <div class="glass-card" style="padding:var(--sp-lg);margin-bottom:var(--sp-md);">
+            <h3 style="color:var(--clr-gold);margin-bottom:var(--sp-md);">💎 Comfortable Splurger — ₹15,000–₹35,000/day (~$180–$420)</h3>
+            <table class="budget-table">
+              <thead><tr><th>Category</th><th>What You Get</th><th>Daily Cost</th></tr></thead>
+              <tbody>
+                <tr><td>🏨 Accommodation</td><td>5-star or heritage palace hotel</td><td>₹8,000–₹20,000</td></tr>
+                <tr><td>🍽️ Food</td><td>Fine dining, hotel restaurants</td><td>₹2,500–₹6,000</td></tr>
+                <tr><td>🚗 Transport</td><td>Private chauffeur, business flights</td><td>₹3,000–₹6,000</td></tr>
+                <tr><td>🎫 Experiences</td><td>Private tours, spas, exclusive events</td><td>₹2,000–₹5,000</td></tr>
+                <tr class="total-row"><td colspan="2"><strong>Daily Total</strong></td><td><strong>₹15,500–₹37,000</strong></td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="grid-3">
+            <div class="why-card"><p class="label">Tip 1</p><p style="font-size:0.85rem;margin-top:8px;">Oberoi Udaivilas in Rajasthan is a once-in-a-lifetime palace experience.</p></div>
+            <div class="why-card"><p class="label">Tip 2</p><p style="font-size:0.85rem;margin-top:8px;">Book a private guide for heritage sites — context makes the sites come alive.</p></div>
+            <div class="why-card"><p class="label">Tip 3</p><p style="font-size:0.85rem;margin-top:8px;">Taj Hotels credit card partnerships offer meaningful room discounts.</p></div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="container">
+      <div class="section-divider"></div>
+      <h2 class="section-title">Getting There &amp; Around</h2>
+      <p class="section-subtitle">Practical info for travellers planning 2–4 weeks in advance.</p>
+      <div style="max-width:800px;margin:0 auto;">
+
+        <div class="accordion-item">
+          <button class="accordion-header"><span>✈️ By Air — International Flights</span><span class="accordion-icon">+</span></button>
+          <div class="accordion-body"><div class="accordion-body-inner">
+            <p>Major international airports: <strong>Delhi (DEL), Mumbai (BOM), Bangalore (BLR), Chennai (MAA)</strong>.</p>
+            <ul style="margin-top:0.75rem;padding-left:1.2rem;list-style:disc;color:var(--clr-text-muted);font-size:0.88rem;line-height:2;">
+              <li><strong>London → Delhi:</strong> 8–9 hrs direct. £350–£600 return booked 6 weeks ahead.</li>
+              <li><strong>New York → Delhi:</strong> 14–16 hrs (1 stop). $650–$1,100 return.</li>
+              <li><strong>Dubai → Mumbai:</strong> 3 hrs direct. $150–$280 return.</li>
+              <li><strong>Singapore → Bangalore:</strong> 4 hrs direct. $200–$400 return.</li>
+            </ul>
+            <p style="margin-top:0.75rem;"><strong>💡 Tip:</strong> Book directly with Air India, IndiGo, or Emirates. <strong>Book in advance.</strong></p>
+          </div></div>
+        </div>
+
+        <div class="accordion-item">
+          <button class="accordion-header"><span>🚂 By Train — Indian Rail Network</span><span class="accordion-icon">+</span></button>
+          <div class="accordion-body"><div class="accordion-body-inner">
+            <p>India's rail network spans 23,000+ km. Trains are the best way to travel between cities — affordable, scenic, and comfortable.</p>
+            <ul style="margin-top:0.75rem;padding-left:1.2rem;list-style:disc;color:var(--clr-text-muted);font-size:0.88rem;line-height:2;">
+              <li><strong>Delhi → Agra:</strong> 1.5 hrs on Gatimaan Express — book via irctc.co.in.</li>
+              <li><strong>Delhi → Jaipur:</strong> 4–5 hrs, multiple daily departures.</li>
+              <li><strong>Mumbai → Goa:</strong> 9–12 hrs overnight: book 3AC class for comfort.</li>
+            </ul>
+            <p style="margin-top:0.75rem;"><strong>💡 Tip:</strong> Book 30–60 days ahead on IRCTC. 3AC class (~₹500–₹1,500) is the sweet spot.</p>
+          </div></div>
+        </div>
+
+        <div class="accordion-item">
+          <button class="accordion-header"><span>🚕 Local Transport — Getting Around Cities</span><span class="accordion-icon">+</span></button>
+          <div class="accordion-body"><div class="accordion-body-inner">
+            <ul style="padding-left:1.2rem;list-style:disc;color:var(--clr-text-muted);font-size:0.88rem;line-height:2.2;">
+              <li><strong>Uber / Ola:</strong> Best option in all major cities. Fixed prices, no haggling, AC. Download before arrival.</li>
+              <li><strong>Auto-rickshaws:</strong> Fun for short trips — always agree price before boarding, or insist on the meter.</li>
+              <li><strong>Delhi Metro:</strong> Clean, fast, comprehensive. Tourist Card: ₹200 (1-day) or ₹500 (3-day).</li>
+              <li><strong>Car Hire:</strong> Hire a driver (₹2,500–₹4,000/day) rather than self-driving — Indian roads require local experience.</li>
+            </ul>
+          </div></div>
+        </div>
+
+        <div class="accordion-item">
+          <button class="accordion-header"><span>🛂 Visa &amp; Entry Requirements</span><span class="accordion-icon">+</span></button>
+          <div class="accordion-body"><div class="accordion-body-inner">
+            <p>Most nationalities require a visa. The easiest route is the <strong>e-Tourist Visa (eTV)</strong> — applied for online entirely.</p>
+            <ul style="margin-top:0.75rem;padding-left:1.2rem;list-style:disc;color:var(--clr-text-muted);font-size:0.88rem;line-height:2;">
+              <li><strong>Apply at:</strong> indianvisaonline.gov.in — available to 160+ nationalities.</li>
+              <li><strong>Cost:</strong> USD $25–$80 depending on nationality and duration.</li>
+              <li><strong>Processing:</strong> Usually 72 hours. Apply at least 1 week before travel.</li>
+              <li><strong>Travel Insurance:</strong> Not mandatory but strongly recommended.</li>
+            </ul>
+          </div></div>
+        </div>
+
+        <div class="accordion-item">
+          <button class="accordion-header"><span>🛡️ Safety &amp; Health Tips</span><span class="accordion-icon">+</span></button>
+          <div class="accordion-body"><div class="accordion-body-inner">
+            <ul style="padding-left:1.2rem;list-style:disc;color:var(--clr-text-muted);font-size:0.88rem;line-height:2.2;">
+              <li><strong>Water:</strong> Only drink bottled or filtered water. Avoid ice in remote areas.</li>
+              <li><strong>Common scams:</strong> "Free" rides to shops near monuments, fake tourist offices. Politely decline and walk away.</li>
+              <li><strong>At night:</strong> Use Uber rather than walking in unfamiliar areas after dark.</li>
+              <li><strong>Healthcare:</strong> Apollo and Fortis hospitals are international-standard in major cities.</li>
+            </ul>
+          </div></div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="container" style="max-width:800px;">
+      <div class="emergency-card">
+        <h3>🚨 Emergency Numbers — Save These Before You Travel</h3>
+        <p style="color:var(--clr-text-muted);font-size:0.875rem;">Work from any phone in India, even without a local SIM card.</p>
+        <div class="emergency-grid">
+          <div class="emergency-item"><div class="num">100</div><div class="num-label">Police</div></div>
+          <div class="emergency-item"><div class="num">108</div><div class="num-label">Ambulance</div></div>
+          <div class="emergency-item"><div class="num">101</div><div class="num-label">Fire Service</div></div>
+          <div class="emergency-item"><div class="num" style="font-size:1.1rem;">1363</div><div class="num-label">Tourist Helpline (24/7)</div></div>
+          <div class="emergency-item"><div class="num">112</div><div class="num-label">National Emergency</div></div>
+        </div>
+      </div>
+      <div class="text-center mt-lg">
+        <a href="planner.html" class="btn btn-primary">🗓️ Plan My Trip →</a>
+        <a href="itinerary.html" class="btn btn-ghost" style="margin-left:1rem;">📅 View Itineraries →</a>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="index.html" class="nav-logo" style="margin-bottom:1rem;display:inline-flex;"><div class="logo-icon">🇮🇳</div><span>Incredible India</span></a>
+          <p>A welcoming guide for first-time visitors to India. Plan your journey with confidence.</p>
+          <form class="newsletter-form" style="margin-top:1.2rem;">
+            <input type="email" placeholder="Your email address" aria-label="Subscribe to newsletter">
+            <button type="submit">Subscribe</button>
+          </form>
+        </div>
+        <div class="footer-col"><h4>Explore</h4><a href="destinations.html">Destinations</a><a href="culture.html">Culture &amp; Food</a><a href="logistics.html">Getting There</a><a href="itinerary.html">Itineraries</a></div>
+        <div class="footer-col"><h4>Logistics</h4><a href="logistics.html">By Air</a><a href="logistics.html">By Train</a><a href="logistics.html">Getting Around</a><a href="logistics.html">Visa &amp; Entry</a></div>
+        <div class="footer-col"><h4>Safety</h4><a href="logistics.html">Safety Tips</a><a href="logistics.html">Health Guide</a><a href="logistics.html">Emergency Numbers</a><a href="logistics.html">Budget Planner</a></div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 Incredible India Guide. Crafted for curious travellers.</span>
+        <div class="footer-socials">
+          <a href="#" class="footer-social-link">📸</a><a href="#" class="footer-social-link">👥</a>
+          <a href="#" class="footer-social-link">▶️</a><a href="#" class="footer-social-link">🐦</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+  <script src="script.js"></script>
+</body>
+</html>

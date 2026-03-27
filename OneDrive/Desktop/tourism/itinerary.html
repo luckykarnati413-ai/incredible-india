@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Ready-to-use India itineraries — 5-day and 7-day day-by-day plans for first-time visitors, with themed options for culture, food, and adventure.">
+  <title>Itineraries — Incredible India</title>
+  <link rel="stylesheet" href="index.css">
+  <style>
+    .plan-panel { display:none; animation: fadeIn 0.4s ease; }
+    .plan-panel.active { display:block; }
+    .plan-btn { padding:0.65rem 1.5rem; border-radius:var(--r-xl); font-size:0.9rem; font-weight:600; color:var(--clr-text-muted); background:var(--clr-surface); border:1px solid var(--clr-border); cursor:pointer; transition:all var(--t-fast); }
+    .plan-btn.active { background:var(--grad-gold); color:#0a0c12; border-color:transparent; box-shadow:0 4px 15px rgba(245,166,35,0.3); }
+    .plan-toggle { display:flex; gap:var(--sp-sm); flex-wrap:wrap; justify-content:center; margin-bottom:var(--sp-xl); }
+    .note-box { background:rgba(245,166,35,0.06); border:1px solid rgba(245,166,35,0.2); border-radius:var(--r-md); padding:var(--sp-md); font-size:0.875rem; color:var(--clr-text-muted); margin-top:var(--sp-md); }
+    .note-box strong { color:var(--clr-gold); }
+    .day-block { margin-bottom:var(--sp-xl); }
+  </style>
+</head>
+<body>
+  <nav class="navbar" id="navbar">
+    <div class="container nav-inner">
+      <a href="index.html" class="nav-logo"><div class="logo-icon">🇮🇳</div><span>Incredible India</span></a>
+      <div class="hamburger" id="hamburger"><span></span><span></span><span></span></div>
+      <ul class="nav-links" id="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="destinations.html">Destinations</a></li>
+        <li><a href="culture.html">Culture</a></li>
+        <li><a href="logistics.html">Plan Your Trip</a></li>
+        <li><a href="itinerary.html">Itineraries</a></li>
+        <li><a href="mustdo.html">Must-Do</a></li>
+        <li><a href="flights.html">Flights</a></li>
+        <li><a href="booking.html">Book Now</a></li>
+        <li><a href="planner.html" class="nav-cta">Start Planning</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <div class="page-hero">
+    <div class="container">
+      <span class="label">📅 Itinerary Builder</span>
+      <h1 class="display-2" style="color:var(--clr-white);margin:0.5rem 0;">Ready-Made India Itineraries</h1>
+      <p>Day-by-day plans crafted for first-time visitors. Relaxed pace, no more than 3 major stops per day.</p>
+    </div>
+  </div>
+
+  <section>
+    <div class="container">
+      <div class="section-divider"></div>
+      <h2 class="section-title">Choose Your Plan</h2>
+      <p class="section-subtitle">Select a duration and theme — or mix and match days to build your own.</p>
+
+      <div class="plan-toggle">
+        <button class="plan-btn" data-plan="golden5">⭐ 5-Day Golden Triangle</button>
+        <button class="plan-btn" data-plan="south7">🌴 7-Day South India</button>
+        <button class="plan-btn" data-plan="food5">🍛 5-Day Food Journey</button>
+        <button class="plan-btn" data-plan="adventure7">🏔️ 7-Day Adventure</button>
+      </div>
+
+      <!-- 5-DAY GOLDEN TRIANGLE -->
+      <div class="plan-panel" id="plan-golden5">
+        <div style="text-align:center;margin-bottom:var(--sp-xl);">
+          <span class="badge badge-gold" style="font-size:0.9rem;padding:0.5rem 1.5rem;">⭐ 5-Day Golden Triangle — Delhi · Agra · Jaipur</span>
+          <p class="text-muted mt-md">Best for: First-time visitors, couples, families. Covers India's most iconic trio of cities.</p>
+        </div>
+        <div class="itinerary-grid">
+          <div>
+            <div class="day-block">
+              <div class="day-header">Day <span>1</span> — Arrive in Delhi</div>
+              <div class="timeline">
+                <div class="timeline-item">
+                  <div class="timeline-dot">AM</div>
+                  <div class="timeline-time">Morning</div>
+                  <div class="timeline-card">
+                    <h4>✈️ Arrival &amp; Check-In</h4>
+                    <p>Land at Indira Gandhi International Airport. Pre-book airport transfer via Uber or hotel shuttle. Check in and rest — jet lag is real! Accommodation: stay in Connaught Place or Karol Bagh for central access.</p>
+                  </div>
+                </div>
+                <div class="timeline-item">
+                  <div class="timeline-dot">PM</div>
+                  <div class="timeline-time">Afternoon</div>
+                  <div class="timeline-card">
+                    <h4>🕌 India Gate &amp; Rajpath</h4>
+                    <p>A gentle orientation walk around India Gate and Kartavya Path. Beautiful open parkland, great for photographs. Nearby Lodi Garden is a peaceful 15th-century tomb complex perfect for an evening stroll.</p>
+                  </div>
+                </div>
+                <div class="timeline-item">
+                  <div class="timeline-dot">🌙</div>
+                  <div class="timeline-time">Evening</div>
+                  <div class="timeline-card">
+                    <h4>🍛 Dinner: Khan Market or Connaught Place</h4>
+                    <p>Start with butter chicken at a mid-range Punjabi restaurant. Khan Market has excellent options. End your first night with mango lassi at a street café nearby.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="day-block">
+              <div class="day-header">Day <span>2</span> — Explore Old Delhi</div>
+              <div class="timeline">
+                <div class="timeline-item">
+                  <div class="timeline-dot">AM</div>
+                  <div class="timeline-time">Morning</div>
+                  <div class="timeline-card">
+                    <h4>🏯 Red Fort &amp; Chandni Chowk</h4>
+                    <p>Start early at the Red Fort (Lal Qila), 17th-century Mughal palace-fortress. Then walk into Chandni Chowk's legendary spice market — all of Old Delhi's chaos and colour is concentrated here. <span class="badge badge-saffron" style="margin-left:6px;">Book in advance</span></p>
+                  </div>
+                </div>
+                <div class="timeline-item">
+                  <div class="timeline-dot">PM</div>
+                  <div class="timeline-time">Afternoon</div>
+                  <div class="timeline-card">
+                    <h4>🕌 Jama Masjid &amp; Humayun's Tomb</h4>
+                    <p>Visit Jama Masjid — India's largest mosque. Cover shoulders and remove shoes. Then take a rickshaw south to Humayun's Tomb (the architectural precursor to the Taj Mahal). <em>Duration: 2 hrs combined.</em></p>
+                  </div>
+                </div>
+                <div class="timeline-item">
+                  <div class="timeline-dot">🌙</div>
+                  <div class="timeline-time">Evening</div>
+                  <div class="timeline-card">
+                    <h4>🍢 Street Food Tour</h4>
+                    <p>Join a guided Old Delhi street food walk — try pani puri, chole bhature, and jalebi fresh from the fryer. Guides ensure hygiene-safe spots. Cost: ~₹1,500 for a 3-hr tour.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div>
+            <div class="day-block">
+              <div class="day-header">Day <span>3</span> — Taj Mahal, Agra</div>
+              <div class="timeline">
+                <div class="timeline-item">
+                  <div class="timeline-dot">5AM</div>
+                  <div class="timeline-time">Pre-Dawn Departure</div>
+                  <div class="timeline-card">
+                    <h4>🚂 Gatimaan Express to Agra</h4>
+                    <p>Departs Delhi Hazrat Nizamuddin at 08:10. Arrives Agra Cantt at 09:50. Pre-book 3 months ahead on IRCTC. Or hire a car (₹2,500) for flexibility. <span class="badge badge-gold">Book in advance</span></p>
+                  </div>
+                </div>
+                <div class="timeline-item">
+                  <div class="timeline-dot">AM</div>
+                  <div class="timeline-time">Morning</div>
+                  <div class="timeline-card">
+                    <h4>🏛 Taj Mahal — Sunrise Visit</h4>
+                    <p>The Taj Mahal at sunrise is an unparalleled experience — soft golden light, minimal crowds, and the marble appears to glow pink. Entry: ₹1,100 + ₹200 for Taj Mahal complex. Photography is free. <em>Duration: 3 hrs.</em></p>
+                  </div>
+                </div>
+                <div class="timeline-item">
+                  <div class="timeline-dot">PM</div>
+                  <div class="timeline-time">Afternoon</div>
+                  <div class="timeline-card">
+                    <h4>🏯 Agra Fort &amp; Train to Jaipur</h4>
+                    <p>Agra Fort: a red sandstone Mughal fortress (1 hr). Then board afternoon train or drive to Jaipur (~4.5 hrs). Arrive evening, check in to your Rajasthani hotel.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="day-block">
+              <div class="day-header">Days <span>4–5</span> — Royal Jaipur</div>
+              <div class="timeline">
+                <div class="timeline-item">
+                  <div class="timeline-dot">D4</div>
+                  <div class="timeline-time">Day 4 Morning</div>
+                  <div class="timeline-card">
+                    <h4>🏰 Amber Fort</h4>
+                    <p>Jaipur's spectacular hilltop fortress — allow a full 3–4 hours. Book the Sound &amp; Light show for the evening (₹100). Elephant ride at the gate is optional. <span class="badge badge-saffron">Book in advance</span></p>
+                  </div>
+                </div>
+                <div class="timeline-item">
+                  <div class="timeline-dot">D4</div>
+                  <div class="timeline-time">Day 4 Afternoon</div>
+                  <div class="timeline-card">
+                    <h4>🎨 City Palace &amp; Hawa Mahal</h4>
+                    <p>City Palace: royal household still in residence — beautiful museum and courtyards. Hawa Mahal (Palace of Winds): 5-storey pink sandstone façade — best photographed from the street opposite.</p>
+                  </div>
+                </div>
+                <div class="timeline-item">
+                  <div class="timeline-dot">D5</div>
+                  <div class="timeline-time">Day 5 — Bazaars &amp; Departure</div>
+                  <div class="timeline-card">
+                    <h4>🛍 Johari Bazaar &amp; Return to Delhi</h4>
+                    <p>Morning shopping for Rajasthani textiles, block-print scarves, and gemstones in Johari and Bapu Bazaars. Afternoon train or flight back to Delhi for onward journey. <em>Who this suits best: history lovers, photographers, and culture enthusiasts.</em></p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="note-box">
+              <strong>📌 Practical Notes:</strong><br>
+              • All train tickets: book via irctc.co.in at least 3–4 weeks ahead<br>
+              • Carry small bills (₹50, ₹100) for tips, autos and entry fees<br>
+              • Download offline Google Maps for Agra and Jaipur before arriving<br>
+              • <em>Who this itinerary suits best:</em> First-time India visitors, couples, families
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 7-DAY SOUTH INDIA -->
+      <div class="plan-panel" id="plan-south7">
+        <div style="text-align:center;margin-bottom:var(--sp-xl);">
+          <span class="badge badge-teal" style="font-size:0.9rem;padding:0.5rem 1.5rem;">🌴 7-Day South India — Kerala &amp; Tamil Nadu</span>
+          <p class="text-muted mt-md">Best for: Nature lovers, culture seekers, solo travellers. Temples, backwaters, beaches.</p>
+        </div>
+        <div class="grid-2 stagger-children">
+          <div class="info-card"><div class="icon-box">1</div><div><h4>Day 1 — Arrive Kochi (Cochin)</h4><p>Explore Fort Kochi's Chinese fishing nets, colonial-era streets and St. Francis Church. Day-end sunset at the waterfront with fresh Kerala seafood. <em>Why this matters: Kochi is India's most multicultural coastal city — Arab, Chinese, Portuguese and British history layered on one port.</em></p></div></div>
+          <div class="info-card"><div class="icon-box">2</div><div><h4>Day 2 — Kathakali &amp; Spice Markets</h4><p>Morning: Mattancherry Palace and the Jew Town spice market. Evening: attend a Kathakali performance — Kerala's 400-year-old dance-drama art form. <em>Why this matters: Kathakali is one of India's most visually extraordinary living art forms.</em></p></div></div>
+          <div class="info-card"><div class="icon-box">3-4</div><div><h4>Days 3–4 — Kerala Backwaters</h4><p>Board a traditional houseboat (kettuvallam) in Alleppey and drift through 900km of waterways. Watch village life from the water — rice paddies, coconut groves, fishing nets. Overnight on board. <em>Why this matters: this is India's most unique and peaceful travel experience.</em> <span class="badge badge-saffron" style="margin-top:6px;display:inline-block;">Book houseboat 2 months ahead</span></p></div></div>
+          <div class="info-card"><div class="icon-box">5</div><div><h4>Day 5 — Munnar Hill Station</h4><p>Drive up to Munnar's spectacular tea gardens at 1,600m elevation. Cool air, rolling green hills, and excellent trekking to Eravikulam National Park. <em>Why this matters: a complete contrast to the heat of the plains — refreshing and visually stunning.</em></p></div></div>
+          <div class="info-card"><div class="icon-box">6</div><div><h4>Day 6 — Madurai Meenakshi Temple</h4><p>Fly or drive to Tamil Nadu. The Meenakshi Amman Temple in Madurai: 14 soaring gateway towers covered in thousands of painted sculptures. One of India's most extraordinary temples. <em>Cover shoulders and remove shoes. Free entry, camera fee ₹50.</em></p></div></div>
+          <div class="info-card"><div class="icon-box">7</div><div><h4>Day 7 — Chennai &amp; Departure</h4><p>Drive or fly to Chennai. Morning: explore the Government Museum's Chola bronze collection — the finest in the world. Marina Beach for sunset views over the Bay of Bengal before your flight home. <em>Who this suits best: nature lovers, culture seekers, anyone who enjoys slow travel.</em></p></div></div>
+        </div>
+        <div class="note-box mt-lg"><strong>📌 Practical Notes:</strong> Fly into Kochi (COK) and out of Chennai (MAA). Book houseboat 6–8 weeks ahead for Nov–Feb peak season. Avoid white or light fabrics — humidity and red soil stains. Download Google Translate Tamil + Malayalam packs.</div>
+      </div>
+
+      <!-- 5-DAY FOOD JOURNEY -->
+      <div class="plan-panel" id="plan-food5">
+        <div style="text-align:center;margin-bottom:var(--sp-xl);">
+          <span class="badge badge-saffron" style="font-size:0.9rem;padding:0.5rem 1.5rem;">🍛 5-Day Food Journey — Delhi · Amritsar · Mumbai</span>
+          <p class="text-muted mt-md">Best for: Food travellers, solo adventurers. India's most iconic culinary trail.</p>
+        </div>
+        <div class="grid-2 stagger-children">
+          <div class="info-card"><div class="icon-box">1</div><div><h4>Day 1 — Old Delhi Street Food</h4><p>Chandni Chowk deep-dive: breakfast of chole bhature at Sita Ram Diwan Chand (since 1947). Parathe Wali Gali for stuffed flatbreads. Evening: kulfi from Roshan Di Kulfi. <em>Why this matters: Chandni Chowk is a living 400-year-old food bazaar unlike anything else on Earth.</em></p></div></div>
+          <div class="info-card"><div class="icon-box">2</div><div><h4>Day 2 — Amritsar, Punjab</h4><p>Morning train to Amritsar. The Golden Temple langar (free community kitchen) feeds 100,000 people daily — volunteer to serve dal and roti. Evening: Punjabi dinner of makki di roti and sarson da saag at a dhaba. <em>Why this matters: the langar is a genuinely moving, democratic food experience.</em></p></div></div>
+          <div class="info-card"><div class="icon-box">3</div><div><h4>Day 3 — Wagon Border Ceremony &amp; Return</h4><p>Morning: Wagah Border flag-lowering ceremony (15km from Amritsar) — a pageant of military pride. Afternoon: Amritsari fish tikka and lassi. Evening flight to Mumbai. <em>Why this matters: Amritsari fish is India's own unique tradition — crispy, spicy, completely different from southern fish preparations.</em></p></div></div>
+          <div class="info-card"><div class="icon-box">4</div><div><h4>Day 4 — Mumbai Street Food &amp; Fine Dining</h4><p>Vada pav at Kirti College — the original Mumbai burger. Pav bhaji at Sardar Pav Bhaji, Tardeo. Evening: dinner at Trishna — Mumbai's legendary seafood restaurant. Finish with ice cream at Natural Ice Creams. <em>Who this suits best: dedicated food explorers willing to travel between cities for the best version of each dish.</em></p></div></div>
+          <div class="info-card"><div class="icon-box">5</div><div><h4>Day 5 — Crawford Market &amp; Departure</h4><p>Morning: Crawford Market spice hall — buy dried mango powder, saffron, and chaat masala to take home. Visit a cooking class at The Spice Studio for hands-on biryani tuition. Afternoon: departure from Mumbai. <em>Why this matters: learning to cook even one Indian dish extends the joy of the trip for months after returning home.</em></p></div></div>
+        </div>
+        <div class="note-box mt-lg"><strong>📌 Food Safety Note:</strong> Street food is delicious and mostly safe — choose stalls with high turnover and freshly cooked food. Avoid pre-cut fruit or salads at street level. Carry your own spoon if eating dahi (yoghurt) dishes.</div>
+      </div>
+
+      <!-- 7-DAY ADVENTURE -->
+      <div class="plan-panel" id="plan-adventure7">
+        <div style="text-align:center;margin-bottom:var(--sp-xl);">
+          <span class="badge badge-purple" style="font-size:0.9rem;padding:0.5rem 1.5rem;">🏔️ 7-Day Himalayan Adventure — Rishikesh · Leh · Ladakh</span>
+          <p class="text-muted mt-md">Best for: Adventurers, trekkers, spiritual seekers. Requires good physical fitness. Best: May–September.</p>
+        </div>
+        <div class="grid-2 stagger-children">
+          <div class="info-card"><div class="icon-box">1</div><div><h4>Day 1–2 — Rishikesh, Yoga Capital</h4><p>Yoga and meditation at an ashram on the Ganges banks. White-water rafting on the Ganges (Grade 3–4). Evening Ganga Aarti ceremony at Triveni Ghat. Bungee jumping at Mohan Chatti (83m — one of Asia's highest). <em>Why this matters: Rishikesh is where the Beatles studied with Maharishi in 1968 — still India's global spiritual hub.</em></p></div></div>
+          <div class="info-card"><div class="icon-box">3</div><div><h4>Day 3 — Fly to Leh, Ladakh</h4><p>Fly from Delhi to Leh (1 hr, but at 3,500m altitude). Essential: spend Day 3 resting to acclimatise. Do not trek or over-exert. Hydrate heavily. Light walk to the Shanti Stupa at sunset for panoramic Himalayan views. <em>Altitude sickness is real — don't push it on Day 1.</em></p></div></div>
+          <div class="info-card"><div class="icon-box">4</div><div><h4>Day 4 — Monasteries &amp; Magnetic Hill</h4><p>Thiksey Monastery at dawn — resembles a mini Potala Palace. Hemis Monastery: the largest and wealthiest in Ladakh. Magnetic Hill: where cars appear to roll uphill (optical illusion). <em>Why this matters: Ladakhi Buddhist monasteries are among the world's last remaining centres of Tibetan Buddhist learning.</em></p></div></div>
+          <div class="info-card"><div class="icon-box">5</div><div><h4>Day 5 — Pangong Lake</h4><p>5-hour jeep drive on one of the world's highest roads (5,328m at Chang La pass). Arrive at Pangong Lake — impossibly blue water at 4,350m, stretching 134km into Tibet. Overnight camping by the lake. <em>Why this matters: Pangong Lake is genuinely otherworldly — nothing prepares you for its scale and colour.</em> <span class="badge badge-gold" style="margin-top:6px;display:inline-block;">Book camping in advance</span></p></div></div>
+          <div class="info-card"><div class="icon-box">6</div><div><h4>Day 6 — Nubra Valley &amp; Sand Dunes</h4><p>Cross the Khardung La (5,359m — world's second-highest motorable pass). Descend into the warm Nubra Valley: moonscape terrain, Bactrian (double-hump) camels, and Buddhist villages. <em>Why this matters: the contrast between icy mountain passes and warm, sand-duned valley is extraordinary.</em></p></div></div>
+          <div class="info-card"><div class="icon-box">7</div><div><h4>Day 7 — Return &amp; Departure</h4><p>Return to Leh. Evening walk through the old town and Leh Palace. Depart morning flight back to Delhi and onwards home. <em>Who this itinerary suits best: physically fit travellers, trekkers, motorcyclists, photography enthusiasts, and anyone seeking one of Earth's most extreme landscapes.</em></p></div></div>
+        </div>
+        <div class="note-box mt-lg"><strong>📌 Essential Notes:</strong> Altitude medication (Diamox) — consult your doctor before the trip. Permits required for Pangong and Nubra — your Leh hotel or tour operator handles these. Best months: June–September. Cold nights even in summer — pack layers.</div>
+      </div>
+
+    </div>
+  </section>
+
+  <section style="background:var(--clr-surface);border-top:1px solid var(--clr-border);">
+    <div class="container">
+      <div class="section-divider"></div>
+      <h2 class="section-title">Ready to Start?</h2>
+      <p class="section-subtitle">Use our logistics guide to book flights, trains, and accommodation.</p>
+      <div class="quick-nav-grid stagger-children" style="max-width:900px;margin:0 auto;">
+        <a href="destinations.html" class="quick-nav-tile"><div class="tile-icon">🗺️</div><h3>Browse Attractions</h3><p>Detailed info on every destination</p><div class="tile-arrow">Explore →</div></a>
+        <a href="logistics.html"    class="quick-nav-tile"><div class="tile-icon">✈️</div><h3>Book Transport</h3><p>Flights, trains and visa guide</p><div class="tile-arrow">Plan →</div></a>
+        <a href="culture.html"      class="quick-nav-tile"><div class="tile-icon">🎨</div><h3>Culture Guide</h3><p>Customs, food and festivals</p><div class="tile-arrow">Learn →</div></a>
+        <a href="logistics.html"    class="quick-nav-tile"><div class="tile-icon">💰</div><h3>Budget Planner</h3><p>Realistic costs for every level</p><div class="tile-arrow">Calculate →</div></a>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="index.html" class="nav-logo" style="margin-bottom:1rem;display:inline-flex;"><div class="logo-icon">🇮🇳</div><span>Incredible India</span></a>
+          <p>A welcoming guide for first-time visitors to India. Plan your journey with confidence and curiosity.</p>
+          <form class="newsletter-form" style="margin-top:1.2rem;">
+            <input type="email" placeholder="Your email address" aria-label="Subscribe to newsletter">
+            <button type="submit">Subscribe</button>
+          </form>
+        </div>
+        <div class="footer-col"><h4>Itineraries</h4><a href="itinerary.html">5-Day Golden Triangle</a><a href="itinerary.html">7-Day South India</a><a href="itinerary.html">5-Day Food Journey</a><a href="itinerary.html">7-Day Adventure</a></div>
+        <div class="footer-col"><h4>Explore</h4><a href="destinations.html">Destinations</a><a href="culture.html">Culture &amp; Food</a><a href="logistics.html">Getting There</a></div>
+        <div class="footer-col"><h4>Travel Info</h4><a href="logistics.html">Visa &amp; Entry</a><a href="logistics.html">Budget Guide</a><a href="logistics.html">Safety Tips</a><a href="logistics.html">Health</a></div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 Incredible India Guide. Crafted for curious travellers.</span>
+        <div class="footer-socials">
+          <a href="#" class="footer-social-link">📸</a><a href="#" class="footer-social-link">👥</a>
+          <a href="#" class="footer-social-link">▶️</a><a href="#" class="footer-social-link">🐦</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+  <script src="script.js"></script>
+</body>
+</html>

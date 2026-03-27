@@ -1,0 +1,609 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title id="page-title">Destination — Incredible India</title>
+  <meta name="description" id="page-desc" content="Detailed travel guide for this India destination.">
+  <link rel="stylesheet" href="index.css">
+  <style>
+    .detail-hero {
+      position: relative;
+      height: 55vh;
+      min-height: 380px;
+      display: flex;
+      align-items: flex-end;
+      overflow: hidden;
+    }
+
+    .detail-hero img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .detail-hero-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(0deg, rgba(10, 12, 18, 1) 0%, rgba(10, 12, 18, 0.3) 60%, transparent 100%);
+    }
+
+    .detail-hero-content {
+      position: relative;
+      z-index: 1;
+      padding-bottom: var(--sp-xl);
+    }
+
+    .facts-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      gap: var(--sp-sm);
+      margin: var(--sp-lg) 0;
+    }
+
+    .fact-item {
+      background: var(--clr-surface);
+      border: 1px solid var(--clr-border);
+      border-radius: var(--r-sm);
+      padding: var(--sp-md);
+      text-align: center;
+    }
+
+    .fact-item .fi-icon {
+      font-size: 1.5rem;
+      margin-bottom: 4px;
+    }
+
+    .fact-item .fi-label {
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: .1em;
+      color: var(--clr-gold);
+    }
+
+    .fact-item .fi-value {
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--clr-white);
+      margin-top: 2px;
+    }
+
+    .content-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr;
+      gap: var(--sp-xl);
+      align-items: start;
+    }
+
+    .tip-card {
+      background: rgba(245, 166, 35, .06);
+      border: 1px solid rgba(245, 166, 35, .2);
+      border-radius: var(--r-md);
+      padding: var(--sp-md);
+      margin-bottom: var(--sp-sm);
+    }
+
+    .tip-card h4 {
+      color: var(--clr-gold);
+      font-size: .9rem;
+      margin-bottom: 4px;
+    }
+
+    .tip-card p {
+      font-size: .84rem;
+      color: var(--clr-text-muted);
+      line-height: 1.7;
+    }
+
+    .do-list li {
+      display: flex;
+      gap: .75rem;
+      align-items: flex-start;
+      padding: .6rem 0;
+      border-bottom: 1px solid var(--clr-border);
+      font-size: .88rem;
+      color: var(--clr-text-muted);
+    }
+
+    .do-list li:last-child {
+      border-bottom: none;
+    }
+
+    .do-list li span {
+      font-size: 1.1rem;
+      flex-shrink: 0;
+    }
+
+    .nearby-card {
+      background: var(--clr-surface);
+      border: 1px solid var(--clr-border);
+      border-radius: var(--r-sm);
+      padding: var(--sp-md);
+      margin-bottom: var(--sp-sm);
+      display: flex;
+      gap: .75rem;
+      align-items: center;
+    }
+
+    .nearby-card .nc-icon {
+      font-size: 1.6rem;
+      flex-shrink: 0;
+    }
+
+    .nearby-card h5 {
+      font-size: .9rem;
+      color: var(--clr-white);
+      margin-bottom: 2px;
+    }
+
+    .nearby-card p {
+      font-size: .78rem;
+      color: var(--clr-text-muted);
+    }
+
+    @media(max-width:768px) {
+      .content-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <nav class="navbar" id="navbar">
+    <div class="container nav-inner">
+      <a href="index.html" class="nav-logo">
+        <div class="logo-icon">🇮🇳</div><span>Incredible India</span>
+      </a>
+      <div class="hamburger" id="hamburger"><span></span><span></span><span></span></div>
+      <ul class="nav-links" id="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="destinations.html">Destinations</a></li>
+        <li><a href="culture.html">Culture</a></li>
+        <li><a href="logistics.html">Plan Your Trip</a></li>
+        <li><a href="itinerary.html">Itineraries</a></li>
+        <li><a href="mustdo.html">Must-Do</a></li>
+        <li><a href="flights.html">Flights</a></li>
+        <li><a href="booking.html">Book Now</a></li>
+        <li><a href="planner.html" class="nav-cta">Start Planning</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <div class="detail-hero" id="detail-hero">
+    <img id="hero-img" src="" alt="">
+    <div class="detail-hero-overlay"></div>
+    <div class="container detail-hero-content">
+      <a href="destinations.html" style="color:var(--clr-gold);font-size:.82rem;">← Back to Destinations</a>
+      <div style="margin-top:.75rem;"><span class="dest-card-tag" id="hero-tag">Heritage</span></div>
+      <h1 class="display-2" id="hero-title" style="color:var(--clr-white);margin:.5rem 0 .25rem;"></h1>
+      <p id="hero-loc" style="color:rgba(255,255,255,.7);font-size:1rem;">📍</p>
+    </div>
+  </div>
+
+  <section>
+    <div class="container">
+      <div class="facts-grid" id="facts-grid"></div>
+      <div class="content-grid">
+        <div>
+          <div class="section-divider" style="margin:0 0 var(--sp-md);"></div>
+          <h2 style="color:var(--clr-white);font-size:1.6rem;margin-bottom:var(--sp-md);" id="about-title">About</h2>
+          <div id="about-body" style="color:var(--clr-text-muted);line-height:1.8;font-size:.93rem;"></div>
+          <h3 style="color:var(--clr-white);font-size:1.2rem;margin:var(--sp-lg) 0 var(--sp-sm);">🎯 Things To Do</h3>
+          <ul class="do-list" id="do-list"></ul>
+          <h3 style="color:var(--clr-white);font-size:1.2rem;margin:var(--sp-lg) 0 var(--sp-sm);">🚗 How To Get There
+          </h3>
+          <div id="how-to-get"
+            style="color:var(--clr-text-muted);font-size:.88rem;line-height:1.8;background:var(--clr-surface);border:1px solid var(--clr-border);border-radius:var(--r-md);padding:var(--sp-md);">
+          </div>
+        </div>
+        <div>
+          <h3 style="color:var(--clr-white);font-size:1.1rem;margin-bottom:var(--sp-md);">💡 Insider Tips</h3>
+          <div id="tips-container"></div>
+          <h3 style="color:var(--clr-white);font-size:1.1rem;margin:var(--sp-lg) 0 var(--sp-md);">📍 Nearby Attractions
+          </h3>
+          <div id="nearby-container"></div>
+          <div style="margin-top:var(--sp-lg);">
+            <a href="planner.html" class="btn btn-primary" style="width:100%;justify-content:center;">🗓️ Plan This
+              Trip</a>
+            <a href="itinerary.html" class="btn btn-ghost"
+              style="width:100%;justify-content:center;margin-top:var(--sp-sm);">View Itineraries →</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container">
+      <div class="footer-bottom">
+        <a href="index.html" class="nav-logo" style="display:inline-flex;">
+          <div class="logo-icon">🇮🇳</div><span>Incredible India</span>
+        </a>
+        <span style="color:var(--clr-text-muted);font-size:.82rem;">© 2026 Incredible India Guide</span>
+        <div class="footer-socials">
+          <a href="#" class="footer-social-link">📸</a><a href="#" class="footer-social-link">👥</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+  <script>
+    const DESTINATIONS = {
+      tajmahal: {
+        title: 'Taj Mahal',
+        tag: 'UNESCO Heritage',
+        location: 'Agra, Uttar Pradesh',
+        image: 'images/dest_tajmahal.png',
+        facts: [
+          { icon: '⏱', label: 'Visit Duration', value: '3–4 Hours' },
+          { icon: '💰', label: 'Entry Fee', value: '₹1,100 (foreigners)' },
+          { icon: '📅', label: 'Best Time', value: 'Oct – Mar (Sunrise)' },
+          { icon: '🏛', label: 'Category', value: 'UNESCO Heritage' },
+          { icon: '❤️', label: 'Suits Best', value: 'Couples & Families' },
+          { icon: '📸', label: 'Photography', value: 'Free (no tripod)' },
+        ],
+        about: `<p>The Taj Mahal is arguably the world's most perfect building — a 17th-century white marble mausoleum built by Mughal Emperor Shah Jahan as an eternal monument to his beloved wife Mumtaz Mahal, who died in childbirth in 1631. Construction employed 22,000 artisans over 21 years and used marble sourced from Makrana, Rajasthan.</p>
+      <p style="margin-top:.75rem;">At sunrise, the Taj glows a soft pink-gold, shifting to brilliant white by midday and faintly amber at sunset. The reflections in the long central pool are mirrored perfectly — making every angle a photograph. The surrounding gardens follow a strict Persian char bagh (four-garden) symmetry.</p>
+      <p style="margin-top:.75rem;">Inside the main dome lies the intricate latticed marble screens surrounding the cenotaphs of Mumtaz and Shah Jahan, inlaid with 28 types of precious and semi-precious stones in floral motifs. The actual tombs are in a chamber below, sealed from public view.</p>
+      <p style="margin-top:.75rem;">The complex also includes the red sandstone Taj Mosque on the west side (still used for Friday prayers), a mirror-image guest house on the east, and the main gateway (Darwaza-i-Rauza) inscribed with Quranic verses.</p>`,
+        dos: [
+          { icon: '🌅', text: 'Book the sunrise slot (gates open 30 min before dawn) — least crowded and most beautiful light.' },
+          { icon: '🎟', text: 'Pre-book tickets online at asi.payumoney.com to skip the queue — walk-up lines can be 45+ minutes.' },
+          { icon: '🥾', text: 'Wear slip-on shoes — you must wear shoe covers (provided free) inside the main marble platform.' },
+          { icon: '🚫', text: 'Tripods, food, tobacco, and large bags are not permitted inside the complex.' },
+          { icon: '📷', text: 'The best external photographs are taken from Mehtab Bagh across the Yamuna river at dusk.' },
+          { icon: '🕰', text: 'Allow 3–4 hours: 45 min queuing, 90 min exploring, 45 min photographing from all angles.' },
+        ],
+        howToGet: '🚂 <strong>By Train:</strong> Gatimaan Express from Delhi H. Nizamuddin (1h40m, ₹750 chair car). Book via IRCTC 60 days ahead.<br>🚗 <strong>By Car:</strong> 3 hrs from Delhi via Yamuna Expressway (toll ~₹300). Hire a driver for ₹2,500–₹3,500 round trip.<br>🚌 <strong>By Bus:</strong> AC buses depart from Delhi\'s Sarai Kale Khan ISBT every 30 mins (₹300, ~4 hrs).<br>✈️ <strong>Nearest Airport:</strong> Agra (AGR) has limited connectivity; Delhi (DEL) is the main hub.',
+        tips: [
+          { title: '🌙 Full Moon Viewing', text: 'The Taj Mahal is open for night viewing on the 5 nights around each full moon. Book well in advance — only 400 visitors allowed.' },
+          { title: '❄️ Avoid Fog Season', text: 'November–January mornings can be foggy and obscure the dome. If this happens, the late morning view at 10am is still spectacular.' },
+          { title: '🛺 Auto-Rickshaw Access', text: 'Cars cannot enter the 500m eco-zone around the Taj. Take a pre-paid eco-cab or walk from the East or West Gate.' },
+        ],
+        nearby: [
+          { icon: '🏯', name: 'Agra Fort', desc: '15 min away · Red sandstone fort and palace of the Mughal emperors · ₹600 entry' },
+          { icon: '🕌', name: 'Fatehpur Sikri', desc: '40 min from Agra · Abandoned Mughal capital, extraordinarily preserved · ₹610' },
+          { icon: '💎', name: 'Itimad-ud-Daulah (Baby Taj)', desc: '20 min · First Mughal building built entirely of marble · Beautiful mosaics · ₹310' },
+        ]
+      },
+      kerala: {
+        title: 'Kerala Backwaters',
+        tag: 'Nature Escape',
+        location: 'Alleppey (Alappuzha), Kerala',
+        image: 'images/dest_kerala.png',
+        facts: [
+          { icon: '⏱', label: 'Ideal Duration', value: '1–2 Days' },
+          { icon: '💰', label: 'Houseboat Cost', value: '₹5,000–₹15,000/night' },
+          { icon: '📅', label: 'Best Season', value: 'Oct – Feb' },
+          { icon: '🌿', label: 'Category', value: 'Nature & Waterways' },
+          { icon: '🧘', label: 'Suits Best', value: 'All Travellers' },
+          { icon: '🐦', label: 'Wildlife', value: 'Kingfishers, Otters' },
+        ],
+        about: `<p>The Kerala Backwaters are a 900km network of interconnected canals, rivers, lakes, and lagoons running parallel to the Arabian Sea coast. This unique ecosystem — formed by the gradual sedimentation of the sea — supports a way of life unchanged for centuries, with villagers fishing, farming, and trading along the waterways.</p>
+      <p style="margin-top:.75rem;">The most magical way to experience the backwaters is aboard a traditionally converted rice barge called a kettuvallam — a houseboat made of planks of anjili wood bound with coconut rope (no nails), topped with curved bamboo roofing. Modern houseboats retain the traditional hull but add bedrooms, bathrooms, a kitchen, and a sundeck.</p>
+      <p style="margin-top:.75rem;">Drifting along narrow canals where coconut palms overhang the emerald water, passing women washing saris on stone steps, fishermen casting circular nets, and children swimming off wooden jetties — this is India at its most peacefully timeless. At sunset, the water turns to molten gold.</p>
+      <p style="margin-top:.75rem;">Alleppey (Alappuzha) is the main hub, often called the "Venice of the East." Kumarakom — set on the banks of Vembanad Lake, Kerala's largest — is the luxury alternative with five-star lake resorts.</p>`,
+        dos: [
+          { icon: '🛶', text: 'Book a premium 1-bedroom houseboat with AC for overnight stays — budget boats are significantly less comfortable.' },
+          { icon: '🦞', text: 'Ask your houseboat cook to prepare Karimeen (pearl spot fish) pollichathu — Kerala\'s most iconic caught-fresh dish.' },
+          { icon: '🌅', text: 'Book with a sunrise start from Alleppey boat jetty — the light on the water at dawn is extraordinary.' },
+          { icon: '🚣', text: 'Supplement the houseboat with a 2-hour canoe trip through narrow village canals that houseboats can\'t access.' },
+          { icon: '⚠️', text: 'Avoid peak season (Dec 25 – Jan 1 and Easter) when houseboats are overpriced and the canals congested.' },
+          { icon: '📵', text: 'Mobile signal is patchy on the water — tell family before departure and enjoy the natural disconnection.' },
+        ],
+        howToGet: '✈️ <strong>Nearest Airport:</strong> Cochin International (COK), 85km north — taxis to Alleppey ~₹1,800 (1.5 hr).<br>🚂 <strong>By Train:</strong> Alleppey Railway Station is well-connected from Ernakulam (Kochi), Trivandrum, and Chennai.<br>🚌 <strong>By Bus:</strong> KSRTC state buses from Kochi every 30 mins (1.5 hrs, ₹100).<br>🛺 <strong>Local:</strong> Auto-rickshaws and tuk-tuks are plentiful in Alleppey for the short journey to the boat jetty.',
+        tips: [
+          { title: '📅 Book 2 Months Ahead', text: 'Premium houseboats during October–February fill up months in advance. December–January is the absolute peak — book before October.' },
+          { title: '🦟 Bring Mosquito Repellent', text: 'Mosquitoes are active at dusk along the waterways. Carry DEET-based repellent — the houseboat\'s net is helpful but not sufficient alone.' },
+          { title: '💦 Swim Carefully', text: 'The backwaters look serene but motor traffic creates currents. Swim only in designated areas or ask your boatman for safe spots.' },
+        ],
+        nearby: [
+          { icon: '🌴', name: 'Kumarakom Bird Sanctuary', desc: '30 min · Migratory birds Oct–Feb including Siberian cranes · Perfect dawn boat tour · Free entry' },
+          { icon: '🏖', name: 'Marari Beach', desc: '15 min from Alleppey · Untouched fishing village beach · No crowds · Excellent seafood shacks' },
+          { icon: '🧘', name: 'Kochi (Cochin)', desc: '1.5 hr north · Fort Kochi colonial streets, Chinese fishing nets, Kashi Art Café, Kathakali shows' },
+        ]
+      },
+      amberfort: {
+        title: 'Amber Fort',
+        tag: 'Royal Heritage',
+        location: 'Jaipur, Rajasthan',
+        image: 'images/dest_rajasthan.png',
+        facts: [
+          { icon: '⏱', label: 'Visit Duration', value: '3–4 Hours' },
+          { icon: '💰', label: 'Entry Fee', value: '₹200 (Indians) / ₹500 (foreigners)' },
+          { icon: '📅', label: 'Best Time', value: 'Oct – Mar (Early morning)' },
+          { icon: '🏰', label: 'Category', value: 'UNESCO Listed Fort' },
+          { icon: '👨‍👩‍👧', label: 'Suits Best', value: 'Families & History lovers' },
+          { icon: '🌟', label: 'UNESCO Status', value: 'World Heritage 2013' },
+        ],
+        about: `<p>Amber Fort (Amer Fort) is a magnificent example of Rajput military architecture merged with Mughal artistic opulence. Rising dramatically from a hilltop 11km from Jaipur, its honey-gold sandstone walls and bastions reflect in the waters of Maota Lake below — creating one of India's most photographed compositions.</p>
+      <p style="margin-top:.75rem;">Construction began in 1592 under Raja Man Singh I, with significant additions by later rulers including Mirza Raja Jai Singh. The fort complex contains four successive courtyards, each representing a different architectural and artistic character: from the grand Diwan-i-Am (Hall of Public Audience) to the breathtaking Sheesh Mahal (Mirror Palace), where a single candle creates the illusion of a starlit sky when reflected across thousands of mirrored tiles.</p>
+      <p style="margin-top:.75rem;">The Ganesh Pol gateway — the formal royal entrance — is considered one of the finest examples of Rajput decorative art in existence. Above, a private apartment for the queen allowed her to observe public gatherings while remaining in purdah behind the ornate latticed screen.</p>
+      <p style="margin-top:.75rem;">Life within the fort was complex: 12 queens' quarters arranged around a garden, secret tunnels connecting to Jaigarh Fort above, and underground chambers that stayed cool even in 45°C Rajasthan summer.</p>`,
+        dos: [
+          { icon: '🌄', text: 'Arrive at 8am when the fort opens — golden morning light on the sandstone walls is extraordinary and crowds are minimal.' },
+          { icon: '🕯', text: 'Visit the Sheesh Mahal (Mirror Palace) with a guide who carries a candle — the effect is mesmerising and not obvious with phone torches.' },
+          { icon: '🎶', text: 'Book the Sound & Light show (₹100, evenings at 7:30pm) — the fort facade is lit dramatically while the history is narrated.' },
+          { icon: '🐘', text: 'Elephant rides operate at Jaleb Chowk (ground level). Book online at AmberFort.org — rides are regulated for elephant welfare.' },
+          { icon: '🥾', text: 'Wear comfortable walking shoes — the fort has 250+ steps and uneven cobblestoned lanes throughout.' },
+          { icon: '🗺', text: 'Hire a government-licensed guide at the gate (₹300–₹400) — without one, the historical significance of each room is lost.' },
+        ],
+        howToGet: '🚗 <strong>From Jaipur City:</strong> 11km — Uber/Ola ~₹200 (25 min). Shared jeeps run from Hawa Mahal (₹30). Auto-rickshaws ~₹150.<br>🚂 <strong>From Delhi:</strong> Shatabdi Express to Jaipur (4.5 hrs, ₹750). Then taxi to Amber Fort from Jaipur Junction.<br>✈️ <strong>Jaipur Airport (JAI):</strong> 20 min from city, well-connected from Delhi, Mumbai, Bangalore. Taxi to fort: ₹400.<br>🛺 <strong>Local tip:</strong> If staying in Jaipur\'s old city, a pre-paid heritage jeep runs the 11km road for ₹30/person.',
+        tips: [
+          { title: '🏙 Combine with City Palace', text: 'Book a full "Jaipur Heritage" combo ticket (₹2,500) covering Amber Fort, City Palace, Hawa Mahal, Jantar Mantar, and Nahargarh Fort — saves ₹800 vs individual entry.' },
+          { title: '🌙 Full Moon Nights', text: 'The fort is occasionally open on full moon nights for a free public viewing experience — the marble and sandstone glow silver against the dark sky. Check Rajasthan Tourism calendar.' },
+          { title: '💧 Water Bottles Essential', text: 'There are no water stalls inside the fort itself. Carry at least 1.5L per person, especially in summer.' },
+        ],
+        nearby: [
+          { icon: '🏯', name: 'Jaigarh Fort', desc: '15 min walk uphill · Houses the world\'s largest cannon on wheels · UNESCO listed · ₹35 entry' },
+          { icon: '🌆', name: 'Nahargarh Fort ("Tiger Fort")', desc: '4km from Amber · Sunset views over Jaipur\'s Pink City · Popular for photography' },
+          { icon: '🕌', name: 'City Palace, Jaipur', desc: '12km · Royal residence still occupied today · Stunning museum and courtyard · ₹700 foreigners' },
+        ]
+      },
+      goa: {
+        title: 'Goa Beaches & Culture',
+        tag: 'Beach Paradise',
+        location: 'Panaji, Goa',
+        image: 'images/dest_goa.png',
+        facts: [
+          { icon: '⏱', label: 'Ideal Stay', value: '3–7 Days' },
+          { icon: '💰', label: 'Daily Budget', value: '₹1,500–₹8,000' },
+          { icon: '📅', label: 'Best Season', value: 'Nov – Feb' },
+          { icon: '🏖', label: 'Category', value: 'Beach & Culture' },
+          { icon: '🎉', label: 'Suits Best', value: 'Solo, Groups, Couples' },
+          { icon: '🌊', label: 'Beaches', value: '40+ distinct beaches' },
+        ],
+        about: `<p>Goa is India's smallest state with a personality far larger than its geography suggests. For 451 years under Portuguese rule (1510–1961), Goa developed a unique Indo-European culture visible in its whitewashed baroque churches, cuisine blended with coconut and chilli, and a laid-back attitude to time that feels distinctly un-Indian.</p>
+      <p style="margin-top:.75rem;">The state divides broadly into North Goa (party beaches: Calangute, Baga, Anjuna) and South Goa (quiet luxury: Palolem, Agonda, Cavelossim). First-time visitors should base themselves in North Goa for easy beach-hopping, while returning travellers appreciate South Goa's unspoiled coves.</p>
+      <p style="margin-top:.75rem;">Beyond beaches: the UNESCO-listed Basilica of Bom Jesus in Old Goa contains the preserved remains of St. Francis Xavier, a Jesuit missionary venerated across Asia. Spice plantation tours in Ponda reveal the surprising agricultural interior — nutmeg, pepper, cashew, and cardamom grown amid jungle greenery. Panaji (Panjim), the state capital, has one of India's most charming old towns — Latin Quarter Fontainhas, with its terracotta-roofed Portuguese houses and narrow lanes.</p>
+      <p style="margin-top:.75rem;">Goa's cuisine is a defining attraction: sorpatel (spiced pork), fish curry with red rice, prawn balchão, bebinca (layered coconut dessert), and local Feni (cashew spirit). Every beach shack serves the same three items but the flavour varies enormously — follow locals for the best ones.</p>`,
+        dos: [
+          { icon: '🚴', text: 'Rent a scooter (₹300–₹400/day) — the absolute best way to explore Goa independently and reach beaches not served by taxis.' },
+          { icon: '🍤', text: 'Eat breakfast at a local Goan bakery (padaria) for fresh bread, croissants, and bebinca rather than hotel buffets.' },
+          { icon: '🕍', text: 'Spend a morning in Old Goa: Basilica of Bom Jesus, Sé Cathedral, and St. Augustine Tower — all within walking distance of each other.' },
+          { icon: '🛶', text: 'Take the Mandovi River sunset cruise from Panaji jetty (₹200) — live music, cultural performances, and spectacular light.' },
+          { icon: '🌅', text: 'Watch sunrise from Vagator Beach\'s red laterite cliffs — far less known than the main Goa beaches but dramatically beautiful.' },
+          { icon: '🎵', text: 'Visit the Saturday Night Market at Arpora (Nov–Apr) — 60+ stalls selling crafts, clothes, food, and live music until midnight.' },
+        ],
+        howToGet: '✈️ <strong>By Air:</strong> Dabolim Airport (GOI) or Mopa International Airport. Multiple daily flights from Delhi, Mumbai, Bangalore, Hyderabad.<br>🚂 <strong>By Train:</strong> From Mumbai: Mandovi Express (9 hrs overnight, ₹600–₹1,200). Konkan Railway is scenic and recommended.<br>🚌 <strong>By Bus:</strong> Luxury Volvo buses from Mumbai (13 hrs, ₹1,200–₹1,800) — comfortable overnight option.<br>🚗 <strong>Self-Drive:</strong> Mumbai to Goa via NH66: 10 hrs. Scenic coastal route but tiring. Hire a driver instead.',
+        tips: [
+          { title: '🎄 Avoid Christmas Week', text: 'December 24–January 2 is Goa\'s peak period — prices triple, beaches are packed, and hotels book out by October. Aim for November or early December instead.' },
+          { title: '⛈ Monsoon (Jun–Sep)', text: 'Many beach shacks close during monsoon but interior Goa — spice farms, waterfalls, forest trails — is lush, cheap, and crowd-free. A genuinely beautiful time if you accept the rain.' },
+          { title: '🛵 Scooter Safety', text: 'Many tourists are injured on scooters annually. Wear a helmet (legally required), avoid riding at night, and go slowly on unfamiliar roads. International driving licence needed technically.' },
+        ],
+        nearby: [
+          { icon: '🏰', name: 'Aguada Fort', desc: 'Candolim · 17th-century Portuguese sea fort · Lighthouse dating to 1864 · Free entry' },
+          { icon: '🌊', name: 'Dudhsagar Waterfalls', desc: '75km east · 310m four-tiered waterfall · Best viewed Jul–Nov · Jeep safari required (₹2,500/jeep)' },
+          { icon: '🌿', name: 'Dandeli Wildlife Sanctuary', desc: '120km north in Karnataka · White-water rafting, jungle lodges, and black panther spotting' },
+        ]
+      },
+      varanasi: {
+        title: 'Varanasi Ghats',
+        tag: 'Spiritual',
+        location: 'Varanasi, Uttar Pradesh',
+        image: 'images/hero.png',
+        facts: [
+          { icon: '⏱', label: 'Ideal Stay', value: '1–2 Days' },
+          { icon: '💰', label: 'Ganga Aarti', value: 'Free (boat: ₹200–₹500)' },
+          { icon: '📅', label: 'Best Season', value: 'Oct – Mar' },
+          { icon: '🙏', label: 'Category', value: 'Spiritual & Cultural' },
+          { icon: '👁', label: 'Suits Best', value: 'Culture seekers, Solo' },
+          { icon: '🕍', label: 'Ghats', value: '88 numbered ghats' },
+        ],
+        about: `<p>Varanasi is one of the world's oldest continuously inhabited cities — a living civilisation estimated at over 3,000 years old, possibly much more. Standing on the banks of the Ganges (Ganga), it is Hinduism's most sacred city, the place where devout Hindus believe that dying grants liberation (moksha) from the cycle of rebirth.</p>
+      <p style="margin-top:.75rem;">The 88 ghats — stone stairways descending to the sacred river — are the city's defining feature. Each has its own character: Dashashwamedh Ghat is where the spectacular nightly Ganga Aarti ceremony takes place, with priests in silk robes waving enormous fire braziers to hymns in the air. Manikarnika Ghat, where cremation fires burn 24 hours a day, 365 days a year, is simultaneously confronting and profoundly moving — Hinduism's most sacred cremation ground, open to all respectful observers.</p>
+      <p style="margin-top:.75rem;">A dawn boat journey along the ghats — watching the city awaken, sadhus (holy men) meditating at the water's edge, pilgrims bathing, priests offering prayers, washermen beating laundry, and the sun burning through the river mist — is arguably the most powerful travel experience available anywhere in India.</p>
+      <p style="margin-top:.75rem;">The old city (Vishwanath Gali) is a dense 3,000-year-old labyrinth of alleys, temples, chai stalls, silk shops, and sacred cows — absolutely disorienting and unforgettable in equal measure.</p>`,
+        dos: [
+          { icon: '🌅', text: 'Rise before dawn (4:30–5am) and hire a rowboat for the sunrise river journey — ₹200–₹500 per boat. The single best experience in Varanasi.' },
+          { icon: '🪔', text: 'Attend the Ganga Aarti ceremony at Dashashwamedh Ghat at dusk (around 7pm) — arrive 30 mins early for a good river-view spot.' },
+          { icon: '🧭', text: 'Hire a local guide to navigate the old city alleys — mandatory, not optional. Without one, it\'s genuinely easy to get lost and miss hidden temples.' },
+          { icon: '📿', text: 'Visit Sarnath, 10km away — where the Buddha gave his first sermon after attaining enlightenment. Extraordinary Buddhist stupa and museum.' },
+          { icon: '🍵', text: 'Drink chai from a clay kulhad (earthen cup) at a ghat-side stall. This tradition of disposable biodegradable cups is Varanasi at its most authentic.' },
+          { icon: '🎨', text: 'Buy genuine Banarasi silk before leaving — world-famous for its gold and silver zari brocade work. Confirm authenticity at government-certified shops.' },
+        ],
+        howToGet: '✈️ <strong>Varanasi Airport (VNS):</strong> Well-connected from Delhi (1.5 hrs), Mumbai (2 hrs), Bangalore (2.5 hrs).<br>🚂 <strong>By Train:</strong> Varanasi Junction is a major rail hub. From Delhi: Vibhuti Express (11 hrs overnight); from Mumbai: Mahanagari Express (24 hrs).<br>🚗 <strong>From Allahabad (Prayagraj):</strong> 1.5 hrs by road — useful for combining with Kumbh Mela (Jan–Feb).<br>🛺 <strong>Within Varanasi:</strong> Auto-rickshaws and hand-pulled cycle rickshaws are the only options in the narrow ghatwali (ghat area).',
+        tips: [
+          { title: '📷 Photography Sensitivity', text: 'Manikarnika cremation ghat: photography is deeply disrespectful. Zoom lenses are spotted and will cause serious offence. Keep cameras away entirely.' },
+          { title: '🕯 Dev Deepawali', text: 'November full moon: 1.2 million oil lamps are lit on all 88 ghats simultaneously — the most extraordinary single evening in India. Book accommodation 6 months ahead.' },
+          { title: '🚢 Avoid Ganga Swimming', text: 'The Ganges in Varanasi has extremely high pollution levels. Observe and participate in rituals from boats but do not swim or wade in the water.' },
+        ],
+        nearby: [
+          { icon: '🏛', name: 'Sarnath', desc: '10km north · First sermon of the Buddha · Dhamek Stupa (5th cent AD) · Archaeological museum · ₹40 entry' },
+          { icon: '🕌', name: 'Ramnagar Fort', desc: '14km · 18th-century riverside fort of the Maharaja of Varanasi · Vintage car museum inside' },
+          { icon: '🌲', name: 'Chunar Fort', desc: '40km · Overlooking Ganges · Used by Sher Shah Suri, Akbar, and the British · Dramatic sunset views' },
+        ]
+      },
+      ladakh: {
+        title: 'Ladakh — Land of High Passes',
+        tag: 'Adventure',
+        location: 'Leh, Ladakh (Union Territory)',
+        image: 'images/hero.png',
+        facts: [
+          { icon: '⏱', label: 'Minimum Stay', value: '5–7 Days' },
+          { icon: '💰', label: 'Daily Budget', value: '₹3,000–₹12,000' },
+          { icon: '📅', label: 'Open Season', value: 'June – September' },
+          { icon: '🏔', label: 'Altitude', value: '3,500m (Leh)' },
+          { icon: '🧗', label: 'Suits Best', value: 'Adventurers, Trekkers' },
+          { icon: '🛂', label: 'Permits', value: 'Required for some zones' },
+        ],
+        about: `<p>Ladakh is India's largest Union Territory by area and its most dramatic landscape — a high-altitude cold desert perched in the western Himalayas and Karakoram ranges. Often described as "moonscape" or "little Tibet," it is a world of turquoise lakes, ochre monasteries perched on impossible cliffs, prayer wheels spinning in mountain winds, and roads that cross passes higher than anywhere in the Alps.</p>
+      <p style="margin-top:.75rem;">The Ladakhi people are predominantly Buddhist, with a culture, architecture, and daily life almost unchanged since the 7th century. The town of Leh, the capital, sits at 3,524m and its ancient palace complex overlooks a bazaar of curio shops, chai stalls, and monks in saffron robes navigating between motorcycles and yaks with equal equanimity.</p>
+      <p style="margin-top:.75rem;">The Pangong Tso (Lake) at 4,350m elevation is Ladakh's most iconic sight — stretching 134km into Tibet, shifting through extraordinary shades of blue and turquoise depending on light and season. The colour is caused by depth, mineral content, and the altitude's effect on how light scatters. The road to Pangong crosses the Changla Pass at 5,358m.</p>
+      <p style="margin-top:.75rem;">For adventurers: the Chadar Trek (frozen Zanskar River walk, Jan–Feb), the Markha Valley Trek (5 days in high summer), and the motorcycle journey on the Manali–Leh Highway (479km, 2 days) are among India's most legendary adventure experiences.</p>`,
+        dos: [
+          { icon: '💊', text: 'Carry Diamox (acetazolamide) altitude medication — consult your doctor before departure. Start 24 hrs before arrival.' },
+          { icon: '😴', text: 'Rest completely on Day 1 in Leh. No trekking, no rushing. Altitude sickness is serious and even fit young travellers are affected.' },
+          { icon: '💧', text: 'Drink 4–5 litres of water daily. The dry air at altitude causes rapid dehydration, often mistaken for altitude sickness.' },
+          { icon: '📜', text: 'Obtain Inner Line Permits for Pangong, Nubra Valley, and Tso Moriri via your hotel or a registered travel agent (₹200–₹400/zone).' },
+          { icon: '🏍', text: 'The Manali–Leh Highway (opening: late May) is among the worlds great motorcycle routes.Rent a Royal Enfield in Manali for ₹1, 200/day.' },
+          { icon: '🧧', text: 'Visit monasteries at prayer time (6am and 5pm) for an authentic experience. Remove shoes, dress modestly, and do not photograph monks without permission.' },
+        ],
+        howToGet: '✈️ <strong>By Air (Recommended):</strong> Leh (IXL) airport is well-connected from Delhi (1 hr, ₹3,500–₹8,000) and Mumbai. Book 6+ weeks ahead — limited seats and high demand. Fly in Jan–May before road season.<br>🏍 <strong>By Road (Jun–Sep only):</strong> Manali–Leh Highway (479km, 2 days with overnight) or Srinagar–Leh Highway (434km, 1.5 days). Both routes are spectacular but require acclimatisation days.<br>⚠️ <strong>Note:</strong> Road access is only possible June–September (snow-blocked rest of year). All-weather tunnel under construction.',
+        tips: [
+          { title: '❄️ Temperature Warning', text: 'Even in August, nights in Leh drop to 5–10°C and at high passes to -15°C. Pack thermal base layers, a quality sleeping bag, and a warm jacket regardless of the summer date.' },
+          { title: '⛽ Fuel & ATMs', text: 'ATMs are unreliable in Ladakh. Carry ample cash from Delhi. Petrol stations exist in Leh and Kargil but nowhere else on remote routes.' },
+          { title: '📱 Connectivity', text: 'Only BSNL and Airtel work in Ladakh. Get a local SIM in Leh (foreign SIM cards don\'t work). Internet is spotty outside Leh town.' },
+        ],
+        nearby: [
+          { icon: '🏛', name: 'Thiksey Monastery', desc: '19km from Leh · Resembles Lhasa\'s Potala Palace · 12-storey gompa with 500-year-old murals · Spectacular at dawn' },
+          { icon: '🌊', name: 'Pangong Tso Lake', desc: '5 hr drive · 160km round trip · One of the world\'s highest saltwater lakes · Overnight camping permitted' },
+          { icon: '🏜', name: 'Nubra Valley', desc: '3 hr drive over Khardung La (5,359m) · Sand dunes, Bactrian camels, and the Diskit Monastery' },
+        ]
+      },
+      hampi: {
+        title: 'Hampi — Ancient Empire Ruins',
+        tag: '💎 Hidden Gem',
+        location: 'Hampi, Karnataka',
+        image: 'images/hero.png',
+        facts: [
+          { icon: '⏱', label: 'Ideal Stay', value: '2–3 Days' },
+          { icon: '💰', label: 'Entry Fee', value: '₹600 (foreigners)' },
+          { icon: '📅', label: 'Best Season', value: 'Oct – Feb' },
+          { icon: '🏛', label: 'Category', value: 'UNESCO Ruins' },
+          { icon: '📸', label: 'Suits Best', value: 'History, Photography' },
+          { icon: '🌡', label: 'Summer', value: 'Very hot — avoid Apr–Jul' },
+        ],
+        about: `<p>Hampi is one of the world's most remarkable — and most under-visited — UNESCO World Heritage Sites. Between 1336 and 1565, it was the capital of the Vijayanagara Empire, the largest Hindu empire in India's history, with a population of 500,000 (larger than contemporary London or Rome). At its peak, Hampi was described by visiting Persian and Portuguese travellers as the most magnificent city they had ever seen.</p>
+      <p style="margin-top:.75rem;">Today, the ruins spread across 4,100 hectares of a surreal Boulder landscape — massive egg-shaped granite boulders teetering on hilltops and riverbanks, scattered among over 1,600 surviving temples, palaces, aquaducts, stables, and market streets. The combination of man-made ruins and the otherworldly natural scenery makes Hampi visually unlike anywhere else on Earth.</p>
+      <p style="margin-top:.75rem;">The centrepiece is the Virupaksha Temple — a still-functioning 7th-century working temple towering 50m above the banana-plantation bazaar. Nearby, the Vittala Temple contains the famous stone chariot (now India's symbol on the ₹50 note) and musical pillars that produce distinctly different notes when tapped.</p>
+      <p style="margin-top:.75rem;">Despite its UNESCO status, Hampi remains relatively crowd-free and accommodation prices are remarkably low. The traveller community that discovered it in the 1990s created a quiet, bohemian atmosphere — bicycle riding between ruins, café conversations, and sunrise boulder-scrambles.</p>`,
+        dos: [
+          { icon: '🚲', text: 'Rent a cycle (₹100/day) — the only practical way to explore the 4,100-hectare site without a car.' },
+          { icon: '🌅', text: 'Climb Matanga Hill for sunrise — the panoramic view over boulder-strewn ruins as the mist clears is unforgettable. Walk up 30 mins before dawn.' },
+          { icon: '🎵', text: 'Visit Vittala Temple and tap the musical pillars gently — each produces a different musical note carved by 15th-century craftsmen.' },
+          { icon: '🛶', text: 'Take the coracle (circular wicker boat) across the Tungabhadra River to the Hippie Island (Virupapur Gadde) for quieter cafés and sunset views.' },
+          { icon: '🗺', text: 'Get the Archaeological Survey of India map from the site entrance — the 4,100 hectares are genuinely confusing without it.' },
+          { icon: '🌞', text: 'Start sightseeing by 7am before heat builds. By 11am in winter and 9am in summer, the boulders radiate dangerous heat.' },
+        ],
+        howToGet: '🚂 <strong>By Train:</strong> Hospet Junction Railway Station (13km from Hampi) is the main access point. Trains from Bangalore (Hampi Express, overnight 8 hrs, ₹300–₹800). Hubli and Guntakal also well-connected.<br>🚌 <strong>By Bus:</strong> KSRTC buses run from Bangalore (10 hrs) and Hyderabad (12 hrs) to Hospet. Then local bus or auto-rickshaw to Hampi (₹200).<br>✈️ <strong>Nearest Airports:</strong> Hubli (HBX, 75km) or Belgaum (IXG, 165km) — limited connections. Bangalore (BLR, 350km) is the major hub.',
+        tips: [
+          { title: '🏘 Which Side to Stay On?', text: 'Hampi Bazaar (main side) has most temples. Hippie Island (across the river) has better cafés and a slower pace. Both have guesthouses from ₹500/night. Coracles stop after 6pm.' },
+          { title: '💧 Water is Critical', text: 'Hampi has extremely limited shade. Carry 3L minimum per person for any sightseeing day. Local stalls are sparse near the monument areas.' },
+          { title: '📸 Photography Gold', text: 'The combination of carved stone, natural boulders, banana trees, and golden light makes Hampi exceptional for photography. Rent a cycle and just ride until something catches your eye.' },
+        ],
+        nearby: [
+          { icon: '🌊', name: 'Tungabhadra Dam', desc: '5km from Hospet · Major dam with beautiful reservoir · Evening illuminated fountain show · ₹20 entry' },
+          { icon: '🕌', name: 'Badami Cave Temples', desc: '150km south · 6th-century rock-cut Chalukya temples carved into red sandstone cliffs · Hidden gem rival to Hampi' },
+          { icon: '🏖', name: 'Gokarna Beach', desc: '200km west · Quiet spiritual beach town · OM Beach and Paradise Beach — accessible only by boat' },
+        ]
+      },
+      kutch: {
+        title: 'Rann of Kutch',
+        tag: '💎 Hidden Gem',
+        location: 'Bhuj, Gujarat',
+        image: 'images/hero.png',
+        facts: [
+          { icon: '⏱', label: 'Ideal Stay', value: '2 Days' },
+          { icon: '💰', label: 'Rann Utsav Pass', value: '₹100–₹1,500 (varies)' },
+          { icon: '📅', label: 'Festival Season', value: 'Nov – Feb only' },
+          { icon: '🌕', label: 'Category', value: 'Natural Wonder' },
+          { icon: '📸', label: 'Suits Best', value: 'Photographers, Unique seekers' },
+          { icon: '🌡', label: 'Summer', value: 'Uninhabitable — avoid Apr–Sep' },
+        ],
+        about: `<p>The Rann of Kutch is the world's largest salt desert — a 27,900 sq km expanse of white crystalline salt flats in Gujarat, northwestern India. For most of the year it is either flooded by monsoon rains (July–October) or baked into a blinding-white cracked hardpan. But from November through February, after the water drains and before summer heat arrives, it becomes one of the world's most extraordinary natural landscapes.</p>
+      <p style="margin-top:.75rem;">The Kutch region was severely damaged by the 2001 earthquake but has rebuilt into one of India's most vibrant craft traditions. Kutchi embroidery, mirror-work textiles, rogan art (a 400-year-old endangered lacquer painting technique), and hand-block printing are practiced in small artisan villages across the district.</p>
+      <p style="margin-top:.75rem;">The annual Rann Utsav festival (tent city, November–February) transforms the edge of the salt desert into a temporary village of decorated tents, folk music, camel rides, and craft exhibitions. At night, the moon rises over the absolute flat whiteness of the salt desert — the visual silence is profound, the reflection creating an infinite mirror effect.</p>
+      <p style="margin-top:.75rem;">The Indian Wild Ass Sanctuary within the Rann is also the world's largest habitat for the Indian wild ass (khur) — an extraordinarily rare animal found only here, along with flamingoes, pelicans, and wild camels in the wetland fringes.</p>`,
+        dos: [
+          { icon: '🌕', text: 'Time your visit to the full moon — the reflected moonlight on the white salt flats creates an eerie illumination unlike anything you have ever seen.' },
+          { icon: '🎨', text: 'Visit the village of Nirona for the last remaining master of Rogan art — only one family in the world still practices this. Watch their extraordinary lacquer-work demonstrations.' },
+          { icon: '🏕', text: 'Stay one night in the Rann Utsav tent city even if expensive — sunset and moonrise from the salt flats alone justifies the cost.' },
+          { icon: '🦩', text: 'Drive to Flamingo City wetlands 80km from Bhuj (Oct–Feb). 70,000+ lesser and greater flamingoes gather — one of the world\'s great bird spectacles.' },
+          { icon: '🛺', text: 'Hire a local Kutchi guide from Bhuj rather than a general Gujarat guide — regional knowledge of villages and artisans is essential.' },
+          { icon: '🧵', text: 'Buy Kutchi embroidery directly from artisan villages (Bhujodi, Ajrakhpur, Nirona, Ludiya) — prices are 60–80% less than craft stores in Mumbai.' },
+        ],
+        howToGet: '✈️ <strong>Bhuj Airport (BHJ):</strong> Daily flights from Mumbai (1.5 hrs) and weekly from Ahmedabad. Small airport — limited flight times.<br>🚂 <strong>By Train:</strong> Bhuj Railway Station connected to Ahmedabad (7 hrs, ₹300) and Mumbai (16 hrs overnight). Vivek Express from Ahmedabad is the recommended route.<br>🚗 <strong>From Ahmedabad:</strong> 360km on NH27 — comfortable 5-hour drive via Adipur. Self-drive or hire a car with driver.<br>🚌 <strong>State Bus:</strong> Gujarat State Transport buses from Ahmedabad to Bhuj every 2 hrs (6 hrs, ₹250).',
+        tips: [
+          { title: '🏕 Book Festival Accommodation Early', text: 'Rann Utsav tent city and good hotels near the white rann book out 2–3 months ahead during peak season (Dec–Jan). Book in October.' },
+          { title: '⛅ Morning Visits Essential', text: 'Arrive at the white rann by 6am — within one hour of sunrise it becomes too hazy and hot. The magical quality of light is fleeting.' },
+          { title: '🌡 Cold Nights', text: 'January nights drop to 5–8°C on the salt flats, with strong winds. Pack a warm jacket even for what seems like a winter trip to a "desert."' },
+        ],
+        nearby: [
+          { icon: '🦏', name: 'Wild Ass Wildlife Sanctuary', desc: 'Within the Rann · Over 4,800 Indian wild asses · Also flamingoes and pelicans · Best Oct–Feb · Free entry' },
+          { icon: '🏰', name: 'Dholavira', desc: '250km from Bhuj · UNESCO 2021 · 4,500-year-old Indus Valley Civilisation site · One of India\'s most important archaeological sites' },
+          { icon: '🛕', name: 'Bhuj Old City', desc: 'After the 2001 earthquake, Bhuj rebuilt · Aina Mahal palace museum · Kutchi bazaar for handicrafts' },
+        ]
+      },
+      meghalaya: {
+        title: 'Living Root Bridges, Meghalaya',
+        tag: '💎 Hidden Gem',
+        location: 'Cherrapunji & Nongriat, Meghalaya',
+        image: 'images/dest_kerala.png',
+        facts: [
+          { icon: '⏱', label: 'Trek Duration', value: '3–5 Hours (round trip)' },
+          { icon: '💰', label: 'Trek Cost', value: '₹2,000–₹4,000 with guide' },
+          { icon: '📅', label: 'Best Season', value: 'Oct – May (avoid heavy monsoon)' },
+          { icon: '🌿', label: 'Category', value: 'Natural Wonder & Heritage' },
+          { icon: '🧗', label: 'Suits Best', value: 'Trekkers, Nature lovers' },
+          { icon: '🌧', label: 'Annual Rainfall', value: '11,777mm (world\'s wettest)' },
+        ],
+        about: `<p>The living root bridges of Meghalaya are among India's most astonishing — and least-known — natural wonders. For 500+ years, the Khasi and Jaintia tribal communities of northeastern India have been training the aerial roots of the Indian rubber tree (Ficus elastica) to grow across rivers and gorges, creating natural living bridges that strengthen over decades rather than weakening.</p>
+      <p style="margin-top:.75rem;">The roots are guided by hollowed betel nut trunks, directing their growth across the water. Over 15–20 years, the roots intertwine with each other and set into a stable structure. The oldest bridges are estimated to be 500+ years old and can bear the weight of 50+ people simultaneously. Unlike man-made bridges, they never rot and grow stronger every monsoon as new roots add to the structure.</p>
+      <p style="margin-top:.75rem;">The most famous is the Umshiang Double Decker Root Bridge near Nongriat village — two bridges stacked vertically above each other, connected by a stone stairway and surrounded by jungle, waterfalls, and crystalline pools. The trek to reach it involves 3,000+ steps descending into the gorge and 3,000+ steps ascending on the return — strenuous but profoundly rewarding.</p>
+      <p style="margin-top:.75rem;">Meghalaya itself (meaning "Abode of Clouds") is a slate-grey, mist-soaked world of sacred jungle, living bridges, emerald valleys, underground caves (Krem Liat Prah, the world's longest sandstone cave), and the extraordinary Dawki River — a river so clear you can see the riverbed 10m below your boat.</p>`,
+        dos: [
+          { icon: '🥾', text: 'Wear proper trekking shoes with ankle support — the 3,000 steps to Nongriat are steep, wet, and can be slippery even in dry season.' },
+          { icon: '🌧', text: 'Visit November–May; monsoon (Jun–Sep) makes the trek dangerous and many paths are flooded, though the root bridges are lush and the falls spectacular.' },
+          { icon: '🏕', text: 'Book a homestay in Nongriat village at the bottom of the gorge — spending a night surrounded by the bridges at dawn is an experience that hotels in Cherrapunji cannot offer.' },
+          { icon: '📍', text: 'Hire a local Khasi guide from Cherrapunji town (₹800–₹1,200/day) — trails are unmarked and the jungle is genuinely disorienting without local knowledge.' },
+          { icon: '🚣', text: 'Combine with a half-day trip to Dawki River (80km from Cherrapunji) — boat on water so clear it appears transparent.' },
+          { icon: '🏞', text: 'Visit Mawsmai Caves and Nohkalikai Falls (India\'s tallest plunge waterfall, 340m) in the same day as they are within 5km of each other near Cherrapunji.' },
+        ],
+        howToGet: '✈️ <strong>Shillong Airport (SHL):</strong> 30km from Shillong, well-connected from Kolkata. Shillong is 53km and 1.5 hrs from Cherrapunji.<br>🚂 <strong>Nearest Rail:</strong> Guwahati (Assam) Railway Station, 3 hrs from Shillong — major hub from across India. Shillong itself has no railway.<br>🚗 <strong>From Guwahati:</strong> 3.5 hrs by shared taxi or cab (₹500–₹800). From Shillong to Cherrapunji: 1.5 hrs by shared taxi (₹200–₹300) or hire a cab.<br>✈️ <strong>Kolkata → Guwahati:</strong> 1 hr, from ₹2,500. Then overland to Cherrapunji.',
+        tips: [
+          { title: '📸 Photography Timing', text: 'Golden hour photography of the bridges requires arriving by 7am or staying for late afternoon at 4pm. Midday jungle light is flat and green-heavy. A drone permit is required from local government.' },
+          { title: '🦟 Insect Protection', text: 'The jungle is dense with insects year-round. Wear full-sleeve clothing and apply DEET repellent. Leeches are common on the trail during and after monsoon — check after every hour of trekking.' },
+          { title: '🥗 Pack Your Own Food', text: 'The trail to Nongriat has only one basic village shop at the bottom. Carry water (2L minimum) and energy snacks for the 5–6 hour round trip.' },
+        ],
+        nearby: [
+          { icon: '💧', name: 'Nohkalikai Falls', desc: '5km from Cherrapunji · India\'s tallest plunge waterfall (340m) · Best after monsoon (Sep–Nov) when flow is maximum' },
+          { icon: '🚣', name: 'Dawki River & Bangladesh Border', desc: '80km from Cherrapunji · Crystal-clear river · Boats appear to float in mid-air · Border crossing into Bangladesh possible here' },
+          { icon: '🦇', name: 'Mawsmai Cave', desc: '6km from Cherrapunji · Well-lit limestone cave with extraordinary formations · Suitable for non-adventurous visitors · ₹30 entry' },
+        ]
+      }
+    };
+
+    function init() {
+      const id = new URLSearchParams(window.location.search).get('id') || 'tajmahal';
+      const d = DESTINATIONS[id];
+      if (!d) { document.body.innerHTML = '<div style="padding:200px 0;text-align:center;"><h2 style="color:#fff;">Destination not found</h2><a href="destinations.html" style="color:#f5a623;">← Back</a></div>'; return; }
+
+      document.getElementById('page-title').textContent = d.title + ' — Incredible India';
+      document.getElementById('page-desc').setAttribute('content', 'Detailed travel guide for ' + d.title + ', India.');
+      document.getElementById('hero-img').src = d.image;
+      document.getElementById('hero-img').alt = d.title;
+      document.getElementById('hero-tag').textContent = d.tag;
+      document.getElementById('hero-title').textContent = d.title;
+      document.getElementById('hero-loc').textContent = '📍 ' + d.location;
+      document.getElementById('about-title').textContent = 'About ' + d.title;
+      document.getElementById('about-body').innerHTML = d.about;
+      document.getElementById('how-to-get').innerHTML = d.howToGet;
+
+      document.getElementById('facts-grid').innerHTML = d.facts.map(f =>
+        `<div class="fact-item"><div class="fi-icon">${f.icon}</div><div class="fi-label">${f.label}</div><div class="fi-value">${f.value}</div></div>`
+      ).join('');
+
+      document.getElementById('do-list').innerHTML = d.dos.map(item =>
+        `<li><span>${item.icon}</span>${item.text}</li>`
+      ).join('');
+
+      document.getElementById('tips-container').innerHTML = d.tips.map(t =>
+        `<div class="tip-card"><h4>${t.title}</h4><p>${t.text}</p></div>`
+      ).join('');
+
+      document.getElementById('nearby-container').innerHTML = d.nearby.map(n =>
+        `<div class="nearby-card"><div class="nc-icon">${n.icon}</div><div><h5>${n.name}</h5><p>${n.desc}</p></div></div>`
+      ).join('');
+    }
+
+    init();
+  </script>
+</body>
+
+</html>

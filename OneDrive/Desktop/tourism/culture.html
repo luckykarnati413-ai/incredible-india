@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="India cultural guide — customs, etiquette, festivals, and a beginner's food guide. Everything first-time visitors need to know before they travel.">
+  <title>Culture &amp; Customs — Incredible India</title>
+  <link rel="stylesheet" href="index.css">
+  <style>
+    .emergency-card {
+      background: rgba(255,107,53,0.06);
+      border: 1px solid rgba(255,107,53,0.2);
+      border-radius: var(--r-lg);
+      padding: var(--sp-xl);
+      margin: var(--sp-xl) 0;
+    }
+    .emergency-card h3 { color: #ff6b35; font-size: 1.2rem; margin-bottom: 4px; }
+    .emergency-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(110px,1fr));
+      gap: var(--sp-sm);
+      margin-top: var(--sp-md);
+    }
+    .emergency-item {
+      background: var(--clr-surface);
+      border: 1px solid rgba(255,107,53,0.2);
+      border-radius: var(--r-md);
+      padding: var(--sp-md);
+      text-align: center;
+    }
+    .emergency-item .num {
+      font-family: var(--ff-heading);
+      font-size: 1.8rem;
+      font-weight: 700;
+      color: #ff6b35;
+    }
+    .emergency-item .num-label {
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--clr-text-muted);
+      margin-top: 4px;
+    }
+  </style>
+</head>
+<body>
+  <!-- NAVBAR -->
+  <nav class="navbar" id="navbar">
+    <div class="container nav-inner">
+      <a href="index.html" class="nav-logo">
+        <div class="logo-icon">🇮🇳</div>
+        <span>Incredible India</span>
+      </a>
+      <div class="hamburger" id="hamburger" aria-label="Toggle navigation">
+        <span></span><span></span><span></span>
+      </div>
+      <ul class="nav-links" id="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="destinations.html">Destinations</a></li>
+        <li><a href="culture.html">Culture</a></li>
+        <li><a href="logistics.html">Plan Your Trip</a></li>
+        <li><a href="itinerary.html">Itineraries</a></li>
+        <li><a href="mustdo.html">Must-Do</a></li>
+        <li><a href="flights.html">Flights</a></li>
+        <li><a href="booking.html">Book Now</a></li>
+        <li><a href="planner.html" class="nav-cta">Start Planning</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- PAGE HERO -->
+  <div class="page-hero">
+    <div class="container">
+      <span class="label">🎨 Culture &amp; Local Life</span>
+      <h1 class="display-2" style="color: var(--clr-white); margin: 0.5rem 0;">Experience India's Soul</h1>
+      <p>Customs, festivals, and food — your cultural primer for an immersive, respectful journey through India.</p>
+    </div>
+  </div>
+
+  <!-- IMAGE BANNER -->
+  <div style="height:320px; overflow:hidden; position:relative;">
+    <img src="images/culture.png" alt="Holi festival celebration in India" style="width:100%;height:100%;object-fit:cover;object-position:center;">
+    <div style="position:absolute;inset:0;background:linear-gradient(90deg,rgba(10,12,18,0.6) 0%,transparent 60%);"></div>
+    <div style="position:absolute;bottom:1.5rem;left:50%;transform:translateX(-50%);text-align:center;">
+      <span class="badge badge-gold" style="font-size:0.85rem;padding:0.4rem 1.2rem;">Holi — The Festival of Colours</span>
+    </div>
+  </div>
+
+  <!-- TABS SECTION -->
+  <section>
+    <div class="container">
+      <div class="tabs" data-target="culture-panels">
+        <button class="tab-btn active" data-tab="tab-customs">🤝 Customs &amp; Etiquette</button>
+        <button class="tab-btn" data-tab="tab-festivals">🎉 Festivals &amp; Events</button>
+        <button class="tab-btn" data-tab="tab-food">🍛 Food Guide</button>
+        <button class="tab-btn" id="safety-tab-btn" data-tab="tab-safety">🛡️ Safety Tips</button>
+      </div>
+
+      <div id="culture-panels">
+
+        <!-- TAB: CUSTOMS -->
+        <div class="tab-panel active" id="tab-customs">
+          <div class="section-divider"></div>
+          <h2 class="section-title">Customs &amp; Etiquette</h2>
+          <p class="section-subtitle">Respect local norms and your journey will be infinitely richer.</p>
+          <div class="grid-2 stagger-children" style="margin-bottom: var(--sp-xl);">
+            <div class="info-card">
+              <div class="icon-box">👟</div>
+              <div>
+                <h4>Footwear at Temples &amp; Mosques</h4>
+                <p>Always remove shoes before entering any religious site — temples, mosques, gurdwaras, and many homes. Socks are acceptable. Look for the shoe rack near the entrance as your cue.</p>
+              </div>
+            </div>
+            <div class="info-card">
+              <div class="icon-box">🤝</div>
+              <div>
+                <h4>Namaste — The Greeting</h4>
+                <p>Press your palms together and say "Namaste" (nah-mah-stay). This respectful greeting is universally appreciated, especially with elders. Handshakes are common in cities between men, but let women initiate contact first.</p>
+              </div>
+            </div>
+            <div class="info-card">
+              <div class="icon-box">👗</div>
+              <div>
+                <h4>Dress Modestly at Sacred Sites</h4>
+                <p>Cover your shoulders and knees at temples, mosques, and in rural areas. Carry a light scarf to drape over yourself when needed. In cities like Mumbai and Bangalore, Western dress is common and fully accepted.</p>
+              </div>
+            </div>
+            <div class="info-card">
+              <div class="icon-box">🍽️</div>
+              <div>
+                <h4>Eating Etiquette</h4>
+                <p>Traditionally Indians eat with the right hand — the left hand is considered unclean. Don't be alarmed if water or chai is offered constantly; it's Indian hospitality. Accepting food offered by a host is a mark of respect.</p>
+              </div>
+            </div>
+            <div class="info-card">
+              <div class="icon-box">💰</div>
+              <div>
+                <h4>Tipping Practices</h4>
+                <p>Tipping is appreciated but not mandatory. Restaurants: 10% of the bill. Taxi drivers: round up the fare. Hotel staff: ₹50–₹100 per service. Guides: ₹200–₹500 for a half-day tour. Always tip directly in cash.</p>
+              </div>
+            </div>
+            <div class="info-card">
+              <div class="icon-box">⚠️</div>
+              <div>
+                <h4>Common Tourist Mistake</h4>
+                <p>Accepting unsolicited "free" services from strangers near major monuments (especially the Taj Mahal and Jaipur's City Palace) — it almost always leads to pressure to purchase something. Politely decline and walk away.</p>
+              </div>
+            </div>
+          </div>
+          <div class="text-center">
+            <button class="btn btn-ghost" onclick="switchToSafety()">View Safety Tips →</button>
+          </div>
+        </div>
+
+        <!-- TAB: FESTIVALS -->
+        <div class="tab-panel" id="tab-festivals">
+          <div class="section-divider"></div>
+          <h2 class="section-title">Festivals &amp; Events</h2>
+          <p class="section-subtitle">India celebrates year-round — here's when and what to expect.</p>
+          <div class="grid-2 stagger-children">
+            <div class="info-card">
+              <div class="icon-box">🎨</div>
+              <div>
+                <h4>Holi — Festival of Colours</h4>
+                <p><span class="badge badge-gold" style="margin-bottom:6px;display:inline-block;">March (Full Moon)</span><br>Streets erupt in a kaleidoscope of coloured powder and water. Tourists are very welcome to participate — wear old clothes you don't mind ruining. <br><em>⚠️ Note: shops may close for 1–2 days around Holi.</em></p>
+              </div>
+            </div>
+            <div class="info-card">
+              <div class="icon-box">🪔</div>
+              <div>
+                <h4>Diwali — Festival of Lights</h4>
+                <p><span class="badge badge-gold" style="margin-bottom:6px;display:inline-block;">October/November</span><br>The most celebrated Indian festival. Cities light up with oil lamps, fireworks, and sweets. Attend a Lakshmi puja and taste homemade mithai. Varanasi is the top destination for Diwali. Public transport is extensively disrupted.</p>
+              </div>
+            </div>
+            <div class="info-card">
+              <div class="icon-box">💃</div>
+              <div>
+                <h4>Navratri &amp; Durga Puja</h4>
+                <p><span class="badge badge-teal" style="margin-bottom:6px;display:inline-block;">September/October</span><br>Nine nights of classical dance, music, and worship dedicated to the goddess Durga. Gujarat's Garba dancing is particularly spectacular and tourists are warmly invited to join in traditional attire.</p>
+              </div>
+            </div>
+            <div class="info-card">
+              <div class="icon-box">🐪</div>
+              <div>
+                <h4>Pushkar Camel Fair</h4>
+                <p><span class="badge badge-saffron" style="margin-bottom:6px;display:inline-block;">November</span><br>One of the world's largest livestock fairs and a feast of colour, music, and local life in Rajasthan. Over 50,000 camels, horses, and cattle. The spiritual atmosphere at Pushkar Lake is equally extraordinary.</p>
+              </div>
+            </div>
+            <div class="info-card">
+              <div class="icon-box">🌙</div>
+              <div>
+                <h4>Eid ul-Fitr</h4>
+                <p><span class="badge badge-purple" style="margin-bottom:6px;display:inline-block;">Lunar Calendar — varies</span><br>India has one of the world's largest Muslim populations. Eid brings generous feasting and civic celebrations, particularly in Hyderabad, Lucknow, and Old Delhi's Jama Masjid. Expect some smaller shops to be closed on Eid day.</p>
+              </div>
+            </div>
+            <div class="info-card">
+              <div class="icon-box">🎊</div>
+              <div>
+                <h4>Republic Day Parade</h4>
+                <p><span class="badge badge-gold" style="margin-bottom:6px;display:inline-block;">26th January</span><br>India's grandest national spectacle — a massive military and cultural parade down Kartavya Path in New Delhi. Book parade viewing tickets months in advance. The Beating Retreat ceremony two days later is equally stunning.</p>
+              </div>
+            </div>
+          </div>
+          <div class="text-center mt-lg">
+            <p class="text-muted">📌 <strong>Actionable tip:</strong> Plan your travel dates around festivals for an unforgettable experience — but book accommodation at least 3 months ahead, as prices surge dramatically.</p>
+          </div>
+        </div>
+
+        <!-- TAB: FOOD -->
+        <div class="tab-panel" id="tab-food">
+          <div class="section-divider"></div>
+          <h2 class="section-title">Beginner's Food Guide</h2>
+          <p class="section-subtitle">Six iconic dishes to try on your first visit — where to find them, what they cost, and who they suit.</p>
+
+          <div style="margin-bottom:var(--sp-xl);border-radius:var(--r-md);overflow:hidden;max-height:280px;">
+            <img src="images/food.png" alt="Traditional Indian food spread" style="width:100%;height:280px;object-fit:cover;object-position:center top;">
+          </div>
+
+          <div class="grid-3 stagger-children">
+            <div class="food-card">
+              <div class="food-card-body">
+                <h4>🍛 Butter Chicken (Murgh Makhani)</h4>
+                <p>A rich, creamy tomato-based curry with tender chicken — possibly the most internationally famous Indian dish, but nothing beats it fresh in Delhi.</p>
+                <div class="food-card-meta">
+                  <span class="food-price">₹180–₹400</span>
+                  <span class="badge badge-gold">Restaurant</span>
+                  <span class="badge badge-teal">Non-veg</span>
+                </div>
+              </div>
+            </div>
+            <div class="food-card">
+              <div class="food-card-body">
+                <h4>🥞 Masala Dosa</h4>
+                <p>A giant crispy rice crepe filled with spiced potato. South India's breakfast staple — light, naturally vegan, and extraordinarily flavourful. Best eaten at a local Udupi-style restaurant.</p>
+                <div class="food-card-meta">
+                  <span class="food-price">₹60–₹150</span>
+                  <span class="badge badge-gold">Restaurant</span>
+                  <span class="badge badge-teal">Vegan ✓</span>
+                </div>
+              </div>
+            </div>
+            <div class="food-card">
+              <div class="food-card-body">
+                <h4>🫓 Pani Puri (Golgappa)</h4>
+                <p>Hollow crispy spheres filled with spiced water, tamarind chutney, and chickpeas. India's most beloved street snack — a burst of flavour in one bite. Eat it fresh from the cart.</p>
+                <div class="food-card-meta">
+                  <span class="food-price">₹20–₹40</span>
+                  <span class="badge badge-saffron">Street Food</span>
+                  <span class="badge badge-teal">Vegan ✓</span>
+                </div>
+              </div>
+            </div>
+            <div class="food-card">
+              <div class="food-card-body">
+                <h4>🍚 Biryani</h4>
+                <p>Fragrant slow-cooked basmati rice layered with spiced meat or vegetables. Every region has its own version — Hyderabadi, Lucknawi, Kolkata-style. A full meal in one dish.</p>
+                <div class="food-card-meta">
+                  <span class="food-price">₹150–₹500</span>
+                  <span class="badge badge-gold">Restaurant</span>
+                  <span class="badge badge-teal">Veg versions ✓</span>
+                </div>
+              </div>
+            </div>
+            <div class="food-card">
+              <div class="food-card-body">
+                <h4>🥭 Mango Lassi</h4>
+                <p>A thick, chilled yoghurt drink blended with fresh Alphonso mango. India's ultimate thirst-quencher — cooling, naturally sweet, and the best way to calm a spice-heavy meal.</p>
+                <div class="food-card-meta">
+                  <span class="food-price">₹40–₹120</span>
+                  <span class="badge badge-saffron">Café / Street</span>
+                  <span class="badge badge-teal">Vegetarian ✓</span>
+                </div>
+              </div>
+            </div>
+            <div class="food-card">
+              <div class="food-card-body">
+                <h4>🧆 Chole Bhature</h4>
+                <p>Fluffy deep-fried bread served with spiced chickpea curry. North India's beloved power breakfast — filling, bold, and completely vegetarian. Best found at Punjabi dhabas (roadside eateries).</p>
+                <div class="food-card-meta">
+                  <span class="food-price">₹80–₹200</span>
+                  <span class="badge badge-gold">Dhaba / Café</span>
+                  <span class="badge badge-teal">Vegan ✓</span>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="text-center mt-lg">
+            <p class="text-muted">📌 <strong>Tip for the cautious:</strong> If you're sensitive to spice, ask for "less spicy please" — most restaurants are happy to accommodate. Stick to bottled water and busy stalls for street food.</p>
+          </div>
+        </div>
+
+      </div>
+
+        <!-- TAB: SAFETY -->
+        <div class="tab-panel" id="tab-safety">
+          <div class="section-divider"></div>
+          <h2 class="section-title">🛡️ Tourist Safety Tips</h2>
+          <p class="section-subtitle">Essential safety knowledge to travel India confidently and without worry.</p>
+
+          <div class="grid-2 stagger-children" style="margin-bottom:var(--sp-xl);">
+            <div class="info-card">
+              <div class="icon-box">🚰</div>
+              <div>
+                <h4>Common Scams to Avoid</h4>
+                <p><strong>The "Closed Monument" Scam:</strong> A stranger claims your destination is closed today and offers an "alternative." Always verify closures online before accepting any advice from strangers near attractions.<br><br>
+                <strong>The Gemstone Scam:</strong> Jaipur speciality — offered a "deal" to carry gems and resell abroad for profit. Ignore completely.<br><br>
+                <strong>Fake Tour Offices:</strong> Near major tourist sites, unofficial offices impersonate government tourist offices. Use only hotels and government-licensed guides (look for the tourism ID badge).</p>
+              </div>
+            </div>
+            <div class="info-card">
+              <div class="icon-box">🚶</div>
+              <div>
+                <h4>Transport Safety</h4>
+                <p><strong>Pre-paid Taxis:</strong> At airports and railway stations, always use pre-paid taxi counters or the Uber/Ola app. Never accept rides from touts outside the official queue.<br><br>
+                <strong>Night Travel:</strong> Overnight trains are generally safe — use 3AC class (lockable berths). Keep bags zipped and under your berth. Don’t accept food or drink from strangers on trains.<br><br>
+                <strong>Auto-Rickshaws:</strong> Insist on the meter or agree the price before boarding. In tourist areas, fix the price firmly.</p>
+              </div>
+            </div>
+            <div class="info-card">
+              <div class="icon-box">🩺</div>
+              <div>
+                <h4>Health &amp; Food Safety</h4>
+                <p><strong>Water:</strong> Only drink sealed bottled water or filtered water. Never accept tap water or water from open containers. Ice in remote areas is also risky.<br><br>
+                <strong>Street Food:</strong> Eat at busy stalls with high turnover and visible cooking — freshly cooked food is generally safe. Avoid pre-cooked items sitting out. Start mild, then explore bolder options as your stomach adjusts.<br><br>
+                <strong>Pharmacies:</strong> Indian pharmacies (chemists) are excellent and medicines are very affordable. Common medicines like Pepto-Bismol, ORS, and antibiotics are available without prescription.</p>
+              </div>
+            </div>
+            <div class="info-card">
+              <div class="icon-box">📱</div>
+              <div>
+                <h4>Digital Security &amp; Connectivity</h4>
+                <p><strong>SIM Card:</strong> Buy a local SIM from a licensed retailer at the airport (Airtel or Jio). Foreign SIMs rarely work in India. Prepaid data is extremely cheap (1GB = ~₹15).<br><br>
+                <strong>Public WiFi:</strong> Avoid using public WiFi for banking. Use a VPN if needed. Most hotels have adequate WiFi for navigation and messaging.<br><br>
+                <strong>Camera:</strong> Some military and defence sites prohibit photography. Always look for signage. Ask before photographing individuals, especially in rural areas.</p>
+              </div>
+            </div>
+            <div class="info-card">
+              <div class="icon-box">👩</div>
+              <div>
+                <h4>Safety for Solo Women Travellers</h4>
+                <p><strong>Dress Code:</strong> In cities, normal Western clothing is fine. In rural areas and temples, cover shoulders and knees — this significantly reduces unwanted attention.<br><br>
+                <strong>At Night:</strong> Use Uber/Ola rather than walking alone after dark in unfamiliar areas. Share your live location with someone. Choose hotels in central or well-populated areas.<br><br>
+                <strong>Best Solo-Friendly Destinations:</strong> Goa, Kerala, Mumbai, Jaipur, and Rishikesh all have established solo female traveller communities and are considered safer choices for first trips.</p>
+              </div>
+            </div>
+            <div class="info-card">
+              <div class="icon-box">💪</div>
+              <div>
+                <h4>General Safety Mindset</h4>
+                <p><strong>Keep Calm:</strong> India can be chaotic and overwhelming — stay calm, avoid confrontation, and remember that most people are extremely friendly and helpful.<br><br>
+                <strong>Download Offline Maps:</strong> Download Google Maps offline for your destination before you travel. Mobile data can be unreliable in rural areas and offline maps save enormous hassle.<br><br>
+                <strong>Copies of Documents:</strong> Keep digital and physical copies of your passport, visa, and insurance. Email copies to yourself. Store originals in your hotel safe.</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- EMERGENCY NUMBERS -->
+          <div class="emergency-card">
+            <h3>🚨 Emergency Numbers — Save These Before You Travel</h3>
+            <p style="color:var(--clr-text-muted);font-size:0.875rem;margin-bottom:var(--sp-md);">All work from any phone in India, even without a local SIM card.</p>
+            <div class="emergency-grid">
+              <div class="emergency-item"><div class="num">100</div><div class="num-label">Police</div></div>
+              <div class="emergency-item"><div class="num">108</div><div class="num-label">Ambulance</div></div>
+              <div class="emergency-item"><div class="num">101</div><div class="num-label">Fire Service</div></div>
+              <div class="emergency-item"><div class="num" style="font-size:1.1rem;">1363</div><div class="num-label">Tourist Helpline (24/7)</div></div>
+              <div class="emergency-item"><div class="num">112</div><div class="num-label">National Emergency</div></div>
+            </div>
+          </div>
+
+          <div class="text-center" style="margin-top:var(--sp-xl);">
+            <a href="planner.html" class="btn btn-primary">🗓️ Start Planning Your Safe Trip →</a>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="index.html" class="nav-logo" style="margin-bottom: 1rem; display: inline-flex;">
+            <div class="logo-icon">🇮🇳</div>
+            <span>Incredible India</span>
+          </a>
+          <p>A welcoming guide for first-time visitors to India. Discover the country's wonders, plan your journey, and travel with confidence.</p>
+          <form class="newsletter-form" style="margin-top: 1.2rem;">
+            <input type="email" placeholder="Your email address" aria-label="Subscribe to newsletter">
+            <button type="submit">Subscribe</button>
+          </form>
+        </div>
+        <div class="footer-col">
+          <h4>Explore</h4>
+          <a href="destinations.html">Destinations</a>
+          <a href="culture.html">Culture &amp; Food</a>
+          <a href="logistics.html">Getting There</a>
+          <a href="itinerary.html">Itineraries</a>
+        </div>
+        <div class="footer-col">
+          <h4>Culture</h4>
+          <a href="culture.html">Customs</a>
+          <a href="culture.html">Festivals</a>
+          <a href="culture.html">Food Guide</a>
+        </div>
+        <div class="footer-col">
+          <h4>Travel Info</h4>
+          <a href="logistics.html">Visa &amp; Entry</a>
+          <a href="logistics.html">Budget Guide</a>
+          <a href="logistics.html">Safety Tips</a>
+          <a href="logistics.html">Health</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 Incredible India Guide. Crafted for curious travellers.</span>
+        <div class="footer-socials">
+          <a href="#" class="footer-social-link" aria-label="Instagram">📸</a>
+          <a href="#" class="footer-social-link" aria-label="Facebook">👥</a>
+          <a href="#" class="footer-social-link" aria-label="YouTube">▶️</a>
+          <a href="#" class="footer-social-link" aria-label="X">🐦</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+  <script src="script.js"></script>
+  <script>
+    function switchToSafety() {
+      // Deactivate all tab buttons and panels
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+      // Activate safety
+      document.getElementById('safety-tab-btn').classList.add('active');
+      document.getElementById('tab-safety').classList.add('active');
+      document.getElementById('tab-safety').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  </script>
+</body>
+</html>
